@@ -1,0 +1,846 @@
+{
+  "visual_chart": {
+    "p1_d1": {
+      "accuracy": 0.95,
+      "mean_decode_passes": 1.0,
+      "mean_tokens": 82.1,
+      "category_loop_stats": {
+        "special": {
+          "count": 1022,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "stopword": {
+          "count": 68,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "content_word": {
+          "count": 1844,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "punctuation": {
+          "count": 881,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "number": {
+          "count": 742,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "operator": {
+          "count": 303,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "reasoning_pivot": {
+          "count": 6,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        }
+      }
+    },
+    "p1_d3": {
+      "accuracy": 1.0,
+      "mean_decode_passes": 3.0,
+      "mean_tokens": 84.26666666666667,
+      "category_loop_stats": {
+        "special": {
+          "count": 1000,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "stopword": {
+          "count": 63,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "content_word": {
+          "count": 1947,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "punctuation": {
+          "count": 872,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "number": {
+          "count": 722,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "operator": {
+          "count": 387,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "reasoning_pivot": {
+          "count": 5,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        }
+      }
+    },
+    "p3_d1": {
+      "accuracy": 0.9166666666666666,
+      "mean_decode_passes": 1.0,
+      "mean_tokens": 89.1,
+      "category_loop_stats": {
+        "special": {
+          "count": 1041,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "stopword": {
+          "count": 89,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "content_word": {
+          "count": 2067,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "punctuation": {
+          "count": 950,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "number": {
+          "count": 799,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "operator": {
+          "count": 330,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "reasoning_pivot": {
+          "count": 10,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        }
+      }
+    },
+    "p3_d3": {
+      "accuracy": 0.9333333333333333,
+      "mean_decode_passes": 3.0,
+      "mean_tokens": 89.55,
+      "category_loop_stats": {
+        "special": {
+          "count": 1062,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "stopword": {
+          "count": 84,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "content_word": {
+          "count": 2029,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "punctuation": {
+          "count": 939,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "number": {
+          "count": 796,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "operator": {
+          "count": 394,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "reasoning_pivot": {
+          "count": 9,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        }
+      }
+    },
+    "p3_freezeImg_d3": {
+      "accuracy": 1.0,
+      "mean_decode_passes": 3.0,
+      "mean_tokens": 83.05,
+      "category_loop_stats": {
+        "special": {
+          "count": 1002,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "stopword": {
+          "count": 65,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "content_word": {
+          "count": 1859,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "punctuation": {
+          "count": 845,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "number": {
+          "count": 752,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "operator": {
+          "count": 396,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "reasoning_pivot": {
+          "count": 4,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        }
+      }
+    },
+    "p3_sel_ent0.15": {
+      "accuracy": 0.9333333333333333,
+      "mean_decode_passes": 1.5978290617081616,
+      "mean_tokens": 85.75,
+      "category_loop_stats": {
+        "special": {
+          "count": 1022,
+          "mean_passes": 1.365949119373777,
+          "frac_full_loop": 0.18297455968688844
+        },
+        "stopword": {
+          "count": 81,
+          "mean_passes": 1.4938271604938271,
+          "frac_full_loop": 0.24691358024691357
+        },
+        "content_word": {
+          "count": 1942,
+          "mean_passes": 1.8249227600411946,
+          "frac_full_loop": 0.41246138002059735
+        },
+        "punctuation": {
+          "count": 924,
+          "mean_passes": 1.6428571428571428,
+          "frac_full_loop": 0.32142857142857145
+        },
+        "number": {
+          "count": 768,
+          "mean_passes": 1.1953125,
+          "frac_full_loop": 0.09765625
+        },
+        "operator": {
+          "count": 335,
+          "mean_passes": 1.9671641791044776,
+          "frac_full_loop": 0.4835820895522388
+        },
+        "reasoning_pivot": {
+          "count": 13,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        }
+      }
+    },
+    "p3_sel_ent0.45": {
+      "accuracy": 0.9166666666666666,
+      "mean_decode_passes": 1.4163161474774688,
+      "mean_tokens": 85.41666666666667,
+      "category_loop_stats": {
+        "special": {
+          "count": 1011,
+          "mean_passes": 1.2453016815034619,
+          "frac_full_loop": 0.12265084075173097
+        },
+        "stopword": {
+          "count": 81,
+          "mean_passes": 1.4938271604938271,
+          "frac_full_loop": 0.24691358024691357
+        },
+        "content_word": {
+          "count": 1945,
+          "mean_passes": 1.5892030848329048,
+          "frac_full_loop": 0.2946015424164524
+        },
+        "punctuation": {
+          "count": 911,
+          "mean_passes": 1.4588364434687158,
+          "frac_full_loop": 0.22941822173435786
+        },
+        "number": {
+          "count": 756,
+          "mean_passes": 1.1216931216931216,
+          "frac_full_loop": 0.06084656084656084
+        },
+        "operator": {
+          "count": 349,
+          "mean_passes": 1.5730659025787965,
+          "frac_full_loop": 0.28653295128939826
+        },
+        "reasoning_pivot": {
+          "count": 12,
+          "mean_passes": 2.5,
+          "frac_full_loop": 0.75
+        }
+      }
+    },
+    "p3_sel_ent1.00": {
+      "accuracy": 0.9166666666666666,
+      "mean_decode_passes": 1.1279671973634309,
+      "mean_tokens": 86.48333333333333,
+      "category_loop_stats": {
+        "special": {
+          "count": 1021,
+          "mean_passes": 1.058765915768854,
+          "frac_full_loop": 0.029382957884427033
+        },
+        "stopword": {
+          "count": 79,
+          "mean_passes": 1.3037974683544304,
+          "frac_full_loop": 0.1518987341772152
+        },
+        "content_word": {
+          "count": 1988,
+          "mean_passes": 1.2344064386317908,
+          "frac_full_loop": 0.11720321931589538
+        },
+        "punctuation": {
+          "count": 923,
+          "mean_passes": 1.1061755146262189,
+          "frac_full_loop": 0.05308775731310943
+        },
+        "number": {
+          "count": 756,
+          "mean_passes": 1.0026455026455026,
+          "frac_full_loop": 0.0013227513227513227
+        },
+        "operator": {
+          "count": 348,
+          "mean_passes": 1.1436781609195403,
+          "frac_full_loop": 0.07183908045977011
+        },
+        "reasoning_pivot": {
+          "count": 14,
+          "mean_passes": 1.7142857142857142,
+          "frac_full_loop": 0.35714285714285715
+        }
+      }
+    },
+    "p3_sel_rand0.50": {
+      "accuracy": 0.8833333333333333,
+      "mean_decode_passes": 2.009786242054151,
+      "mean_tokens": 86.68333333333334,
+      "category_loop_stats": {
+        "special": {
+          "count": 1031,
+          "mean_passes": 1.9990300678952473,
+          "frac_full_loop": 0.49951503394762364
+        },
+        "stopword": {
+          "count": 87,
+          "mean_passes": 1.9425287356321839,
+          "frac_full_loop": 0.47126436781609193
+        },
+        "content_word": {
+          "count": 1979,
+          "mean_passes": 2.0015159171298635,
+          "frac_full_loop": 0.5007579585649318
+        },
+        "punctuation": {
+          "count": 939,
+          "mean_passes": 1.9882854100106497,
+          "frac_full_loop": 0.4941427050053248
+        },
+        "number": {
+          "count": 769,
+          "mean_passes": 1.9934980494148244,
+          "frac_full_loop": 0.4967490247074122
+        },
+        "operator": {
+          "count": 321,
+          "mean_passes": 2.040498442367601,
+          "frac_full_loop": 0.5202492211838006
+        },
+        "reasoning_pivot": {
+          "count": 15,
+          "mean_passes": 2.6,
+          "frac_full_loop": 0.8
+        }
+      }
+    },
+    "p3_sel_rand0.75": {
+      "accuracy": 0.9333333333333333,
+      "mean_decode_passes": 1.5088916398543846,
+      "mean_tokens": 83.68333333333334,
+      "category_loop_stats": {
+        "special": {
+          "count": 1010,
+          "mean_passes": 1.493069306930693,
+          "frac_full_loop": 0.24653465346534653
+        },
+        "stopword": {
+          "count": 74,
+          "mean_passes": 1.4594594594594594,
+          "frac_full_loop": 0.22972972972972974
+        },
+        "content_word": {
+          "count": 1886,
+          "mean_passes": 1.4920466595970308,
+          "frac_full_loop": 0.24602332979851538
+        },
+        "punctuation": {
+          "count": 914,
+          "mean_passes": 1.5142231947483589,
+          "frac_full_loop": 0.25711159737417943
+        },
+        "number": {
+          "count": 750,
+          "mean_passes": 1.5173333333333334,
+          "frac_full_loop": 0.25866666666666666
+        },
+        "operator": {
+          "count": 316,
+          "mean_passes": 1.5316455696202531,
+          "frac_full_loop": 0.26582278481012656
+        },
+        "reasoning_pivot": {
+          "count": 11,
+          "mean_passes": 1.1818181818181819,
+          "frac_full_loop": 0.09090909090909091
+        }
+      }
+    }
+  },
+  "visual_count": {
+    "p1_d1": {
+      "accuracy": 0.45,
+      "mean_decode_passes": 1.0,
+      "mean_tokens": 146.4,
+      "category_loop_stats": {
+        "special": {
+          "count": 344,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "stopword": {
+          "count": 181,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "content_word": {
+          "count": 4377,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "punctuation": {
+          "count": 1490,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "reasoning_pivot": {
+          "count": 71,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "operator": {
+          "count": 1576,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "number": {
+          "count": 685,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        }
+      }
+    },
+    "p1_d3": {
+      "accuracy": 0.4,
+      "mean_decode_passes": 3.0,
+      "mean_tokens": 147.03333333333333,
+      "category_loop_stats": {
+        "special": {
+          "count": 362,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "stopword": {
+          "count": 203,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "content_word": {
+          "count": 4450,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "punctuation": {
+          "count": 1471,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "reasoning_pivot": {
+          "count": 68,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "operator": {
+          "count": 1541,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "number": {
+          "count": 667,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        }
+      }
+    },
+    "p3_d1": {
+      "accuracy": 0.45,
+      "mean_decode_passes": 1.0,
+      "mean_tokens": 145.86666666666667,
+      "category_loop_stats": {
+        "special": {
+          "count": 391,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "stopword": {
+          "count": 186,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "content_word": {
+          "count": 4295,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "punctuation": {
+          "count": 1531,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "reasoning_pivot": {
+          "count": 72,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "operator": {
+          "count": 1539,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        },
+        "number": {
+          "count": 678,
+          "mean_passes": 1.0,
+          "frac_full_loop": 0.0
+        }
+      }
+    },
+    "p3_d3": {
+      "accuracy": 0.5333333333333333,
+      "mean_decode_passes": 3.0,
+      "mean_tokens": 144.65,
+      "category_loop_stats": {
+        "special": {
+          "count": 353,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "stopword": {
+          "count": 183,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "content_word": {
+          "count": 4330,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "punctuation": {
+          "count": 1495,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "reasoning_pivot": {
+          "count": 74,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "operator": {
+          "count": 1525,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "number": {
+          "count": 659,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        }
+      }
+    },
+    "p3_freezeImg_d3": {
+      "accuracy": 0.43333333333333335,
+      "mean_decode_passes": 3.0,
+      "mean_tokens": 146.05,
+      "category_loop_stats": {
+        "special": {
+          "count": 356,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "stopword": {
+          "count": 190,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "content_word": {
+          "count": 4428,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "punctuation": {
+          "count": 1518,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "reasoning_pivot": {
+          "count": 72,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "operator": {
+          "count": 1458,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        },
+        "number": {
+          "count": 681,
+          "mean_passes": 3.0,
+          "frac_full_loop": 1.0
+        }
+      }
+    },
+    "p3_sel_ent0.15": {
+      "accuracy": 0.5333333333333333,
+      "mean_decode_passes": 1.8357688654447843,
+      "mean_tokens": 144.06666666666666,
+      "category_loop_stats": {
+        "special": {
+          "count": 382,
+          "mean_passes": 1.5078534031413613,
+          "frac_full_loop": 0.25392670157068065
+        },
+        "stopword": {
+          "count": 199,
+          "mean_passes": 2.2261306532663316,
+          "frac_full_loop": 0.6130653266331658
+        },
+        "content_word": {
+          "count": 4406,
+          "mean_passes": 1.8769859282796186,
+          "frac_full_loop": 0.43849296413980937
+        },
+        "punctuation": {
+          "count": 1483,
+          "mean_passes": 1.6837491571139582,
+          "frac_full_loop": 0.3418745785569791
+        },
+        "reasoning_pivot": {
+          "count": 74,
+          "mean_passes": 2.891891891891892,
+          "frac_full_loop": 0.9459459459459459
+        },
+        "operator": {
+          "count": 1422,
+          "mean_passes": 1.6090014064697609,
+          "frac_full_loop": 0.30450070323488043
+        },
+        "number": {
+          "count": 618,
+          "mean_passes": 2.546925566343042,
+          "frac_full_loop": 0.7734627831715211
+        }
+      }
+    },
+    "p3_sel_ent0.45": {
+      "accuracy": 0.45,
+      "mean_decode_passes": 1.6285918261495582,
+      "mean_tokens": 143.98333333333332,
+      "category_loop_stats": {
+        "special": {
+          "count": 391,
+          "mean_passes": 1.4143222506393862,
+          "frac_full_loop": 0.2071611253196931
+        },
+        "stopword": {
+          "count": 190,
+          "mean_passes": 2.221052631578947,
+          "frac_full_loop": 0.6105263157894737
+        },
+        "content_word": {
+          "count": 4361,
+          "mean_passes": 1.6305893143774364,
+          "frac_full_loop": 0.3152946571887182
+        },
+        "punctuation": {
+          "count": 1478,
+          "mean_passes": 1.4316644113667119,
+          "frac_full_loop": 0.2158322056833559
+        },
+        "reasoning_pivot": {
+          "count": 78,
+          "mean_passes": 2.871794871794872,
+          "frac_full_loop": 0.9358974358974359
+        },
+        "operator": {
+          "count": 1433,
+          "mean_passes": 1.4200976971388695,
+          "frac_full_loop": 0.21004884856943476
+        },
+        "number": {
+          "count": 648,
+          "mean_passes": 2.5185185185185186,
+          "frac_full_loop": 0.7592592592592593
+        }
+      }
+    },
+    "p3_sel_ent1.00": {
+      "accuracy": 0.38333333333333336,
+      "mean_decode_passes": 1.3104893606437833,
+      "mean_tokens": 146.06666666666666,
+      "category_loop_stats": {
+        "special": {
+          "count": 392,
+          "mean_passes": 1.2040816326530612,
+          "frac_full_loop": 0.10204081632653061
+        },
+        "stopword": {
+          "count": 169,
+          "mean_passes": 1.7810650887573964,
+          "frac_full_loop": 0.3905325443786982
+        },
+        "content_word": {
+          "count": 4377,
+          "mean_passes": 1.2517706191455336,
+          "frac_full_loop": 0.12588530957276672
+        },
+        "punctuation": {
+          "count": 1478,
+          "mean_passes": 1.0920162381596752,
+          "frac_full_loop": 0.046008119079837616
+        },
+        "reasoning_pivot": {
+          "count": 74,
+          "mean_passes": 1.8108108108108107,
+          "frac_full_loop": 0.40540540540540543
+        },
+        "operator": {
+          "count": 1568,
+          "mean_passes": 1.163265306122449,
+          "frac_full_loop": 0.08163265306122448
+        },
+        "number": {
+          "count": 646,
+          "mean_passes": 2.613003095975232,
+          "frac_full_loop": 0.8065015479876161
+        }
+      }
+    },
+    "p3_sel_rand0.50": {
+      "accuracy": 0.48333333333333334,
+      "mean_decode_passes": 2.0012285834641874,
+      "mean_tokens": 144.88333333333333,
+      "category_loop_stats": {
+        "special": {
+          "count": 356,
+          "mean_passes": 1.8932584269662922,
+          "frac_full_loop": 0.44662921348314605
+        },
+        "stopword": {
+          "count": 186,
+          "mean_passes": 1.89247311827957,
+          "frac_full_loop": 0.44623655913978494
+        },
+        "content_word": {
+          "count": 4375,
+          "mean_passes": 2.0102857142857142,
+          "frac_full_loop": 0.5051428571428571
+        },
+        "punctuation": {
+          "count": 1476,
+          "mean_passes": 1.981029810298103,
+          "frac_full_loop": 0.4905149051490515
+        },
+        "reasoning_pivot": {
+          "count": 77,
+          "mean_passes": 2.168831168831169,
+          "frac_full_loop": 0.5844155844155844
+        },
+        "operator": {
+          "count": 1496,
+          "mean_passes": 2.016042780748663,
+          "frac_full_loop": 0.5080213903743316
+        },
+        "number": {
+          "count": 667,
+          "mean_passes": 2.0464767616191906,
+          "frac_full_loop": 0.5232383808095952
+        }
+      }
+    },
+    "p3_sel_rand0.75": {
+      "accuracy": 0.45,
+      "mean_decode_passes": 1.4990807465602354,
+      "mean_tokens": 143.68333333333334,
+      "category_loop_stats": {
+        "special": {
+          "count": 367,
+          "mean_passes": 1.4795640326975477,
+          "frac_full_loop": 0.23978201634877383
+        },
+        "stopword": {
+          "count": 179,
+          "mean_passes": 1.4245810055865922,
+          "frac_full_loop": 0.2122905027932961
+        },
+        "content_word": {
+          "count": 4331,
+          "mean_passes": 1.489032555991688,
+          "frac_full_loop": 0.2445162779958439
+        },
+        "punctuation": {
+          "count": 1450,
+          "mean_passes": 1.5186206896551724,
+          "frac_full_loop": 0.2593103448275862
+        },
+        "reasoning_pivot": {
+          "count": 67,
+          "mean_passes": 1.4179104477611941,
+          "frac_full_loop": 0.208955223880597
+        },
+        "operator": {
+          "count": 1525,
+          "mean_passes": 1.5285245901639344,
+          "frac_full_loop": 0.2642622950819672
+        },
+        "number": {
+          "count": 642,
+          "mean_passes": 1.517133956386293,
+          "frac_full_loop": 0.2585669781931464
+        }
+      }
+    }
+  }
+}

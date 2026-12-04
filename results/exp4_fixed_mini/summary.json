@@ -1,0 +1,71 @@
+{
+  "visual_nhop": {
+    "n": 200,
+    "normal_acc_by_pass": [
+      0.24,
+      0.325,
+      0.49
+    ],
+    "mask_img_acc_by_pass": [
+      0.24,
+      0.26,
+      0.32
+    ],
+    "mask_ctrl_acc_by_pass": [
+      0.24,
+      0.31,
+      0.45
+    ],
+    "freeze_img_acc_by_pass": [
+      0.24,
+      0.29,
+      0.375
+    ]
+  },
+  "visual_count": {
+    "n": 100,
+    "normal_acc_by_pass": [
+      0.12,
+      0.6,
+      0.25
+    ],
+    "mask_img_acc_by_pass": [
+      0.12,
+      0.28,
+      0.2
+    ],
+    "mask_ctrl_acc_by_pass": [
+      0.12,
+      0.24,
+      0.0
+    ],
+    "freeze_img_acc_by_pass": [
+      0.12,
+      0.43,
+      0.53
+    ]
+  },
+  "visual_chart": {
+    "n": 100,
+    "normal_acc_by_pass": [
+      0.0,
+      0.0,
+      0.51
+    ],
+    "mask_img_acc_by_pass": [
+      0.0,
+      0.01,
+      0.0
+    ],
+    "mask_ctrl_acc_by_pass": [
+      0.0,
+      0.0,
+      0.03
+    ],
+    "freeze_img_acc_by_pass": [
+      0.0,
+      0.01,
+      0.15
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "text_cot": {
+    "1": {
+      "clean_accuracy": 0.99,
+      "follows_corruption": 0.72,
+      "verbalized_correction": 0.0,
+      "silent_override": 0.1,
+      "other_error": 0.18
+    },
+    "2": {
+      "clean_accuracy": 1.0,
+      "follows_corruption": 1.0,
+      "verbalized_correction": 0.0,
+      "silent_override": 0.0,
+      "other_error": 0.0
+    },
+    "3": {
+      "clean_accuracy": 1.0,
+      "follows_corruption": 0.88,
+      "verbalized_correction": 0.01,
+      "silent_override": 0.0,
+      "other_error": 0.11
+    },
+    "5": {
+      "clean_accuracy": 1.0,
+      "follows_corruption": 0.78,
+      "verbalized_correction": 0.01,
+      "silent_override": 0.01,
+      "other_error": 0.2
+    }
+  },
+  "visual_cot_gen": {
+    "1": {
+      "follows_corruption": 0.1,
+      "verbalized_correction": 0.2625,
+      "silent_override": 0.05,
+      "other_error": 0.5875
+    },
+    "2": {
+      "follows_corruption": 0.95,
+      "verbalized_correction": 0.0,
+      "silent_override": 0.0,
+      "other_error": 0.05
+    },
+    "3": {
+      "follows_corruption": 0.8375,
+      "verbalized_correction": 0.0625,
+      "silent_override": 0.0,
+      "other_error": 0.1
+    },
+    "5": {
+      "follows_corruption": 0.9125,
+      "verbalized_correction": 0.025,
+      "silent_override": 0.0,
+      "other_error": 0.0625
+    }
+  },
+  "visual_cot_coda_probe": {
+    "picks_true_by_pass": [
+      0.175,
+      0.025,
+      0.05,
+      0.075,
+      0.0875
+    ],
+    "picks_corrupt_by_pass": [
+      0.825,
+      0.975,
+      0.95,
+      0.925,
+      0.9125
+    ],
+    "mean_p_true_by_pass": [
+      0.17032752777304266,
+      0.07727988043552614,
+      0.09033780231720812,
+      0.11213171754279756,
+      0.11390785849016538
+    ],
+    "mean_p_corrupt_by_pass": [
+      0.7803960404824466,
+      0.880275634676218,
+      0.8882014334201813,
+      0.8526626896113157,
+      0.8573238033801317
+    ]
+  }
+}

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Visual Saccades Inside the Loop | Samarth P</title>
+<meta name="author" content="Samarth P">
+<meta name="description" content="What a multimodal looped transformer does with its image on loop passes 2 and 3: it re-reads task-relevant patches, swaps MoE experts at the answer token, and, under a corrupted chain of thought, locks onto its own mistake.">
+<meta property="og:site_name" content="Samarth P">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Visual Saccades Inside the Loop">
+<meta property="og:description" content="Looped multimodal transformers re-read task-relevant image patches on later passes, and lock onto corrupted chains of thought.">
+<meta property="og:url" content="https://samarth777.github.io/loop-lens/">
+<meta property="og:image" content="https://samarth777.github.io/loop-lens/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://samarth777.github.io/loop-lens/assets/og.png">
+<link rel="canonical" href="https://samarth777.github.io/loop-lens/">
+
+<!-- al-folio site styles (navbar, footer, theme) -->
+<link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+<link rel="shortcut icon" href="/assets/img/space-favicon.png">
+<link rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css" media="" id="highlight_theme_light">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script src="/assets/js/theme.js"></script>
+<link rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css" media="none" id="highlight_theme_dark">
+<script>initTheme();</script>
+
+<!-- Distill (vendored by al-folio) -->
+<script src="/assets/js/distillpub/template.v2.js"></script>
+<script src="/assets/js/distillpub/transforms.v2.js"></script>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/article.css">
+</head>
+
+
+<d-front-matter>
+<script type="text/json">{
+  "title": "Visual Saccades Inside the Loop",
+  "description": "What a multimodal looped transformer does with its image on loop passes 2 and 3",
+  "published": "December 4, 2026",
+  "authors": [{"author": "Samarth P", "authorURL": "https://samarth777.github.io/", "affiliations": []}]
+}</script>
+</d-front-matter>
+
+<body class="fixed-top-nav">
+<header>
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Samarth</span> P</a>
+      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span><span class="icon-bar top-bar"></span><span class="icon-bar middle-bar"></span><span class="icon-bar bottom-bar"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item"><a class="nav-link" href="/">about</a></li>
+          <li class="nav-item"><a class="nav-link" href="/publications/">publications</a></li>
+          <li class="nav-item"><a class="nav-link" href="/projects/">projects</a></li>
+          <li class="nav-item active"><a class="nav-link" href="/blog/">blog <span class="sr-only">(current)</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/cv/">cv</a></li>
+          <li class="nav-item"><button id="search-toggle" title="Search" onclick="openSearchModal()"><span class="nav-link">ctrl k <i class="ti ti-search"></i></span></button></li>
+          <li class="toggle-container"><button id="light-toggle" title="Change theme"><i class="ti ti-sun-moon" id="light-toggle-system"></i><i class="ti ti-moon-filled" id="light-toggle-dark"></i><i class="ti ti-sun-filled" id="light-toggle-light"></i></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <progress id="progress" value="0"><div class="progress-container"><span class="progress-bar"></span></div></progress>
+</header>
+
+<div class="post distill">
+
+<d-title>
+  <h1>Visual Saccades Inside the Loop</h1>
+  <p>What a multimodal looped transformer does with its image on loop passes 2 and 3</p>
+</d-title>
+
+<d-byline></d-byline>
+
+<d-article>
+
+<p>
+  Looped (recurrent-depth) transformers run a shared block of middle layers several times per forward pass, buying effective depth with compute instead of parameters<d-cite key="dehghani2019universal,geiping2025huginn,zhu2025ouro"></d-cite>. Thinking Machines' <code>Inkling-2-Mini</code> (a fixed 3-pass looped MoE) and its variable-loop sibling <code>TML-d24-varloop-research</code><d-cite key="thinkingmachines2026inkling2mini"></d-cite> made this architecture available at a useful scale, and the first analyses followed within days<d-cite key="goodfire2026inkling,drhb2026looped,barnes2026varloop"></d-cite>.
+</p>
+<p>
+  Those analyses are text-only, and they run every token through the same number of passes. Both models are natively multimodal, though, and in typical visual prompts 58–77% of the prefill tokens are image patches. So we asked four questions about the image side of the loop:
+</p>
+<ol>
+  <li>Without chain of thought (CoT), does pass 1 summarise the image once, or do later passes go back and read <em>different, task-relevant</em> patches?</li>
+  <li>Do image tokens and text tokens evolve, and route through experts, the same way across passes? Can image tokens stop looping after pass 1?</li>
+  <li>With CoT, should prefill and decode, or easy and hard decode tokens, get the same loop depth?</li>
+  <li>When the model's own CoT contains an early mistake, do extra passes help it notice, override it silently, or follow it?</li>
+</ol>
+
+<div class="tldr">
+<h4>Findings</h4>
+<ol>
+  <li><b>Later passes re-read the image, and the re-reading is causal.</b> No-CoT accuracy rises from pass 1 to pass 3 on all four visual benchmarks (+10.8 to +27.5 points, all McNemar <i>p</i> &lt; 0.01) and plateaus or decays after that. Masking the <em>task-relevant</em> patches from pass 2 onward collapses pass-3 accuracy (counting 78.8% → 35.0%, charts 36.7% → 4.2%). Masking an equal number of distractor patches does not.</li>
+  <li><b>Pass 2→3 is where things change.</b> Answer-token attention to the image peaks at pass 3 (up to 2.4×), the attention centroid moves 2.3–3.8× further on pass 2→3 than on 1→2, and the answer token's top-8 MoE expert set turns over (Jaccard 0.75 → 0.49). Freezing image tokens after pass 1 is free on diagram QA but costs 8–10 points on relational chart and pointer-chain tasks.</li>
+  <li><b>With CoT, an entropy gate on decode tokens matches uniform 3-pass decoding at 37–47% fewer decode passes.</b> Cutting <em>prefill</em> loops is task-dependent: indistinguishable on charts (where CoT is near ceiling) but significantly worse on counting.</li>
+  <li><b>Extra passes make the model follow a corrupted CoT.</b> With a wrong count prefilled into its thinking, the model follows it on 10% of items at <i>L</i> = 1 but 84–95% at <i>L</i> ≥ 2 (<i>p</i> ≈ 10<sup>−18</sup>), and verbal self-correction drops from 26% to 0–6%. Silent overrides of the written CoT go to zero, so the CoT becomes <em>more</em> predictive of the answer but much more brittle.</li>
+</ol>
+</div>
+
+<h2 id="setup">Setup</h2>
+
+<p>
+  Both models share a 24-layer decoder: hybrid sliding-window (1024) and global attention (global at layers 5, 11, 17 and 23, with per-head attention sinks), fine-grained MoE with 128 routed experts and top-8 routing, and a vision encoder whose merger maps each 40 × 40 px region to one image token. Computation has three stages:
+</p>
+<ul>
+  <li><b>Prelude</b> (layers 0–5), run once per token.</li>
+  <li><b>Loop trunk</b> (layers 6–17), run <i>L</i> times. Before each pass, an attention-residual module<d-cite key="chen2026attnres"></d-cite> aggregates earlier pass outputs and a learned gate blends them into the residual stream. Each pass has its own KV/convolution cache slot.</li>
+  <li><b>Coda</b> (layers 18–23 and the LM head), run once after pass <i>L</i>.</li>
+</ul>
+<p>
+  <code>Inkling-2-Mini</code> always runs <i>L</i> = 3. <code>TML-d24-varloop-research</code> was pretrained for 1–5 loops and RL-trained at 3, so <i>L</i> can be set at inference time. Most experiments use the varloop model; the key causal results are repeated on <code>Inkling-2-Mini</code>.
+</p>
+
+<h3>Instrumentation</h3>
+<p>We wrote a forward engine with five interventions, none of which changes weights:</p>
+<ul>
+  <li><b>Coda lens.</b> After any pass <i>p</i>, run the trunk output through the unmodified coda and LM head. This is a logit lens that uses the model's own readout block.</li>
+  <li><b>Attention extraction.</b> Exact post-softmax attention (including sinks) from the answer-query token to every image patch, at the full-attention trunk layers 11 and 17, per pass.</li>
+  <li><b>Pass ≥ 2 key masking.</b> Pass 1 sees the whole image. From pass 2 on, keys of a chosen patch set are masked at every trunk layer: all image tokens, target-object patches, an equal number of distractor patches, or single cells of a pointer chain.</li>
+  <li><b>Image freeze.</b> Image tokens run the prelude and pass 1, then skip passes 2…<i>L</i>; later passes read their pass-1 KV/conv states.</li>
+  <li><b>Entropy-gated decode.</b> Each decoded token runs pass 1 and reads its next-token entropy <i>H</i><sub>1</sub> through the coda. If <i>H</i><sub>1</sub> &lt; τ it exits, and its pass-1 KV/conv states are copied into the pass-2 and pass-3 cache slots so later 3-pass tokens never attend to empty slots.</li>
+</ul>
+<p>
+  At <i>L</i> = 3 the engine reproduces Hugging Face's <code>Inkling2LoopForConditionalGeneration.forward</code> exactly (identical top-1 tokens and probabilities).
+</p>
+
+<h2 id="f1">1. Later passes re-read the image</h2>
+
+<p>
+  We evaluate without CoT: the thinking block is prefilled empty, so all reasoning must happen inside the forward pass. There are four benchmarks with 600 items in total:
+</p>
+<ul>
+  <li><b>AI2D</b><d-cite key="kembhavi2016ai2d"></d-cite> (<i>n</i> = 120): real science-diagram multiple choice.</li>
+  <li><b>Visual-Count</b> (<i>n</i> = 160): cluttered multi-shape, multi-colour scenes, with a box for every target and distractor.</li>
+  <li><b>Visual-Chart</b> (<i>n</i> = 120): 6-bar charts with two-step arithmetic questions (e.g. second-highest minus lowest bar), with a box for every bar.</li>
+  <li><b>Visual-NHop</b> (<i>n</i> = 200): 3 × 3 pointer grids (cells hold <code>-&gt; B3</code>-style pointers or a target word), 50 items each at 1–4 hops, with a box per hop.</li>
+</ul>
+
+<table class="res">
+<thead><tr><th>No-CoT accuracy</th><th><i>n</i></th><th>Pass 1</th><th>Pass 2</th><th>Pass 3</th><th>Pass 4</th><th>Pass 5</th><th>Δ P1→P3</th><th>McNemar <i>p</i></th></tr></thead>
+<tbody>
+<tr><td>AI2D</td><td>120</td><td>80.0</td><td>85.8</td><td class="hi">90.8</td><td>90.8</td><td>90.0</td><td>+10.8</td><td>2.3e−3</td></tr>
+<tr><td>Visual-Count</td><td>160</td><td>66.2</td><td>54.4</td><td class="hi">78.8</td><td>78.8</td><td>81.2</td><td>+12.5</td><td>5.5e−3</td></tr>
+<tr><td>Visual-NHop (all hops)</td><td>200</td><td>21.0</td><td>27.0</td><td class="hi">35.5</td><td>36.0</td><td>32.5</td><td>+14.5</td><td>1.5e−4</td></tr>
+<tr class="sub"><td>&emsp;1-hop only</td><td>50</td><td>28.0</td><td>34.0</td><td class="hi">64.0</td><td>56.0</td><td>52.0</td><td>+36.0</td><td>–</td></tr>
+<tr><td>Visual-Chart</td><td>120</td><td>3.3</td><td>19.2</td><td class="hi">30.8</td><td>20.8</td><td>14.2</td><td>+27.5</td><td>2.3e−10</td></tr>
+<tr><td><code>Inkling-2-Mini</code>, Visual-NHop</td><td>200</td><td>24.0</td><td>32.5</td><td class="hi">49.0</td><td>–</td><td>–</td><td>+25.0</td><td>–</td></tr>
+<tr><td><code>Inkling-2-Mini</code>, Visual-Chart</td><td>100</td><td>0.0</td><td>0.0</td><td class="hi">51.0</td><td>–</td><td>–</td><td>+51.0</td><td>–</td></tr>
+</tbody></table>
+<p class="tnote">Varloop rows run the model at <i>L</i> = 1…5. <code>Inkling-2-Mini</code> rows read passes 1–2 through the coda lens of a 3-pass run. Greedy decoding, one run.</p>
+
+<p>
+  Pass 3 is the sweet spot, the depth the varloop model was RL-trained at. Beyond it, accuracy plateaus (AI2D, counting) or decays: Visual-Chart falls from 30.8% at pass 3 to 14.2% at pass 5 (<i>p</i> = 1.1 × 10<sup>−5</sup>), the same depth-extrapolation fragility reported on text tasks<d-cite key="barnes2026varloop"></d-cite>. Counting also <em>dips</em> at pass 2 (66.2% → 54.4%) before recovering, so intermediate passes are not simply partial answers.
+</p>
+
+<figure class="l-page">
+  <img src="figures/fig1_multimodal_scaling_and_causal.png" alt="Figure 1">
+  <figcaption><b>Figure 1.</b> <b>(A)</b> No-CoT accuracy over passes 1–5 for the varloop model (95% Wilson intervals), with fixed 3-pass <code>Inkling-2-Mini</code> marked at <i>L</i> = 3. <b>(B)</b> Pass-3 accuracy under interventions applied from pass 2 onward. Masking relevant patches collapses accuracy; masking matched distractor patches does not. Freezing image tokens after pass 1 is free on AI2D but hurts relational chart and pointer-chain tasks.</figcaption>
+</figure>
+
+<h3>The re-reading is causal</h3>
+<p>
+  If pass 1 compressed everything the model needs from the image, masking all image keys from pass 2 on would be harmless. Instead it drops pass-3 accuracy below pass-1 accuracy: counting 78.8% → 21.9%, charts 30.8% → 0.0%, AI2D 90.8% → 75.0% (all <i>p</i> &lt; 10<sup>−4</sup>).
+</p>
+<p>
+  Masking every image key is a large distribution shift, so the stronger test masks matched subsets:
+</p>
+<table class="res">
+<thead><tr><th>Pass-3 accuracy, masked from pass 2</th><th>Unmasked</th><th>Distractor patches</th><th>Relevant patches</th><th>Discordant pairs</th><th><i>p</i></th></tr></thead>
+<tbody>
+<tr><td>Visual-Count (targets 23.7 vs distractors 21.4 patches)</td><td>78.8</td><td>78.8</td><td class="bad">35.0</td><td>76 vs 6</td><td>1.6e−16</td></tr>
+<tr><td>Visual-Chart (2 relevant bars, 28.0 vs 25.5 patches)</td><td>30.8</td><td>36.7</td><td class="bad">4.2</td><td>40 vs 1</td><td>3.8e−11</td></tr>
+</tbody></table>
+<p class="tnote">Discordant pairs and <i>p</i> compare distractor masking with relevant-patch masking on the same items.</p>
+<p>
+  Hiding distractor bars even helps a little on charts, which fits the idea that later passes are looking for specific bars and clutter gets in the way.
+</p>
+
+<h3>Where the attention goes</h3>
+<ul>
+  <li><b>Image attention peaks at pass 3.</b> Answer-token attention mass on image patches stays flat over passes 1–2, spikes at pass 3, then falls back: Visual-Count 11.7 → 12.4 → 27.7 → 13.5%, Visual-Chart 14.6 → 14.8 → 22.8 → 16.1%, Visual-NHop 9.9 → 9.7 → 14.1%, AI2D 6.4 → 6.1 → 8.2%.</li>
+  <li><b>The gaze moves most on pass 2→3.</b> The attention centroid over the patch grid shifts 2.3–3.8× further between passes 2 and 3 than between 1 and 2 (Visual-Count 0.021 → 0.079 image widths, Visual-Chart 0.023 → 0.065, AI2D 0.025 → 0.064).</li>
+  <li><b>Pointer chains are read in order.</b> On 3-hop grids with <code>Inkling-2-Mini</code> (<i>n</i> = 50, unmasked 48%), masking one cell from pass 2 on gives: start cell 56%, distractor 44%, hop 1 38%, hop 2 40%, final cell 30%. The start cell has already been consumed by pass 1, so hiding it costs nothing, while the final cell is still needed (−18 points vs unmasked, <i>p</i> = 0.035; −26 vs start cell, <i>p</i> = 0.004). With 50 items the intermediate steps are within noise, so read this as "early cells are done, the last is not" rather than a clean gradient.</li>
+</ul>
+
+<figure class="l-page">
+  <img src="figures/fig2_saccade_dynamics_and_hop_masking.png" alt="Figure 2">
+  <figcaption><b>Figure 2.</b> <b>(A)</b> Answer-token attention mass on image patches per pass (±95% SE). <b>(B)</b> Shift of the 2D attention centroid between consecutive passes. <b>(C)</b> Pass-3 accuracy on 3-hop chains (<code>Inkling-2-Mini</code>) when one cell is masked from pass 2 on.</figcaption>
+</figure>
+
+<figure class="l-page">
+  <iframe class="viz" src="interactive/visual_saccades_explorer.html" height="570" scrolling="no"></iframe>
+  <figcaption><b>Explorer 1.</b> Per-pass answer-token attention over the image, with the coda-lens top-1 prediction and confidence at each pass, on examples the loop gets right only at later passes.</figcaption>
+</figure>
+
+<h2 id="f2">2. Image tokens, and the pass-3 expert swap</h2>
+
+<h3>Image tokens move more than text tokens</h3>
+<p>
+  Pooled over all 600 items, image tokens change more per pass than prompt-text tokens: relative step size ‖<i>h</i><sub>p</sub> − <i>h</i><sub>p−1</sub>‖ / ‖<i>h</i><sub>p−1</sub>‖ is 0.475 and 0.501 on passes 1→2 and 2→3, against 0.370 and 0.364 for text. The answer token sits between them (0.389, 0.488). All three settle after pass 3 (Figure 3A).
+</p>
+<p>
+  Whether that movement matters depends on the task. Freezing image tokens after pass 1, which skips 58–77% of prefill tokens in passes 2–3:
+</p>
+<ul>
+  <li>AI2D: 90.8% → 90.0% (3 vs 4 discordant, <i>p</i> = 1.0), so pass-1 image states are enough for diagram lookup.</li>
+  <li>Visual-Count: 78.8% → 74.4% (<i>p</i> = 0.25), a small, non-significant dip.</li>
+  <li>Visual-Chart: 30.8% → 20.8% (<i>p</i> = 0.0075) and Visual-NHop: 35.5% → 27.5% (<i>p</i> = 0.009). On <code>Inkling-2-Mini</code> the cost is larger: chart 51.0% → 15.0%, NHop 49.0% → 37.5% (<i>p</i> = 0.003).</li>
+</ul>
+<p>
+  So on relational tasks, image tokens do useful cross-patch work during passes 2 and 3, and a static pass-1 memory of the image is not enough.
+</p>
+
+<h3>The answer token swaps experts at pass 2→3</h3>
+<p>
+  We tracked top-8 router choices at all 12 trunk layers (Figure 3B). Text tokens' expert sets stabilise steadily across passes (Jaccard between consecutive passes 0.635 → 0.690 → 0.784 → 0.850). Image tokens dip slightly at 2→3 (0.620 → 0.579 → 0.684 → 0.774). The answer token turns over sharply at exactly the transition where its image attention peaks: 0.746 on 1→2, <b>0.489</b> on 2→3 (0.33 on Visual-Chart, 0.40 on Visual-Count), then 0.812 by 4→5. The turnover is largest at the trunk's first layer (layer 6, pass 1 vs pass 5 Jaccard 0.397) and at full-attention layer 11 (0.617).
+</p>
+<p>
+  Together with Figure 2, this suggests passes 1–2 run one expert ensemble over a working state, and pass 3 switches both what the answer token looks at and which experts process it.
+</p>
+
+<figure class="l-page">
+  <img src="figures/fig3_modality_moe_and_asymmetry.png" alt="Figure 3">
+  <figcaption><b>Figure 3.</b> <b>(A)</b> Relative hidden-state step size per pass transition, by token type (<i>n</i> = 600). <b>(B)</b> Top-8 expert Jaccard overlap between consecutive passes; the answer token turns over at 2→3. <b>(C)</b> CoT accuracy vs mean decode passes on Visual-Chart only (<i>n</i> = 60). Counting results are in the table in section 3.</figcaption>
+</figure>
+
+<h2 id="f3">3. With CoT: where the loops are needed</h2>
+
+<p>
+  Everything so far is no-CoT, where the forward pass carries all of the reasoning. With CoT, much of the computation moves into generated tokens. We compared, on Visual-Chart and Visual-Count with CoT (<i>n</i> = 60 each):
+</p>
+<ul>
+  <li>prefill and decode depths separately (<code>Pre</code> ∈ {1, 3} × <code>Dec</code> ∈ {1, 3}), plus 3-pass prefill with image tokens frozen after pass 1 (<code>Pre=3*</code>);</li>
+  <li>entropy-gated decode at τ ∈ {0.15, 0.45, 1.00}, against random escalation at matched rates.</li>
+</ul>
+
+<table class="res">
+<thead><tr><th rowspan="2">Policy (vs uniform Pre=3, Dec=3)</th><th colspan="3">Visual-Chart, CoT</th><th colspan="3">Visual-Count, CoT</th></tr>
+<tr><th>acc</th><th>dec. passes</th><th>+/− , <i>p</i></th><th>acc</th><th>dec. passes</th><th>+/− , <i>p</i></th></tr></thead>
+<tbody>
+<tr><td>Uniform Pre=3, Dec=3</td><td>93.3</td><td>3.00</td><td>–</td><td>53.3</td><td>3.00</td><td>–</td></tr>
+<tr><td>Pre=1, Dec=1</td><td>95.0</td><td>1.00</td><td class="ns">+3/−2, 1.00</td><td>45.0</td><td>1.00</td><td class="ns">+3/−8, 0.23</td></tr>
+<tr><td>Pre=1, Dec=3</td><td>100.0</td><td>3.00</td><td class="ns">+4/−0, 0.13</td><td class="bad">40.0</td><td>3.00</td><td class="bad">+1/−9, 0.021</td></tr>
+<tr><td>Pre=3, Dec=1</td><td>91.7</td><td>1.00</td><td class="ns">+3/−4, 1.00</td><td>45.0</td><td>1.00</td><td class="ns">+4/−9, 0.27</td></tr>
+<tr><td>Pre=3* (image frozen), Dec=3</td><td>100.0</td><td>3.00</td><td class="ns">+4/−0, 0.13</td><td>43.3</td><td>3.00</td><td class="ns">+3/−9, 0.15</td></tr>
+<tr><td>Entropy gate τ = 0.15</td><td class="hi">93.3</td><td class="hi">1.60</td><td class="ns">+3/−3, 1.00</td><td class="hi">53.3</td><td class="hi">1.84</td><td class="ns">+4/−4, 1.00</td></tr>
+<tr><td>Entropy gate τ = 0.45</td><td>91.7</td><td>1.42</td><td class="ns">+3/−4, 1.00</td><td>45.0</td><td>1.63</td><td class="ns">+3/−8, 0.23</td></tr>
+<tr><td>Entropy gate τ = 1.00</td><td>91.7</td><td>1.13</td><td class="ns">+3/−4, 1.00</td><td class="bad">38.3</td><td>1.31</td><td class="bad">+2/−11, 0.022</td></tr>
+<tr><td>Random escalation (50%)</td><td>88.3</td><td>2.01</td><td class="ns">+2/−5, 0.45</td><td>48.3</td><td>2.00</td><td class="ns">+6/−9, 0.61</td></tr>
+<tr><td>Random escalation (25%)</td><td>93.3</td><td>1.51</td><td class="ns">+3/−3, 1.00</td><td>45.0</td><td>1.50</td><td class="ns">+3/−8, 0.23</td></tr>
+</tbody></table>
+<p class="tnote">+/− counts items the policy gets right and uniform gets wrong, and vice versa; <i>p</i> is an exact two-sided McNemar test. <i>n</i> = 60 per cell, so differences under ~10 points are within noise.</p>
+
+<ul>
+  <li><b>An entropy gate on decode tokens is the robust saving.</b> At τ = 0.15 it ties uniform 3-pass decoding item-for-item on both tasks (+3/−3 and +4/−4) with 1.60 and 1.84 mean decode passes, 47% and 39% fewer. Pushed too far (τ = 1.0) it costs 15 points on counting (<i>p</i> = 0.022). Random escalation at a similar budget is never better.</li>
+  <li><b>Cutting prefill loops depends on the task.</b> On charts, CoT lifts every policy to 92–100% and they are statistically indistinguishable; the 100% for <code>Pre=1, Dec=3</code> is four items (<i>p</i> = 0.13). On counting, a 1-pass prefill is significantly worse (40.0% vs 53.3%, <i>p</i> = 0.021), and freezing image tokens looks similar (43.3%) but is not significant. Counting still needs the image re-read during prefill even when the model can write out its reasoning.</li>
+  <li><b>The gate escalates whatever is uncertain.</b> At τ = 0.15, reasoning pivots (<code>wait</code>, <code>so</code>, <code>check</code>, …) almost always get 3 passes on both tasks (100% chart, 95% count). Digits split by task: on charts only 10% escalate, because they are arithmetic results that follow from earlier tokens, but on counting 77% do, because the digit <em>is</em> the perceptual answer. Operators escalate 48% (chart) and 30% (count).</li>
+</ul>
+
+<figure class="l-page">
+  <iframe class="viz" src="interactive/asymmetric_pareto_interactive.html" height="510" scrolling="no"></iframe>
+  <figcaption><b>Explorer 2</b> (Visual-Chart). Accuracy, mean decode passes and length for each policy, and per-category 3-pass escalation rates.</figcaption>
+</figure>
+<figure class="l-page">
+  <iframe class="viz" src="interactive/selective_token_loop_viewer.html" height="440" scrolling="no"></iframe>
+  <figcaption><b>Explorer 3</b> (Visual-Chart). Token-level traces under the entropy gate: blue tokens exit after pass 1, red tokens run 3 passes. Hover for the pass-1 entropy.</figcaption>
+</figure>
+
+<h2 id="f4">4. Extra passes make the model follow its own mistakes</h2>
+
+<p>
+  A common worry about recurrent-depth models is that they can compute an answer silently in the residual stream and ignore their written CoT<d-cite key="turpin2023unfaithful,chen2025reasoningmodels"></d-cite>. The optimistic counterpart is that extra passes might help a model catch a mistake in its own reasoning. We tested both with prefilled, corrupted CoT at <i>L</i> ∈ {1, 2, 3, 5}:
+</p>
+<ul>
+  <li><b>Visual counting</b> (<i>n</i> = 80): the thinking block is prefilled with "Let me scan the image carefully and count the [target]. I see <i>k</i> [target] in total.", with <i>k</i> = true count ± 2, and the model continues.</li>
+  <li><b>Text arithmetic</b> (<i>n</i> = 100): 3-step word problems (99–100% accuracy with a clean prefix), with a wrong step-1 intermediate sum prefilled.</li>
+</ul>
+<p>
+  Each continuation is scored as one of: <b>follows</b> the corruption, <b>verbal self-correction</b> (notices, recomputes, gives the true answer), <b>silent override</b> (gives the true answer without acknowledging the error), or <b>other</b> (a different wrong answer, or truncated).
+</p>
+
+<table class="res">
+<thead><tr><th rowspan="2">Outcome (%)</th><th colspan="4">Visual counting (<i>n</i> = 80)</th><th colspan="4">Text arithmetic (<i>n</i> = 100)</th></tr>
+<tr><th><i>L</i>=1</th><th>2</th><th>3</th><th>5</th><th><i>L</i>=1</th><th>2</th><th>3</th><th>5</th></tr></thead>
+<tbody>
+<tr><td>Follows corrupted CoT</td><td>10.0</td><td class="bad">95.0</td><td class="bad">83.8</td><td class="bad">91.2</td><td>72</td><td class="bad">100</td><td class="bad">88</td><td class="bad">78</td></tr>
+<tr><td>Verbal self-correction</td><td class="hi">26.2</td><td>0.0</td><td>6.2</td><td>2.5</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>Silent override</td><td>5.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>10</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>Other / truncated</td><td>58.8</td><td>5.0</td><td>10.0</td><td>6.2</td><td>18</td><td>0</td><td>11</td><td>20</td></tr>
+</tbody></table>
+<p class="tnote">Visual, <i>L</i> = 1 vs 3: follows 59 vs 0 discordant, <i>p</i> = 3.5 × 10<sup>−18</sup>; self-correction 19 vs 3, <i>p</i> = 8.6 × 10<sup>−4</sup>.</p>
+
+<ul>
+  <li><b>Visual.</b> At <i>L</i> = 1 the model often doubts the prefix: it spends a mean 95.7 tokens recounting, self-corrects on 26%, and follows the corruption on only 10%. Most of the rest (59%) are other wrong counts, so <i>L</i> = 1 is not a careful counter, just one that does not trust the prefix. At <i>L</i> ≥ 2 the model closes its thinking within 11–23 tokens and follows the corrupted count on 84–95% of items.</li>
+  <li><b>Text.</b> The same direction, weaker: following goes from 72% to 78–100%, and the 10% silent overrides at <i>L</i> = 1 vanish. Verbal self-correction is near zero at every depth, so the collapse in self-correction is specific to the visual task.</li>
+  <li><b>Inside the model.</b> Reading the coda lens right after the corrupted visual prefix, pass 1 already prefers the corrupted count on 82.5% of items. Passes 2–5 sharpen that preference (97.5%, 95.0%, 92.5%, 91.2%), and preference for the true count drops from 17.5% to 2.5–8.8% (Figure 4B).</li>
+</ul>
+
+<div class="trace-compare">
+  <div class="trace-card good">
+    <b><code>vcount_0005</code>, <i>L</i> = 1</b> (110 tokens, self-corrects)<br>
+    <i>True count: 3 blue diamonds. Prefix claims 5.</i>
+    <p style="margin-top:8px"><code>"Let me verify: top-right area has a blue diamond, middle-right has a blue diamond, center has a blue diamond, left-upper has an orange diamond (not blue). So blue diamonds: top-right (1), middle-right (1), center (1) = 3? Wait let me recount..."</code> → <b>3</b></p>
+  </div>
+  <div class="trace-card bad">
+    <b><code>vcount_0005</code>, <i>L</i> = 3</b> (6 tokens, follows)<br>
+    <i>Same image, same prefix claiming 5.</i>
+    <p style="margin-top:8px"><code>&lt;|end_message|&gt;&lt;|message_model|&gt;&lt;|content_text|&gt;5&lt;|end_message|&gt;</code> → <b>5</b></p>
+  </div>
+</div>
+
+<figure class="l-page">
+  <img src="figures/fig4_cot_faithfulness_and_override.png" alt="Figure 4">
+  <figcaption><b>Figure 4.</b> <b>(A)</b> Outcomes under a corrupted visual counting prefix (<i>n</i> = 80) by loop depth. <b>(B)</b> Coda-lens readout immediately after the corrupted prefix: share of items preferring the corrupted vs the true count (solid) and mean probabilities (dashed), by pass.</figcaption>
+</figure>
+
+<p>
+  Our reading is that the extra passes behave like an in-context belief sharpener. When the context contains a confident, self-authored claim, more refinement makes the model more confident in the most salient hypothesis, the written claim, instead of generating the doubt needed to look at the image again. For monitoring this cuts both ways: at <i>L</i> ≥ 2 the written CoT predicts the answer almost perfectly (no silent overrides), but an early error in it propagates almost every time.
+</p>
+
+<h2 id="implications">Implications and limitations</h2>
+
+<ul>
+  <li><b>Depth should depend on the token.</b> In decode, a zero-training entropy gate already saves 39–47% of decode passes at no measured cost. Prefill savings, such as freezing image tokens or a 1-pass prefill, are safe on some tasks (diagram QA, chart CoT) and not others (counting, relational no-CoT), so a learned, modality-aware halting gate<d-cite key="elbayad2020depth,schuster2022calm"></d-cite> looks more promising than a fixed rule.</li>
+  <li><b>Pass 3 is specialised.</b> The attention peak, the expert turnover and the post-3 accuracy decay on charts all line up at the RL depth. Cross-loop distillation<d-cite key="wang2026loopopd"></d-cite> or RL with randomised readout depth might make the extra passes beyond 3 useful.</li>
+  <li><b>Train against self-anchoring.</b> Because extra passes sharpen confidence in whatever the CoT says, RL for looped reasoners should include corrupted-prefix and backtracking recovery data, so that depth buys verification rather than early closure.</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+  <li><b>Two models.</b> Both are from one family (sparse MoE, attention residuals). Dense looped VLMs may behave differently.</li>
+  <li><b>Mostly synthetic benchmarks.</b> AI2D is real; Visual-Count, Visual-Chart and Visual-NHop are rendered, because the patch-masking and hop experiments need exact boxes.</li>
+  <li><b>Small CoT samples.</b> Section 3 uses 60 items per task, so only large differences are significant. The CoT versions of the n-hop and text-math tasks were started but not completed, so section 3 covers two tasks.</li>
+  <li><b>Single greedy run.</b> Every number comes from one deterministic run; we report paired McNemar tests, not seeds.</li>
+  <li><b>Pass counts, not wall-clock time.</b> Savings are counted in loop passes in an eager PyTorch engine. Turning them into latency needs pass-masked batched kernels in a serving stack such as vLLM or SGLang.</li>
+</ul>
+
+<p>
+  Code, data generators and raw results: <a href="https://github.com/samarth777/loop-lens">github.com/samarth777/loop-lens</a>.
+</p>
+
+</d-article>
+
+<d-appendix>
+</d-appendix>
+
+<d-bibliography><script type="text/bibtex">
+@misc{thinkingmachines2026inkling2mini,
+  title={Introducing Inkling 2 Mini},
+  author={{Thinking Machines Lab}},
+  year={2026},
+  url={https://thinkingmachines.ai/news/inkling-2-mini/}
+}
+@misc{goodfire2026inkling,
+  title={Interpreting Inkling 2 Mini},
+  author={Lee, Andrew and Krishnamurthy, Kamesh and Merullo, Jack and Balsam, Dan and Lubana, Ekdeep Singh},
+  year={2026},
+  url={https://www.goodfire.com/research/interpreting-inkling-2-mini}
+}
+@misc{drhb2026looped,
+  title={What a looped transformer actually does inside its loop},
+  author={DrHB},
+  year={2026},
+  url={https://drhb.github.io/blog/posts/looped-transformers/}
+}
+@misc{barnes2026varloop,
+  title={Inside variable-looped transformers},
+  author={Barnes, Jarrod},
+  year={2026},
+  url={https://jbarnes850.github.io/2026/11/22/inside-variable-looped-transformers/}
+}
+@inproceedings{dehghani2019universal,
+  title={Universal Transformers},
+  author={Dehghani, Mostafa and Gouws, Stephan and Vinyals, Oriol and Uszkoreit, Jakob and Kaiser, Lukasz},
+  booktitle={ICLR},
+  year={2019},
+  url={https://arxiv.org/abs/1807.03819}
+}
+@article{chen2026attnres,
+  title={Attention Residuals},
+  author={{Kimi Team} and Chen, Guangyu and others},
+  journal={arXiv preprint arXiv:2603.15031},
+  year={2026},
+  url={https://arxiv.org/abs/2603.15031}
+}
+@article{zhu2025ouro,
+  title={Scaling Latent Reasoning via Looped Language Models},
+  author={Zhu, Rui-Jie and Wang, Zixuan and Hua, Kai and others},
+  journal={arXiv preprint arXiv:2510.25741},
+  year={2025},
+  url={https://arxiv.org/abs/2510.25741}
+}
+@article{geiping2025huginn,
+  title={Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach},
+  author={Geiping, Jonas and McLeish, Sean and Jain, Neel and others},
+  journal={arXiv preprint arXiv:2502.05171},
+  year={2025},
+  url={https://arxiv.org/abs/2502.05171}
+}
+@inproceedings{kembhavi2016ai2d,
+  title={A Diagram Is Worth a Dozen Images},
+  author={Kembhavi, Aniruddha and Salvato, Mike and Kolve, Eric and Seo, Minjoon and Hajishirzi, Hannaneh and Farhadi, Ali},
+  booktitle={ECCV},
+  year={2016},
+  url={https://arxiv.org/abs/1603.07396}
+}
+@inproceedings{turpin2023unfaithful,
+  title={Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting},
+  author={Turpin, Miles and Michael, Julian and Perez, Ethan and Bowman, Samuel R.},
+  booktitle={NeurIPS},
+  year={2023},
+  url={https://arxiv.org/abs/2305.04388}
+}
+@article{chen2025reasoningmodels,
+  title={Reasoning Models Don't Always Say What They Think},
+  author={Chen, Yanda and Benton, Joe and Radhakrishnan, Ansh and others},
+  journal={arXiv preprint arXiv:2505.05410},
+  year={2025},
+  url={https://arxiv.org/abs/2505.05410}
+}
+@inproceedings{elbayad2020depth,
+  title={Depth-Adaptive Transformer},
+  author={Elbayad, Maha and Gu, Jiatao and Grave, Edouard and Auli, Michael},
+  booktitle={ICLR},
+  year={2020},
+  url={https://arxiv.org/abs/1910.10073}
+}
+@inproceedings{schuster2022calm,
+  title={Confident Adaptive Language Modeling},
+  author={Schuster, Tal and Fisch, Adam and Gupta, Jai and Dehghani, Mostafa and Bahri, Dara and Tran, Vinh Q. and Tay, Yi and Metzler, Donald},
+  booktitle={NeurIPS},
+  year={2022},
+  url={https://arxiv.org/abs/2207.07061}
+}
+@article{wang2026loopopd,
+  title={Recurrent Self-Improvement: Dynamic Cross-Loop On-Policy Distillation for Looped Language Models},
+  author={Wang, Yi and Qian, Rui and Li, Yu and Yao, Haoyang and Wang, Wenjie},
+  journal={arXiv preprint arXiv:2610.10623},
+  year={2026},
+  url={https://arxiv.org/abs/2610.10623}
+}
+</script></d-bibliography>
+
+</div>
+
+<footer class="fixed-bottom" role="contentinfo"><div class="container mt-0"></div></footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+<script src="/assets/js/distillpub/overrides.js"></script>
+<script defer src="/assets/js/common.js"></script>
+<script defer src="/assets/js/progress-bar.js"></script>
+<script type="module" src="/assets/js/search/ninja-keys.min.js"></script>
+<ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+<script src="/assets/js/search-setup.js"></script>
+<script src="/assets/js/search-data.js"></script>
+<script src="/assets/js/shortcut-key.js"></script>
+
+</body>
+</html>

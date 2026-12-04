@@ -1,0 +1,5364 @@
+{
+  "visual_count": {
+    "n": 160,
+    "mask_target_by_pass": [
+      0.6125,
+      0.5625,
+      0.35,
+      0.325,
+      0.31875
+    ],
+    "mask_distractor_by_pass": [
+      0.6125,
+      0.5375,
+      0.7875,
+      0.83125,
+      0.8125
+    ],
+    "mean_tgt_patches": 23.70625,
+    "mean_dist_patches": 21.40625,
+    "items": [
+      {
+        "id": "vcount_0000",
+        "n_tgt_patches": 29,
+        "n_dist_patches": 16,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0001",
+        "n_tgt_patches": 24,
+        "n_dist_patches": 24,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0002",
+        "n_tgt_patches": 21,
+        "n_dist_patches": 21,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0003",
+        "n_tgt_patches": 24,
+        "n_dist_patches": 24,
+        "mask_target_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0004",
+        "n_tgt_patches": 12,
+        "n_dist_patches": 12,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0005",
+        "n_tgt_patches": 14,
+        "n_dist_patches": 14,
+        "mask_target_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0006",
+        "n_tgt_patches": 31,
+        "n_dist_patches": 31,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0007",
+        "n_tgt_patches": 36,
+        "n_dist_patches": 24,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0008",
+        "n_tgt_patches": 30,
+        "n_dist_patches": 24,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0009",
+        "n_tgt_patches": 10,
+        "n_dist_patches": 10,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0010",
+        "n_tgt_patches": 22,
+        "n_dist_patches": 22,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0011",
+        "n_tgt_patches": 26,
+        "n_dist_patches": 26,
+        "mask_target_correct": [
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0012",
+        "n_tgt_patches": 19,
+        "n_dist_patches": 19,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0013",
+        "n_tgt_patches": 14,
+        "n_dist_patches": 14,
+        "mask_target_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0014",
+        "n_tgt_patches": 36,
+        "n_dist_patches": 25,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0015",
+        "n_tgt_patches": 28,
+        "n_dist_patches": 28,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0016",
+        "n_tgt_patches": 14,
+        "n_dist_patches": 14,
+        "mask_target_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0017",
+        "n_tgt_patches": 40,
+        "n_dist_patches": 40,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0018",
+        "n_tgt_patches": 34,
+        "n_dist_patches": 34,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0019",
+        "n_tgt_patches": 25,
+        "n_dist_patches": 23,
+        "mask_target_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0020",
+        "n_tgt_patches": 35,
+        "n_dist_patches": 25,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0021",
+        "n_tgt_patches": 24,
+        "n_dist_patches": 24,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0022",
+        "n_tgt_patches": 27,
+        "n_dist_patches": 27,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0023",
+        "n_tgt_patches": 37,
+        "n_dist_patches": 37,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0024",
+        "n_tgt_patches": 13,
+        "n_dist_patches": 13,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0025",
+        "n_tgt_patches": 29,
+        "n_dist_patches": 29,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0026",
+        "n_tgt_patches": 32,
+        "n_dist_patches": 32,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0027",
+        "n_tgt_patches": 26,
+        "n_dist_patches": 19,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0028",
+        "n_tgt_patches": 8,
+        "n_dist_patches": 8,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0029",
+        "n_tgt_patches": 14,
+        "n_dist_patches": 14,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0030",
+        "n_tgt_patches": 18,
+        "n_dist_patches": 18,
+        "mask_target_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0031",
+        "n_tgt_patches": 27,
+        "n_dist_patches": 27,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0032",
+        "n_tgt_patches": 32,
+        "n_dist_patches": 22,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0033",
+        "n_tgt_patches": 16,
+        "n_dist_patches": 16,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0034",
+        "n_tgt_patches": 32,
+        "n_dist_patches": 32,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0035",
+        "n_tgt_patches": 21,
+        "n_dist_patches": 21,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0036",
+        "n_tgt_patches": 23,
+        "n_dist_patches": 23,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0037",
+        "n_tgt_patches": 18,
+        "n_dist_patches": 18,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0038",
+        "n_tgt_patches": 28,
+        "n_dist_patches": 28,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0039",
+        "n_tgt_patches": 33,
+        "n_dist_patches": 33,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0040",
+        "n_tgt_patches": 34,
+        "n_dist_patches": 34,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0041",
+        "n_tgt_patches": 24,
+        "n_dist_patches": 24,
+        "mask_target_correct": [
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0042",
+        "n_tgt_patches": 34,
+        "n_dist_patches": 32,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0043",
+        "n_tgt_patches": 17,
+        "n_dist_patches": 17,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0044",
+        "n_tgt_patches": 33,
+        "n_dist_patches": 33,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0045",
+        "n_tgt_patches": 12,
+        "n_dist_patches": 12,
+        "mask_target_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0046",
+        "n_tgt_patches": 20,
+        "n_dist_patches": 20,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0047",
+        "n_tgt_patches": 10,
+        "n_dist_patches": 10,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0048",
+        "n_tgt_patches": 32,
+        "n_dist_patches": 32,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0049",
+        "n_tgt_patches": 17,
+        "n_dist_patches": 17,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0050",
+        "n_tgt_patches": 26,
+        "n_dist_patches": 26,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0051",
+        "n_tgt_patches": 35,
+        "n_dist_patches": 35,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0052",
+        "n_tgt_patches": 34,
+        "n_dist_patches": 32,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0053",
+        "n_tgt_patches": 16,
+        "n_dist_patches": 16,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0054",
+        "n_tgt_patches": 36,
+        "n_dist_patches": 32,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0055",
+        "n_tgt_patches": 27,
+        "n_dist_patches": 27,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0056",
+        "n_tgt_patches": 10,
+        "n_dist_patches": 10,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0057",
+        "n_tgt_patches": 32,
+        "n_dist_patches": 18,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0058",
+        "n_tgt_patches": 27,
+        "n_dist_patches": 27,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0059",
+        "n_tgt_patches": 23,
+        "n_dist_patches": 18,
+        "mask_target_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0060",
+        "n_tgt_patches": 31,
+        "n_dist_patches": 31,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0061",
+        "n_tgt_patches": 33,
+        "n_dist_patches": 20,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0062",
+        "n_tgt_patches": 10,
+        "n_dist_patches": 10,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0063",
+        "n_tgt_patches": 22,
+        "n_dist_patches": 22,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0064",
+        "n_tgt_patches": 25,
+        "n_dist_patches": 25,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0065",
+        "n_tgt_patches": 10,
+        "n_dist_patches": 10,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0066",
+        "n_tgt_patches": 12,
+        "n_dist_patches": 12,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0067",
+        "n_tgt_patches": 34,
+        "n_dist_patches": 32,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0068",
+        "n_tgt_patches": 18,
+        "n_dist_patches": 18,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0069",
+        "n_tgt_patches": 32,
+        "n_dist_patches": 32,
+        "mask_target_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0070",
+        "n_tgt_patches": 32,
+        "n_dist_patches": 32,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0071",
+        "n_tgt_patches": 39,
+        "n_dist_patches": 30,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0072",
+        "n_tgt_patches": 25,
+        "n_dist_patches": 25,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0073",
+        "n_tgt_patches": 16,
+        "n_dist_patches": 16,
+        "mask_target_correct": [
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0074",
+        "n_tgt_patches": 26,
+        "n_dist_patches": 26,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0075",
+        "n_tgt_patches": 29,
+        "n_dist_patches": 15,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0076",
+        "n_tgt_patches": 26,
+        "n_dist_patches": 16,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0077",
+        "n_tgt_patches": 31,
+        "n_dist_patches": 31,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0078",
+        "n_tgt_patches": 28,
+        "n_dist_patches": 20,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0079",
+        "n_tgt_patches": 12,
+        "n_dist_patches": 12,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0080",
+        "n_tgt_patches": 18,
+        "n_dist_patches": 18,
+        "mask_target_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0081",
+        "n_tgt_patches": 25,
+        "n_dist_patches": 25,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0082",
+        "n_tgt_patches": 33,
+        "n_dist_patches": 33,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0083",
+        "n_tgt_patches": 38,
+        "n_dist_patches": 28,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0084",
+        "n_tgt_patches": 31,
+        "n_dist_patches": 20,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0085",
+        "n_tgt_patches": 36,
+        "n_dist_patches": 29,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0086",
+        "n_tgt_patches": 34,
+        "n_dist_patches": 20,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0087",
+        "n_tgt_patches": 17,
+        "n_dist_patches": 17,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0088",
+        "n_tgt_patches": 24,
+        "n_dist_patches": 24,
+        "mask_target_correct": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0089",
+        "n_tgt_patches": 30,
+        "n_dist_patches": 21,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0090",
+        "n_tgt_patches": 23,
+        "n_dist_patches": 23,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0091",
+        "n_tgt_patches": 10,
+        "n_dist_patches": 10,
+        "mask_target_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0092",
+        "n_tgt_patches": 10,
+        "n_dist_patches": 10,
+        "mask_target_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0093",
+        "n_tgt_patches": 28,
+        "n_dist_patches": 24,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0094",
+        "n_tgt_patches": 14,
+        "n_dist_patches": 14,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0095",
+        "n_tgt_patches": 26,
+        "n_dist_patches": 22,
+        "mask_target_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0096",
+        "n_tgt_patches": 13,
+        "n_dist_patches": 13,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0097",
+        "n_tgt_patches": 33,
+        "n_dist_patches": 33,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0098",
+        "n_tgt_patches": 37,
+        "n_dist_patches": 22,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0099",
+        "n_tgt_patches": 14,
+        "n_dist_patches": 14,
+        "mask_target_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0100",
+        "n_tgt_patches": 8,
+        "n_dist_patches": 8,
+        "mask_target_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0101",
+        "n_tgt_patches": 42,
+        "n_dist_patches": 42,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0102",
+        "n_tgt_patches": 12,
+        "n_dist_patches": 12,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0103",
+        "n_tgt_patches": 20,
+        "n_dist_patches": 20,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0104",
+        "n_tgt_patches": 22,
+        "n_dist_patches": 22,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0105",
+        "n_tgt_patches": 18,
+        "n_dist_patches": 18,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0106",
+        "n_tgt_patches": 35,
+        "n_dist_patches": 17,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0107",
+        "n_tgt_patches": 16,
+        "n_dist_patches": 16,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0108",
+        "n_tgt_patches": 27,
+        "n_dist_patches": 19,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0109",
+        "n_tgt_patches": 22,
+        "n_dist_patches": 22,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0110",
+        "n_tgt_patches": 42,
+        "n_dist_patches": 18,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0111",
+        "n_tgt_patches": 28,
+        "n_dist_patches": 28,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0112",
+        "n_tgt_patches": 12,
+        "n_dist_patches": 12,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0113",
+        "n_tgt_patches": 27,
+        "n_dist_patches": 27,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0114",
+        "n_tgt_patches": 23,
+        "n_dist_patches": 23,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0115",
+        "n_tgt_patches": 29,
+        "n_dist_patches": 22,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0116",
+        "n_tgt_patches": 33,
+        "n_dist_patches": 23,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0117",
+        "n_tgt_patches": 25,
+        "n_dist_patches": 25,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0118",
+        "n_tgt_patches": 29,
+        "n_dist_patches": 29,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0119",
+        "n_tgt_patches": 8,
+        "n_dist_patches": 8,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0120",
+        "n_tgt_patches": 19,
+        "n_dist_patches": 19,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0121",
+        "n_tgt_patches": 19,
+        "n_dist_patches": 19,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0122",
+        "n_tgt_patches": 16,
+        "n_dist_patches": 16,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0123",
+        "n_tgt_patches": 14,
+        "n_dist_patches": 14,
+        "mask_target_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0124",
+        "n_tgt_patches": 8,
+        "n_dist_patches": 8,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0125",
+        "n_tgt_patches": 24,
+        "n_dist_patches": 16,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0126",
+        "n_tgt_patches": 14,
+        "n_dist_patches": 14,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0127",
+        "n_tgt_patches": 12,
+        "n_dist_patches": 12,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0128",
+        "n_tgt_patches": 29,
+        "n_dist_patches": 29,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0129",
+        "n_tgt_patches": 23,
+        "n_dist_patches": 23,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0130",
+        "n_tgt_patches": 31,
+        "n_dist_patches": 31,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0131",
+        "n_tgt_patches": 14,
+        "n_dist_patches": 14,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0132",
+        "n_tgt_patches": 10,
+        "n_dist_patches": 10,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0133",
+        "n_tgt_patches": 24,
+        "n_dist_patches": 21,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0134",
+        "n_tgt_patches": 20,
+        "n_dist_patches": 20,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0135",
+        "n_tgt_patches": 24,
+        "n_dist_patches": 18,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0136",
+        "n_tgt_patches": 24,
+        "n_dist_patches": 24,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0137",
+        "n_tgt_patches": 24,
+        "n_dist_patches": 24,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0138",
+        "n_tgt_patches": 22,
+        "n_dist_patches": 22,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0139",
+        "n_tgt_patches": 20,
+        "n_dist_patches": 20,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0140",
+        "n_tgt_patches": 10,
+        "n_dist_patches": 10,
+        "mask_target_correct": [
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0141",
+        "n_tgt_patches": 36,
+        "n_dist_patches": 26,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0142",
+        "n_tgt_patches": 20,
+        "n_dist_patches": 20,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0143",
+        "n_tgt_patches": 16,
+        "n_dist_patches": 16,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0144",
+        "n_tgt_patches": 15,
+        "n_dist_patches": 15,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0145",
+        "n_tgt_patches": 32,
+        "n_dist_patches": 23,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0146",
+        "n_tgt_patches": 17,
+        "n_dist_patches": 17,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0147",
+        "n_tgt_patches": 37,
+        "n_dist_patches": 24,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0148",
+        "n_tgt_patches": 25,
+        "n_dist_patches": 15,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0149",
+        "n_tgt_patches": 33,
+        "n_dist_patches": 33,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0150",
+        "n_tgt_patches": 30,
+        "n_dist_patches": 22,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0151",
+        "n_tgt_patches": 38,
+        "n_dist_patches": 36,
+        "mask_target_correct": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0152",
+        "n_tgt_patches": 14,
+        "n_dist_patches": 14,
+        "mask_target_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0153",
+        "n_tgt_patches": 30,
+        "n_dist_patches": 26,
+        "mask_target_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0154",
+        "n_tgt_patches": 28,
+        "n_dist_patches": 28,
+        "mask_target_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vcount_0155",
+        "n_tgt_patches": 19,
+        "n_dist_patches": 19,
+        "mask_target_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0156",
+        "n_tgt_patches": 10,
+        "n_dist_patches": 10,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0157",
+        "n_tgt_patches": 12,
+        "n_dist_patches": 12,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0158",
+        "n_tgt_patches": 14,
+        "n_dist_patches": 14,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vcount_0159",
+        "n_tgt_patches": 22,
+        "n_dist_patches": 22,
+        "mask_target_correct": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  "visual_chart": {
+    "n": 120,
+    "mask_relevant_by_pass": [
+      0.025,
+      0.016666666666666666,
+      0.041666666666666664,
+      0.016666666666666666,
+      0.008333333333333333
+    ],
+    "mask_distractor_by_pass": [
+      0.025,
+      0.275,
+      0.36666666666666664,
+      0.275,
+      0.125
+    ],
+    "mean_rel_patches": 27.975,
+    "mean_dist_patches": 25.516666666666666,
+    "items": [
+      {
+        "id": "vchart_0000",
+        "n_rel_patches": 22,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0001",
+        "n_rel_patches": 34,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0002",
+        "n_rel_patches": 26,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0003",
+        "n_rel_patches": 24,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0004",
+        "n_rel_patches": 34,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0005",
+        "n_rel_patches": 24,
+        "n_dist_patches": 20,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0006",
+        "n_rel_patches": 24,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0007",
+        "n_rel_patches": 22,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0008",
+        "n_rel_patches": 30,
+        "n_dist_patches": 30,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0009",
+        "n_rel_patches": 26,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0010",
+        "n_rel_patches": 32,
+        "n_dist_patches": 20,
+        "mask_relevant_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0011",
+        "n_rel_patches": 28,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0012",
+        "n_rel_patches": 22,
+        "n_dist_patches": 18,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0013",
+        "n_rel_patches": 30,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0014",
+        "n_rel_patches": 26,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0015",
+        "n_rel_patches": 22,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0016",
+        "n_rel_patches": 34,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0017",
+        "n_rel_patches": 30,
+        "n_dist_patches": 30,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0018",
+        "n_rel_patches": 24,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0019",
+        "n_rel_patches": 34,
+        "n_dist_patches": 20,
+        "mask_relevant_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "mask_distractor_correct": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0020",
+        "n_rel_patches": 30,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0021",
+        "n_rel_patches": 41,
+        "n_dist_patches": 34,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0022",
+        "n_rel_patches": 19,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0023",
+        "n_rel_patches": 33,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0024",
+        "n_rel_patches": 26,
+        "n_dist_patches": 34,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0025",
+        "n_rel_patches": 38,
+        "n_dist_patches": 32,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0026",
+        "n_rel_patches": 28,
+        "n_dist_patches": 30,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0027",
+        "n_rel_patches": 29,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0028",
+        "n_rel_patches": 22,
+        "n_dist_patches": 20,
+        "mask_relevant_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0029",
+        "n_rel_patches": 32,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0030",
+        "n_rel_patches": 24,
+        "n_dist_patches": 32,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0031",
+        "n_rel_patches": 22,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0032",
+        "n_rel_patches": 30,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0033",
+        "n_rel_patches": 24,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0034",
+        "n_rel_patches": 20,
+        "n_dist_patches": 32,
+        "mask_relevant_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0035",
+        "n_rel_patches": 30,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0036",
+        "n_rel_patches": 26,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0037",
+        "n_rel_patches": 32,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0038",
+        "n_rel_patches": 28,
+        "n_dist_patches": 20,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0039",
+        "n_rel_patches": 20,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0040",
+        "n_rel_patches": 29,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0041",
+        "n_rel_patches": 22,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0042",
+        "n_rel_patches": 26,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0043",
+        "n_rel_patches": 34,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0044",
+        "n_rel_patches": 32,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0045",
+        "n_rel_patches": 36,
+        "n_dist_patches": 32,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0046",
+        "n_rel_patches": 28,
+        "n_dist_patches": 18,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0047",
+        "n_rel_patches": 33,
+        "n_dist_patches": 30,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0048",
+        "n_rel_patches": 29,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0049",
+        "n_rel_patches": 24,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0050",
+        "n_rel_patches": 30,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0051",
+        "n_rel_patches": 26,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0052",
+        "n_rel_patches": 26,
+        "n_dist_patches": 18,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0053",
+        "n_rel_patches": 33,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0054",
+        "n_rel_patches": 25,
+        "n_dist_patches": 32,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0055",
+        "n_rel_patches": 31,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0056",
+        "n_rel_patches": 28,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0057",
+        "n_rel_patches": 26,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0058",
+        "n_rel_patches": 16,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0059",
+        "n_rel_patches": 28,
+        "n_dist_patches": 32,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0060",
+        "n_rel_patches": 24,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0061",
+        "n_rel_patches": 34,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0062",
+        "n_rel_patches": 28,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0063",
+        "n_rel_patches": 24,
+        "n_dist_patches": 20,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0064",
+        "n_rel_patches": 24,
+        "n_dist_patches": 18,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0065",
+        "n_rel_patches": 28,
+        "n_dist_patches": 34,
+        "mask_relevant_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0066",
+        "n_rel_patches": 24,
+        "n_dist_patches": 30,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0067",
+        "n_rel_patches": 34,
+        "n_dist_patches": 16,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0068",
+        "n_rel_patches": 28,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0069",
+        "n_rel_patches": 24,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0070",
+        "n_rel_patches": 30,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0071",
+        "n_rel_patches": 37,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0072",
+        "n_rel_patches": 30,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0073",
+        "n_rel_patches": 28,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0074",
+        "n_rel_patches": 28,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0075",
+        "n_rel_patches": 36,
+        "n_dist_patches": 30,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0076",
+        "n_rel_patches": 23,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0077",
+        "n_rel_patches": 22,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0078",
+        "n_rel_patches": 28,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0079",
+        "n_rel_patches": 41,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0080",
+        "n_rel_patches": 28,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0081",
+        "n_rel_patches": 18,
+        "n_dist_patches": 16,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0082",
+        "n_rel_patches": 28,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0083",
+        "n_rel_patches": 22,
+        "n_dist_patches": 20,
+        "mask_relevant_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0084",
+        "n_rel_patches": 29,
+        "n_dist_patches": 30,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0085",
+        "n_rel_patches": 20,
+        "n_dist_patches": 18,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0086",
+        "n_rel_patches": 30,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0087",
+        "n_rel_patches": 26,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0088",
+        "n_rel_patches": 30,
+        "n_dist_patches": 20,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0089",
+        "n_rel_patches": 24,
+        "n_dist_patches": 18,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0090",
+        "n_rel_patches": 24,
+        "n_dist_patches": 30,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0091",
+        "n_rel_patches": 28,
+        "n_dist_patches": 16,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0092",
+        "n_rel_patches": 30,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0093",
+        "n_rel_patches": 28,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0094",
+        "n_rel_patches": 37,
+        "n_dist_patches": 32,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0095",
+        "n_rel_patches": 28,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0096",
+        "n_rel_patches": 31,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0097",
+        "n_rel_patches": 33,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0098",
+        "n_rel_patches": 28,
+        "n_dist_patches": 30,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0099",
+        "n_rel_patches": 32,
+        "n_dist_patches": 30,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0100",
+        "n_rel_patches": 18,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0101",
+        "n_rel_patches": 26,
+        "n_dist_patches": 20,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0102",
+        "n_rel_patches": 35,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0103",
+        "n_rel_patches": 27,
+        "n_dist_patches": 32,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0104",
+        "n_rel_patches": 37,
+        "n_dist_patches": 26,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0105",
+        "n_rel_patches": 28,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0106",
+        "n_rel_patches": 28,
+        "n_dist_patches": 32,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0107",
+        "n_rel_patches": 28,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0108",
+        "n_rel_patches": 24,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0109",
+        "n_rel_patches": 25,
+        "n_dist_patches": 32,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0110",
+        "n_rel_patches": 37,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0111",
+        "n_rel_patches": 22,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0112",
+        "n_rel_patches": 28,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0113",
+        "n_rel_patches": 24,
+        "n_dist_patches": 22,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0114",
+        "n_rel_patches": 31,
+        "n_dist_patches": 30,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0115",
+        "n_rel_patches": 30,
+        "n_dist_patches": 16,
+        "mask_relevant_correct": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "vchart_0116",
+        "n_rel_patches": 32,
+        "n_dist_patches": 28,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0117",
+        "n_rel_patches": 26,
+        "n_dist_patches": 32,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0118",
+        "n_rel_patches": 28,
+        "n_dist_patches": 30,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "vchart_0119",
+        "n_rel_patches": 30,
+        "n_dist_patches": 24,
+        "mask_relevant_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "mask_distractor_correct": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  }
+}

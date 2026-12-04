@@ -1,0 +1,23 @@
+[project]
+name = "loop-lens"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.5.0",
+    "torchvision",
+    "transformers @ git+https://github.com/huggingface/transformers.git",
+    "accelerate>=1.0.0",
+    "safetensors",
+    "einops",
+    "pillow",
+    "datasets>=3.0",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "plotly",
+    "tqdm",
+    "huggingface_hub",
+]
+
+[tool.uv]
+package = false

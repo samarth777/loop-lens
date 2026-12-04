@@ -1,0 +1,595 @@
+{
+  "condition": "chart_p3_d3",
+  "config": {
+    "prefill_passes": 3,
+    "decode_passes": 3,
+    "freeze_image_prefill": false,
+    "selective_mode": "none",
+    "entropy_threshold": 0.25,
+    "random_skip_prob": 0.5
+  },
+  "n": 60,
+  "accuracy": 0.9333333333333333,
+  "mean_decode_passes": 3.0,
+  "mean_tokens": 89.55,
+  "category_loop_stats": {
+    "special": {
+      "count": 1062,
+      "mean_passes": 3.0,
+      "frac_full_loop": 1.0
+    },
+    "stopword": {
+      "count": 84,
+      "mean_passes": 3.0,
+      "frac_full_loop": 1.0
+    },
+    "content_word": {
+      "count": 2029,
+      "mean_passes": 3.0,
+      "frac_full_loop": 1.0
+    },
+    "punctuation": {
+      "count": 939,
+      "mean_passes": 3.0,
+      "frac_full_loop": 1.0
+    },
+    "number": {
+      "count": 796,
+      "mean_passes": 3.0,
+      "frac_full_loop": 1.0
+    },
+    "operator": {
+      "count": 394,
+      "mean_passes": 3.0,
+      "frac_full_loop": 1.0
+    },
+    "reasoning_pivot": {
+      "count": 9,
+      "mean_passes": 3.0,
+      "frac_full_loop": 1.0
+    }
+  },
+  "saved_traces": [],
+  "records": [
+    {
+      "id": "vchart_0000",
+      "target": "52",
+      "pred": "52",
+      "correct": true,
+      "num_tokens": 86,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 62, Beta 19, Gamma 66, Delta 68, Echo 69, Foxtri 16. Highest 69 (Echo), second-highest 68 (Delta). Lowest 16 (Foxtri). Difference 68-16=52. Need final only integer.<|end_message|><|message_model|><|content_text|>52<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0001",
+      "target": "167",
+      "pred": "167",
+      "correct": true,
+      "num_tokens": 43,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Echo bar labeled 75, Foxtrot labeled 92. Sum = 167. Need final only integer.<|end_message|><|message_model|><|content_text|>167<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0002",
+      "target": "36",
+      "pred": "36",
+      "correct": true,
+      "num_tokens": 106,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 36, Beta 63, Gamma 53, Delta 72, Echo 28, Foxtx 66. Need find highest =72. Second-lowest bar's value: sort values 28,36,53,63,66,72. Lowest=28, second-lowest=36. Subtract second-lowest from highest: 72-36=36. Need reply only integer.<|end_message|><|message_model|><|content_text|>36<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0003",
+      "target": "55",
+      "pred": "55",
+      "correct": true,
+      "num_tokens": 119,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer chart question. Need inspect values: Alpha 71, Beta 16, Gamma 78, Delta 43, Echo 44, Foxtx 69. Highest 78 Gamma. Second-highest? Values sorted: 78, 71, 69, 44, 43, 16. Second-highest = 71 (Alpha), since 69 is third. Lowest = 16. Difference = 71 - 16 = 55. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>55<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0004",
+      "target": "164",
+      "pred": "164",
+      "correct": true,
+      "num_tokens": 46,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Alpha labeled 72, Foxtrot labeled 92. Sum = 164. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>164<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0005",
+      "target": "26",
+      "pred": "26",
+      "correct": true,
+      "num_tokens": 135,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 60, Beta 45, Gamma 13, Delta 34, Echo 39, Foxtri 37. Need find second-lowest bar's value. Values sorted: 13 (Gamma lowest), 34 (Delta second-lowest?), 37, 39, 45, 60. Wait Delta 34, Foxtri 37, Echo 39. Yes second-lowest = 34. Highest = 60. Subtract: 60 - 34 = 26. Need reply only integer.<|end_message|><|message_model|><|content_text|>26<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0006",
+      "target": "30",
+      "pred": "57",
+      "correct": false,
+      "num_tokens": 160,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer chart question. Need inspect values: Alpha 27, Beta 57, Gamma 28, Delta 39? Wait image shows Delta label 40? Let's zoom mentally. Bars: Alpha 27, Beta 57, Gamma 28, Delta 40 (label appears 40), Echo 95, Foxtx 37. Need difference between second-highest bar and lowest bar. Highest Echo 95. Second-highest Beta 57. Lowest Alpha 27 (Gamma 28, Foxtx 37). Difference 57 - 27 = 30. Need reply only integer. Ensure if Delta is 39? It doesn't matter. Lowest is 27. Second-highest 57"
+    },
+    {
+      "id": "vchart_0007",
+      "target": "87",
+      "pred": "87",
+      "correct": true,
+      "num_tokens": 41,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Gamma labeled 51, Foxtrot labeled 36. Sum = 87. Need final only integer.<|end_message|><|message_model|><|content_text|>87<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0008",
+      "target": "47",
+      "pred": "47",
+      "correct": true,
+      "num_tokens": 124,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 55, Beta 70, Gamma 43, Delta 56, Echo 19, Foxtx 90. Need second-lowest bar value. Values sorted: 19 (Echo), 43 (Gamma), 55 (Alpha), 56 (Delta), 70 (Beta), 90 (Foxtx). Second-lowest = 43. Highest = 90. Subtract: 90 - 43 = 47. Need final only integer.<|end_message|><|message_model|><|content_text|>47<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0009",
+      "target": "42",
+      "pred": "42",
+      "correct": true,
+      "num_tokens": 74,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 36, Beta 61, Gamma 62, Delta 78, Echo 85, Foxtri 56. Highest 85, second-highest 78, lowest 36. Difference 78-36=42. Need final only integer.<|end_message|><|message_model|><|content_text|>42<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0010",
+      "target": "109",
+      "pred": "109",
+      "correct": true,
+      "num_tokens": 66,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart. Values: Alpha 56, Beta 26, Gamma 37, Delta 87, Echo 53, Foxtr 13. Sum Alpha + Echo = 56 + 53 = 109. Need final only integer.<|end_message|><|message_model|><|content_text|>109<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0011",
+      "target": "51",
+      "pred": "51",
+      "correct": true,
+      "num_tokens": 124,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 61, Beta 84, Gamma 52, Delta 25, Echo 48, Foxtri 33. Need find second-lowest bar value and highest bar value. Values sorted: 25 (Delta) lowest, 33 (Foxtri) second-lowest, 48 Echo, 52 Gamma, 61 Alpha, 84 Beta highest. Subtract second-lowest from highest: 84 - 33 = 51. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>51<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0012",
+      "target": "55",
+      "pred": "55",
+      "correct": true,
+      "num_tokens": 80,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 68, Beta 18, Gamma 13, Delta 34, Echo 56, Foxtx 95. Highest 95, second-highest 68 (Alpha), lowest 13 (Gamma). Difference 68-13=55. Need final only integer.<|end_message|><|message_model|><|content_text|>55<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0013",
+      "target": "139",
+      "pred": "139",
+      "correct": true,
+      "num_tokens": 65,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart. Values: Alpha 68, Beta 71, Gamma 89, Delta 29, Echo 15, Foxtx 75. Sum Alpha+Beta = 68+71 = 139. Need final only integer.<|end_message|><|message_model|><|content_text|>139<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0014",
+      "target": "76",
+      "pred": "76",
+      "correct": true,
+      "num_tokens": 118,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 84, Beta 32, Gamma 93, Delta 13, Echo 19, Foxtx 95. Need subtract second-lowest bar's value from highest bar's value. Values sorted: 13 (Delta lowest), 19 (Echo second-lowest), 32, 84, 93, 95 highest. Highest 95 - second-lowest 19 = 76. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>76<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0015",
+      "target": "49",
+      "pred": "49",
+      "correct": true,
+      "num_tokens": 78,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer chart question. Need inspect values: Alpha 23, Beta 75, Gamma 61, Delta 12, Echo 58, Foxtri 36. Highest 75, second-highest 61, lowest 12. Difference 61-12=49. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>49<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0016",
+      "target": "109",
+      "pred": "109",
+      "correct": true,
+      "num_tokens": 66,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart. Values: Alpha 78, Beta 23, Gamma 38, Delta 64, Echo 71, Foxt 16. Sum Echo + Gamma = 71 + 38 = 109. Need final only integer.<|end_message|><|message_model|><|content_text|>109<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0017",
+      "target": "52",
+      "pred": "52",
+      "correct": true,
+      "num_tokens": 116,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Bars: Alpha 66, Beta 75, Gamma 43, Delta 95, Echo 40, Foxtx 72. Need second-lowest bar's value. Values sorted: 40 (Echo) lowest, 43 (Gamma) second-lowest, 66, 72, 75, 95. Highest 95. Subtract second-lowest from highest: 95 - 43 = 52. Need final only integer.<|end_message|><|message_model|><|content_text|>52<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0018",
+      "target": "51",
+      "pred": "51",
+      "correct": true,
+      "num_tokens": 143,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer chart question. Need inspect values. Bars: Alpha 89, Beta 34, Gamma 21, Delta 39/40? The label appears 40 maybe bar height 39? Echo 70, Foxtx 72. Need determine second-highest bar and lowest bar. Highest Alpha 89. Second-highest Foxtx 72 (since Echo 70). Lowest Gamma 21. Difference 72 - 21 = 51. Need reply only integer. Ensure if Delta label 40 and bar 39, irrelevant. Second-highest could be 72 vs 70. Difference 51.<|end_message|><|message_model|><|content_text|>51<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0019",
+      "target": "173",
+      "pred": "173",
+      "correct": true,
+      "num_tokens": 65,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart. Values: Alpha 91, Beta 41, Gamma 22, Delta 82, Echo 38, Foxt 14. Sum Alpha + Delta = 91 + 82 = 173. Need final only integer.<|end_message|><|message_model|><|content_text|>173<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0020",
+      "target": "42",
+      "pred": "42",
+      "correct": true,
+      "num_tokens": 104,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 19, Beta 94, Gamma 52, Delta 76, Echo 92, Foxtri 88. Highest = 94. Second-lowest: values sorted 19,52,76,88,92,94. Lowest 19, second-lowest 52. Subtract second-lowest from highest: 94 - 52 = 42. Need final only integer.<|end_message|><|message_model|><|content_text|>42<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0021",
+      "target": "24",
+      "pred": "24",
+      "correct": true,
+      "num_tokens": 84,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer chart question. Need inspect values: Alpha 77, Beta 94, Gamma 60, Delta 62, Echo 84, Foxtri 74. Highest 94, second-highest 84 (Echo), lowest 60 (Gamma). Difference 84-60=24. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>24<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0022",
+      "target": "60",
+      "pred": "60",
+      "correct": true,
+      "num_tokens": 69,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart. Values: Alpha 59, Beta 51, Gamma 31, Delta 43, Echo 36, Foxt. 24. Sum Echo + Foxtrot = 36 + 24 = 60. Need final only integer.<|end_message|><|message_model|><|content_text|>60<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0023",
+      "target": "50",
+      "pred": "50",
+      "correct": true,
+      "num_tokens": 137,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 83, Beta 27, Gamma 44, Delta 43, Echo 93, Foxtx 50. Need find second-lowest bar value and highest bar value. Values sorted: 27 (Beta lowest), 43 (Delta second-lowest?), 44 (Gamma), 50, 83, 93. Wait Delta 43 and Gamma 44. Second-lowest is 43. Highest is 93. Subtract: 93 - 43 = 50. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>50<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0024",
+      "target": "55",
+      "pred": "55",
+      "correct": true,
+      "num_tokens": 160,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer chart question. Need inspect values: Alpha 74, Beta 82, Gamma 27, Delta 90, Echo 47, Foxtx 39? The image shows Foxtx label maybe 39? Let's zoom mentally. Bars values printed: Alpha 74, Beta 82, Gamma 27, Delta 90, Echo 47, Foxtx 40? The prompt image text near Foxtx appears '40' maybe. Need determine second-highest bar and lowest bar. Values: 90 highest, 82 second-highest, 74, 47, 40, 27 lowest. Difference = 82 - 27 = 55. Need reply only integer. Ensure if Foxtx is"
+    },
+    {
+      "id": "vchart_0025",
+      "target": "130",
+      "pred": "130",
+      "correct": true,
+      "num_tokens": 45,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Alpha labeled 59, Echo labeled 71. Sum = 130. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>130<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0026",
+      "target": "52",
+      "pred": "52",
+      "correct": true,
+      "num_tokens": 124,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 91, Beta 86, Gamma 39, Delta 41, Echo 22, Foxtx 59. Need find second-lowest bar value and highest bar value. Values sorted: 22 (Echo) lowest, 39 (Gamma) second-lowest, 41 (Delta), 59, 86, 91. Highest 91. Subtract second-lowest from highest: 91 - 39 = 52. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>52<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0027",
+      "target": "41",
+      "pred": "41",
+      "correct": true,
+      "num_tokens": 74,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 32, Beta 68, Gamma 14, Delta 17, Echo 55, Foxtx 48. Highest 68, second-highest 55, lowest 14. Difference 55-14=41. Need final only integer.<|end_message|><|message_model|><|content_text|>41<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0028",
+      "target": "68",
+      "pred": "68",
+      "correct": true,
+      "num_tokens": 41,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Alpha labeled 55, Foxtrot labeled 13. Sum = 68. Need final only integer.<|end_message|><|message_model|><|content_text|>68<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0029",
+      "target": "57",
+      "pred": "57",
+      "correct": true,
+      "num_tokens": 93,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 50, Beta 63, Gamma 52, Delta 29, Echo 86, Foxt 21. Highest = 86. Lowest = 21 (Foxt). Second-lowest = 29 (Delta). Subtract second-lowest from highest: 86 - 29 = 57. Need final only integer.<|end_message|><|message_model|><|content_text|>57<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0030",
+      "target": "51",
+      "pred": "18",
+      "correct": false,
+      "num_tokens": 160,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 61, Beta 18, Gamma 85, Delta 69, Echo 58, Foxtx 27? The image shows 28 maybe. Let's zoom mentally: labels: Alpha 61, Beta 18, Gamma 85, Delta 69, Echo 58, Foxtx 28 (the prompt image text shows 28? It appears '28' above red bar). Need difference between second-highest bar and lowest bar. Highest = 85 (Gamma). Second-highest = 69 (Delta) (since 61,58,28,18). Lowest = 18 (Beta). Difference = 69 - 18 = "
+    },
+    {
+      "id": "vchart_0031",
+      "target": "79",
+      "pred": "79",
+      "correct": true,
+      "num_tokens": 41,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Foxtrot = 34, Beta = 45. Sum = 79. Need final only integer.<|end_message|><|message_model|><|content_text|>79<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0032",
+      "target": "47",
+      "pred": "47",
+      "correct": true,
+      "num_tokens": 116,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Bars: Alpha 45, Beta 39, Gamma 64, Delta 56, Echo 69, Foxtx 92. Need second-lowest bar's value. Values sorted: 39 (Beta) lowest, 45 (Alpha) second-lowest, 56, 64, 69, 92. Highest 92. Subtract second-lowest from highest: 92 - 45 = 47. Need final only integer.<|end_message|><|message_model|><|content_text|>47<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0033",
+      "target": "64",
+      "pred": "64",
+      "correct": true,
+      "num_tokens": 74,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 42, Beta 48, Gamma 37, Delta 14, Echo 92, Foxtri 78. Highest 92, second-highest 78, lowest 14. Difference 78-14=64. Need final only integer.<|end_message|><|message_model|><|content_text|>64<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0034",
+      "target": "77",
+      "pred": "77",
+      "correct": true,
+      "num_tokens": 39,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Gamma labeled 38, Beta labeled 39. Sum = 77. Need final only integer.<|end_message|><|message_model|><|content_text|>77<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0035",
+      "target": "47",
+      "pred": "47",
+      "correct": true,
+      "num_tokens": 130,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Bars: Alpha 20, Beta 79, Gamma 89, Delta 42, Echo 54, Foxtri 51. Need second-lowest bar's value. Values sorted: 20 (Alpha), 42 (Delta), 51 (Foxtri), 54 (Echo), 79 (Beta), 89 (Gamma). Lowest=20, second-lowest=42. Highest=89. Subtract: 89-42=47. Need reply only integer.<|end_message|><|message_model|><|content_text|>47<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0036",
+      "target": "36",
+      "pred": "36",
+      "correct": true,
+      "num_tokens": 82,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 37, Beta 58, Gamma 91, Delta 48, Echo 33, Foxtri 69. Highest 91, second-highest 69 (Foxtri), lowest 33 (Echo). Difference 69-33=36. Need final only integer.<|end_message|><|message_model|><|content_text|>36<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0037",
+      "target": "161",
+      "pred": "161",
+      "correct": true,
+      "num_tokens": 36,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Gamma=80, Beta=81. Sum=161. Need final only integer.<|end_message|><|message_model|><|content_text|>161<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0038",
+      "target": "52",
+      "pred": "53",
+      "correct": false,
+      "num_tokens": 120,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 40, Beta 33, Gamma 17, Delta 43, Echo 64, Foxtx 86. Need subtract second-lowest bar's value from highest bar's value. Values sorted: 17 (Gamma lowest), 33 (Beta second-lowest), 40, 43, 64, 86 highest. Highest - second-lowest = 86 - 33 = 53. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>53<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0039",
+      "target": "33",
+      "pred": "33",
+      "correct": true,
+      "num_tokens": 84,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer chart question. Need inspect values: Alpha 45, Beta 74, Gamma 42, Delta 12, Echo 20, Foxtri 23. Highest 74, second-highest 45 (Alpha), lowest 12 (Delta). Difference 45-12=33. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>33<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0040",
+      "target": "78",
+      "pred": "78",
+      "correct": true,
+      "num_tokens": 40,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Echo labeled 60, Gamma labeled 18. Sum = 78. Need final only integer.<|end_message|><|message_model|><|content_text|>78<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0041",
+      "target": "39",
+      "pred": "42",
+      "correct": false,
+      "num_tokens": 160,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Bars: Alpha 38, Beta 45, Gamma 14, Delta 58, Echo 41? Wait image shows Echo label 42? Let's zoom mentally. The chart title Quarterly Output by Team. y grid 0,20,40,60,80,100. Bar labels: Alpha 38, Beta 45, Gamma 14, Delta 58, Echo 42 (maybe 41?), Foxtr 19. Need subtract second-lowest bar's value from highest bar's value.\n\nLet's read exact labels: Alpha 38; Beta 45; Gamma 14; Delta 58; Echo 42; Foxtr "
+    },
+    {
+      "id": "vchart_0042",
+      "target": "46",
+      "pred": "46",
+      "correct": true,
+      "num_tokens": 80,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 77, Beta 55, Gamma 31, Delta 37, Echo 58, Foxtx 93. Highest 93, second-highest 77 (Alpha), lowest 31 (Gamma). Difference 77-31=46. Need final only integer.<|end_message|><|message_model|><|content_text|>46<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0043",
+      "target": "165",
+      "pred": "165",
+      "correct": true,
+      "num_tokens": 44,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Alpha labeled 94, Beta labeled 71. Sum = 165. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>165<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0044",
+      "target": "23",
+      "pred": "23",
+      "correct": true,
+      "num_tokens": 111,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 90, Beta 42, Gamma 67, Delta 75, Echo 80, Foxtx 89. Highest = 90 (Alpha). Lowest = 42 (Beta). Second-lowest = 67 (Gamma) because values sorted 42,67,75,80,89,90. Subtract second-lowest from highest: 90 - 67 = 23. Need final only integer.<|end_message|><|message_model|><|content_text|>23<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0045",
+      "target": "30",
+      "pred": "30",
+      "correct": true,
+      "num_tokens": 100,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer chart question. Need inspect values: Alpha 91, Beta 44, Gamma 58, Delta 50, Echo 74, Foxtri 46. Need second-highest bar and lowest bar. Values sorted: 91 highest, 74 second-highest, 58, 50, 46, 44 lowest. Difference 74 - 44 = 30. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>30<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0046",
+      "target": "112",
+      "pred": "112",
+      "correct": true,
+      "num_tokens": 39,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Gamma labeled 54, Delta labeled 58. Sum = 112. Need final only integer.<|end_message|><|message_model|><|content_text|>112<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0047",
+      "target": "50",
+      "pred": "50",
+      "correct": true,
+      "num_tokens": 135,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 66, Beta 73, Gamma 72, Delta 31, Echo 92, Foxtri 42. Need find highest = 92. Second-lowest bar's value: sort values: 31 (Delta), 42 (Foxtri), 66 (Alpha), 72 (Gamma), 73 (Beta), 92 (Echo). Lowest=31, second-lowest=42. Subtract second-lowest from highest: 92 - 42 = 50. Need reply only integer.<|end_message|><|message_model|><|content_text|>50<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0048",
+      "target": "48",
+      "pred": "48",
+      "correct": true,
+      "num_tokens": 84,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer chart question. Need inspect values: Alpha 17, Beta 88, Gamma 22, Delta 47, Echo 65, Foxtri 20. Highest 88, second-highest 65 (Echo), lowest 17 (Alpha). Difference 65-17=48. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>48<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0049",
+      "target": "89",
+      "pred": "89",
+      "correct": true,
+      "num_tokens": 44,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Alpha labeled 56, Gamma labeled 33. Sum = 89. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>89<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0050",
+      "target": "45",
+      "pred": "45",
+      "correct": true,
+      "num_tokens": 105,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 94, Beta 60, Gamma 49, Delta 65, Echo 77, Foxtri 38. Need find highest = 94. Second-lowest bar value: values sorted 38,49,60,65,77,94. Lowest=38, second-lowest=49. Subtract second-lowest from highest: 94-49=45. Need final only integer.<|end_message|><|message_model|><|content_text|>45<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0051",
+      "target": "75",
+      "pred": "75",
+      "correct": true,
+      "num_tokens": 80,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 87, Beta 20, Gamma 65, Delta 94, Echo 50, Foxtr 12. Highest 94, second-highest 87 (Alpha), lowest 12 (Foxtr). Difference 87-12=75. Need final only integer.<|end_message|><|message_model|><|content_text|>75<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0052",
+      "target": "100",
+      "pred": "100",
+      "correct": true,
+      "num_tokens": 66,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart. Values: Alpha 22, Beta 88, Gamma 30, Delta 12, Echo 77, Foxtri 54. Sum Delta + Beta = 12 + 88 = 100. Need final only integer.<|end_message|><|message_model|><|content_text|>100<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0053",
+      "target": "49",
+      "pred": "49",
+      "correct": true,
+      "num_tokens": 109,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 18, Beta 54, Gamma 62, Delta 82, Echo 92, Foxt 43. Highest = 92. Second-lowest? Values sorted: 18, 43, 54, 62, 82, 92. Lowest 18, second-lowest 43. Subtract second-lowest from highest: 92 - 43 = 49. Need final only integer.<|end_message|><|message_model|><|content_text|>49<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0054",
+      "target": "44",
+      "pred": "44",
+      "correct": true,
+      "num_tokens": 87,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer chart question. Need inspect values. Bars: Alpha 87, Beta 57, Gamma 51, Delta 32, Echo 59, Foxtr 15. Highest 87, second-highest 59 (Echo), lowest 15 (Foxtr). Difference 59-15=44. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>44<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0055",
+      "target": "120",
+      "pred": "120",
+      "correct": true,
+      "num_tokens": 67,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart. Values: Alpha 29, Beta 45, Gamma 82, Delta 27, Echo 38, Foxtx 86. Sum Gamma + Echo = 82 + 38 = 120. Need final only integer.<|end_message|><|message_model|><|content_text|>120<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0056",
+      "target": "59",
+      "pred": "59",
+      "correct": true,
+      "num_tokens": 123,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Bars: Alpha 88, Beta 61, Gamma 36, Delta 24, Echo 45, Foxtri 29. Need second-lowest bar's value. Values sorted: 24 (Delta) lowest, 29 (Foxtri) second-lowest, 36, 45, 61, 88. Highest 88. Subtract second-lowest from highest: 88 - 29 = 59. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>59<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0057",
+      "target": "50",
+      "pred": "50",
+      "correct": true,
+      "num_tokens": 84,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer chart question. Need inspect values: Alpha 68, Beta 82, Gamma 49, Delta 43, Echo 18, Foxtri 57. Highest 82, second-highest 68 (Alpha), lowest 18 (Echo). Difference 68-18=50. Need reply only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>50<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0058",
+      "target": "31",
+      "pred": "31",
+      "correct": true,
+      "num_tokens": 39,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values. Beta labeled 15, Gamma labeled 16. Sum = 31. Need final only integer.<|end_message|><|message_model|><|content_text|>31<|end_message|><|content_model_end_sampling|>"
+    },
+    {
+      "id": "vchart_0059",
+      "target": "64",
+      "pred": "64",
+      "correct": true,
+      "num_tokens": 108,
+      "mean_decode_passes": 3.0,
+      "text": "<|message_model|><|content_thinking|>We need answer only integer. Need inspect chart values: Alpha 90, Beta 81, Gamma 26, Delta 77, Echo 72, Foxt 18. Highest = 90. Lowest = 18 (Foxt). Second-lowest = 26 (Gamma) because values sorted 18,26,72,77,81,90. Subtract second-lowest from highest: 90 - 26 = 64. Need final only integer.<|end_message|><|message_model|><|content_text|>64<|end_message|><|content_model_end_sampling|>"
+    }
+  ]
+}

@@ -1,0 +1,8642 @@
+[
+  {
+    "id": "vchart_0000",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_000.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "52",
+    "values": {
+      "Alpha": 62,
+      "Beta": 19,
+      "Gamma": 66,
+      "Delta": 68,
+      "Echo": 69,
+      "Foxtrot": 16
+    },
+    "relevant_cats": [
+      "Delta",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.55078125,
+        0.3,
+        0.640625,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.665,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3425,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.6425,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.315,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2925,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.665,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0001",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_001.png",
+    "prompt": "What is the sum of the values for Echo and Foxtrot? Reply with ONLY an integer.",
+    "answer": "167",
+    "values": {
+      "Alpha": 79,
+      "Beta": 53,
+      "Gamma": 37,
+      "Delta": 42,
+      "Echo": 75,
+      "Foxtrot": 92
+    },
+    "relevant_cats": [
+      "Echo",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.2525,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.1325,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2225,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.405,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5175,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4825,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2525,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.1325,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0002",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_002.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "36",
+    "values": {
+      "Alpha": 36,
+      "Beta": 63,
+      "Gamma": 53,
+      "Delta": 72,
+      "Echo": 28,
+      "Foxtrot": 66
+    },
+    "relevant_cats": [
+      "Delta",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.55078125,
+        0.2725,
+        0.640625,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.525,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.525,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.335,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.405,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2725,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.58,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.315,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0003",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_003.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "55",
+    "values": {
+      "Alpha": 71,
+      "Beta": 16,
+      "Gamma": 78,
+      "Delta": 43,
+      "Echo": 44,
+      "Foxtrot": 69
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.28,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.665,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.28,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.665,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.23,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.475,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4675,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2925,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0004",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_004.png",
+    "prompt": "What is the sum of the values for Alpha and Foxtrot? Reply with ONLY an integer.",
+    "answer": "164",
+    "values": {
+      "Alpha": 72,
+      "Beta": 75,
+      "Gamma": 46,
+      "Delta": 17,
+      "Echo": 34,
+      "Foxtrot": 92
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.2725,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.1325,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2725,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.2525,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.455,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6575,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.5375,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.1325,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0005",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_005.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "26",
+    "values": {
+      "Alpha": 60,
+      "Beta": 45,
+      "Gamma": 13,
+      "Delta": 34,
+      "Echo": 39,
+      "Foxtrot": 37
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.3575,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.5375,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3575,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.4625,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.685,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5375,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.5025,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.5175,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0006",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_006.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "30",
+    "values": {
+      "Alpha": 27,
+      "Beta": 57,
+      "Gamma": 28,
+      "Delta": 40,
+      "Echo": 95,
+      "Foxtrot": 37
+    },
+    "relevant_cats": [
+      "Beta",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.3775,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.5875,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.5875,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3775,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.58,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4975,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1125,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.5175,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0007",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_007.png",
+    "prompt": "What is the sum of the values for Gamma and Foxtrot? Reply with ONLY an integer.",
+    "answer": "87",
+    "values": {
+      "Alpha": 67,
+      "Beta": 42,
+      "Gamma": 51,
+      "Delta": 95,
+      "Echo": 56,
+      "Foxtrot": 36
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.42,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.525,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3075,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.4825,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.42,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.1125,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.385,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.525,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0008",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_008.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "47",
+    "values": {
+      "Alpha": 55,
+      "Beta": 70,
+      "Gamma": 43,
+      "Delta": 56,
+      "Echo": 19,
+      "Foxtrot": 90
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.1475,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.475,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3925,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.2875,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.475,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.385,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.6425,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.1475,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0009",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_009.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "42",
+    "values": {
+      "Alpha": 36,
+      "Beta": 61,
+      "Gamma": 62,
+      "Delta": 78,
+      "Echo": 85,
+      "Foxtrot": 56
+    },
+    "relevant_cats": [
+      "Delta",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.55078125,
+        0.23,
+        0.640625,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.525,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.525,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.35,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3425,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.23,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1825,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.385,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0010",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_010.png",
+    "prompt": "What is the sum of the values for Alpha and Echo? Reply with ONLY an integer.",
+    "answer": "109",
+    "values": {
+      "Alpha": 56,
+      "Beta": 26,
+      "Gamma": 37,
+      "Delta": 87,
+      "Echo": 53,
+      "Foxtrot": 13
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.385,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.405,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.385,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.595,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5175,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.1675,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.405,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.685,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0011",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_011.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "51",
+    "values": {
+      "Alpha": 61,
+      "Beta": 84,
+      "Gamma": 52,
+      "Delta": 25,
+      "Echo": 48,
+      "Foxtrot": 33
+    },
+    "relevant_cats": [
+      "Beta",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.1875,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.545,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.35,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.1875,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.4125,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6025,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.44,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.545,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0012",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_012.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "55",
+    "values": {
+      "Alpha": 68,
+      "Beta": 18,
+      "Gamma": 13,
+      "Delta": 34,
+      "Echo": 56,
+      "Foxtrot": 95
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.3,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.685,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.65,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.685,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5375,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.385,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.1125,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0013",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_013.png",
+    "prompt": "What is the sum of the values for Alpha and Beta? Reply with ONLY an integer.",
+    "answer": "139",
+    "values": {
+      "Alpha": 68,
+      "Beta": 71,
+      "Gamma": 89,
+      "Delta": 29,
+      "Echo": 15,
+      "Foxtrot": 75
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.3,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.28,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.28,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.1525,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5725,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.6725,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2525,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0014",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_014.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "76",
+    "values": {
+      "Alpha": 84,
+      "Beta": 32,
+      "Gamma": 93,
+      "Delta": 13,
+      "Echo": 19,
+      "Foxtrot": 95
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.1125,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.6425,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1875,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5525,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.125,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.685,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.6425,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.1125,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0015",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_015.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "49",
+    "values": {
+      "Alpha": 23,
+      "Beta": 75,
+      "Gamma": 61,
+      "Delta": 12,
+      "Echo": 58,
+      "Foxtrot": 36
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.35,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.6925,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.615,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.2525,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.35,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6925,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.37,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.525,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0016",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_016.png",
+    "prompt": "What is the sum of the values for Echo and Gamma? Reply with ONLY an integer.",
+    "answer": "109",
+    "values": {
+      "Alpha": 78,
+      "Beta": 23,
+      "Gamma": 38,
+      "Delta": 64,
+      "Echo": 71,
+      "Foxtrot": 16
+    },
+    "relevant_cats": [
+      "Echo",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.28,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.51,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.23,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.615,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.51,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3275,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.28,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.665,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0017",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_017.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "52",
+    "values": {
+      "Alpha": 66,
+      "Beta": 75,
+      "Gamma": 43,
+      "Delta": 95,
+      "Echo": 41,
+      "Foxtrot": 72
+    },
+    "relevant_cats": [
+      "Delta",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.55078125,
+        0.1125,
+        0.640625,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.475,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.315,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.2525,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.475,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.1125,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.49,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2725,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0018",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_018.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "51",
+    "values": {
+      "Alpha": 89,
+      "Beta": 34,
+      "Gamma": 21,
+      "Delta": 40,
+      "Echo": 70,
+      "Foxtrot": 72
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.2725,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.63,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1525,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5375,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.63,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4975,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2875,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2725,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0019",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_019.png",
+    "prompt": "What is the sum of the values for Alpha and Delta? Reply with ONLY an integer.",
+    "answer": "173",
+    "values": {
+      "Alpha": 91,
+      "Beta": 41,
+      "Gamma": 22,
+      "Delta": 82,
+      "Echo": 38,
+      "Foxtrot": 14
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.14,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.2025,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.14,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.49,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6225,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2025,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.51,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6775,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0020",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_020.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "42",
+    "values": {
+      "Alpha": 19,
+      "Beta": 94,
+      "Gamma": 52,
+      "Delta": 76,
+      "Echo": 92,
+      "Foxtrot": 88
+    },
+    "relevant_cats": [
+      "Beta",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.1175,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.4125,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.6425,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.1175,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.4125,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.245,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1325,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.16,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0021",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_021.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "24",
+    "values": {
+      "Alpha": 77,
+      "Beta": 94,
+      "Gamma": 60,
+      "Delta": 62,
+      "Echo": 84,
+      "Foxtrot": 74
+    },
+    "relevant_cats": [
+      "Echo",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.1875,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.3575,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2375,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.1175,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3575,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3425,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1875,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2575,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0022",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_022.png",
+    "prompt": "What is the sum of the values for Echo and Foxtrot? Reply with ONLY an integer.",
+    "answer": "60",
+    "values": {
+      "Alpha": 59,
+      "Beta": 51,
+      "Gamma": 31,
+      "Delta": 43,
+      "Echo": 36,
+      "Foxtrot": 24
+    },
+    "relevant_cats": [
+      "Echo",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.525,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.6075,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3625,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.42,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.56,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.475,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.525,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6075,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0023",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_023.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "50",
+    "values": {
+      "Alpha": 83,
+      "Beta": 27,
+      "Gamma": 44,
+      "Delta": 43,
+      "Echo": 93,
+      "Foxtrot": 50
+    },
+    "relevant_cats": [
+      "Echo",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.125,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.475,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.195,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5875,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.4675,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.475,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.125,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.4275,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0024",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_024.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "55",
+    "values": {
+      "Alpha": 74,
+      "Beta": 82,
+      "Gamma": 27,
+      "Delta": 90,
+      "Echo": 47,
+      "Foxtrot": 40
+    },
+    "relevant_cats": [
+      "Beta",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.2025,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.5875,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2575,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.2025,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5875,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.1475,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4475,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.4975,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0025",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_025.png",
+    "prompt": "What is the sum of the values for Alpha and Echo? Reply with ONLY an integer.",
+    "answer": "130",
+    "values": {
+      "Alpha": 59,
+      "Beta": 89,
+      "Gamma": 65,
+      "Delta": 91,
+      "Echo": 71,
+      "Foxtrot": 31
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.3625,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.28,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3625,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.1525,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3225,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.14,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.28,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.56,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0026",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_026.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "52",
+    "values": {
+      "Alpha": 91,
+      "Beta": 86,
+      "Gamma": 39,
+      "Delta": 41,
+      "Echo": 22,
+      "Foxtrot": 59
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.14,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.5025,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.14,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.175,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5025,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.49,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.6225,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.3625,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0027",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_027.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "41",
+    "values": {
+      "Alpha": 32,
+      "Beta": 68,
+      "Gamma": 14,
+      "Delta": 17,
+      "Echo": 55,
+      "Foxtrot": 48
+    },
+    "relevant_cats": [
+      "Echo",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.3925,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.6775,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.5525,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6775,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6575,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3925,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.44,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0028",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_028.png",
+    "prompt": "What is the sum of the values for Alpha and Foxtrot? Reply with ONLY an integer.",
+    "answer": "68",
+    "values": {
+      "Alpha": 55,
+      "Beta": 37,
+      "Gamma": 29,
+      "Delta": 30,
+      "Echo": 62,
+      "Foxtrot": 13
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.3925,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.685,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3925,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5175,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5725,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5675,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3425,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.685,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0029",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_029.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "57",
+    "values": {
+      "Alpha": 50,
+      "Beta": 63,
+      "Gamma": 52,
+      "Delta": 29,
+      "Echo": 86,
+      "Foxtrot": 21
+    },
+    "relevant_cats": [
+      "Echo",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.175,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.5725,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.4275,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.335,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.4125,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5725,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.175,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.63,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0030",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_030.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "51",
+    "values": {
+      "Alpha": 61,
+      "Beta": 18,
+      "Gamma": 85,
+      "Delta": 69,
+      "Echo": 58,
+      "Foxtrot": 28
+    },
+    "relevant_cats": [
+      "Delta",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.55078125,
+        0.2925,
+        0.640625,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.65,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.35,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.65,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.1825,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2925,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.37,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.58,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0031",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_031.png",
+    "prompt": "What is the sum of the values for Foxtrot and Beta? Reply with ONLY an integer.",
+    "answer": "79",
+    "values": {
+      "Alpha": 48,
+      "Beta": 45,
+      "Gamma": 82,
+      "Delta": 66,
+      "Echo": 53,
+      "Foxtrot": 34
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.5375,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.4625,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.44,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.4625,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.2025,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.315,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.405,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.5375,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0032",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_032.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "47",
+    "values": {
+      "Alpha": 45,
+      "Beta": 39,
+      "Gamma": 64,
+      "Delta": 56,
+      "Echo": 69,
+      "Foxtrot": 92
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.1325,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.4625,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.4625,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5025,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3275,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.385,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2925,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.1325,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0033",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_033.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "64",
+    "values": {
+      "Alpha": 42,
+      "Beta": 48,
+      "Gamma": 37,
+      "Delta": 14,
+      "Echo": 92,
+      "Foxtrot": 78
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.23,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.6775,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.4825,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.44,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5175,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6775,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1325,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.23,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0034",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_034.png",
+    "prompt": "What is the sum of the values for Gamma and Beta? Reply with ONLY an integer.",
+    "answer": "77",
+    "values": {
+      "Alpha": 69,
+      "Beta": 39,
+      "Gamma": 38,
+      "Delta": 81,
+      "Echo": 14,
+      "Foxtrot": 56
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.51,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.5025,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2925,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5025,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.51,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.21,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.6775,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.385,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0035",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_035.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "47",
+    "values": {
+      "Alpha": 20,
+      "Beta": 79,
+      "Gamma": 89,
+      "Delta": 42,
+      "Echo": 54,
+      "Foxtrot": 51
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.1525,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.4825,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.6375,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.2225,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.1525,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4825,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3975,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.42,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0036",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_036.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "36",
+    "values": {
+      "Alpha": 37,
+      "Beta": 58,
+      "Gamma": 91,
+      "Delta": 48,
+      "Echo": 33,
+      "Foxtrot": 69
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.2925,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.545,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.5175,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.37,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.14,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.44,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.545,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2925,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0037",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_037.png",
+    "prompt": "What is the sum of the values for Gamma and Beta? Reply with ONLY an integer.",
+    "answer": "161",
+    "values": {
+      "Alpha": 46,
+      "Beta": 81,
+      "Gamma": 80,
+      "Delta": 36,
+      "Echo": 21,
+      "Foxtrot": 23
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.2175,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.21,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.455,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.21,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.2175,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.525,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.63,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.615,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0038",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_038.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "52",
+    "values": {
+      "Alpha": 40,
+      "Beta": 34,
+      "Gamma": 17,
+      "Delta": 43,
+      "Echo": 65,
+      "Foxtrot": 86
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.175,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.5375,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.4975,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5375,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6575,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.475,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3225,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.175,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0039",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_039.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "33",
+    "values": {
+      "Alpha": 45,
+      "Beta": 74,
+      "Gamma": 42,
+      "Delta": 12,
+      "Echo": 20,
+      "Foxtrot": 23
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.4625,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.6925,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.4625,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.2575,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.4825,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6925,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.6375,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.615,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0040",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_040.png",
+    "prompt": "What is the sum of the values for Echo and Gamma? Reply with ONLY an integer.",
+    "answer": "78",
+    "values": {
+      "Alpha": 75,
+      "Beta": 21,
+      "Gamma": 18,
+      "Delta": 52,
+      "Echo": 60,
+      "Foxtrot": 55
+    },
+    "relevant_cats": [
+      "Echo",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.3575,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.65,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2525,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.63,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.65,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4125,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3575,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.3925,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0041",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_041.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "39",
+    "values": {
+      "Alpha": 38,
+      "Beta": 45,
+      "Gamma": 14,
+      "Delta": 58,
+      "Echo": 42,
+      "Foxtrot": 19
+    },
+    "relevant_cats": [
+      "Delta",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.55078125,
+        0.37,
+        0.640625,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.6425,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.51,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.4625,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6775,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.37,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4825,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6425,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0042",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_042.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "46",
+    "values": {
+      "Alpha": 77,
+      "Beta": 55,
+      "Gamma": 31,
+      "Delta": 37,
+      "Echo": 58,
+      "Foxtrot": 93
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.2375,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.56,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2375,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3925,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.56,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5175,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.37,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.125,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0043",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_043.png",
+    "prompt": "What is the sum of the values for Alpha and Beta? Reply with ONLY an integer.",
+    "answer": "165",
+    "values": {
+      "Alpha": 94,
+      "Beta": 71,
+      "Gamma": 14,
+      "Delta": 76,
+      "Echo": 31,
+      "Foxtrot": 13
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.1175,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.28,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1175,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.28,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6775,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.245,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.56,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.685,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0044",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_044.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "23",
+    "values": {
+      "Alpha": 90,
+      "Beta": 42,
+      "Gamma": 67,
+      "Delta": 75,
+      "Echo": 82,
+      "Foxtrot": 89
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.1475,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.3075,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1475,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.4825,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3075,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2525,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2025,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.1525,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0045",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_045.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "30",
+    "values": {
+      "Alpha": 91,
+      "Beta": 44,
+      "Gamma": 58,
+      "Delta": 50,
+      "Echo": 74,
+      "Foxtrot": 46
+    },
+    "relevant_cats": [
+      "Echo",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.2575,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.4675,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.14,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.4675,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.37,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4275,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2575,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.455,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0046",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_046.png",
+    "prompt": "What is the sum of the values for Gamma and Delta? Reply with ONLY an integer.",
+    "answer": "112",
+    "values": {
+      "Alpha": 29,
+      "Beta": 15,
+      "Gamma": 54,
+      "Delta": 58,
+      "Echo": 85,
+      "Foxtrot": 38
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.3975,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.37,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.5725,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.6725,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3975,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.37,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1825,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.51,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0047",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_047.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "50",
+    "values": {
+      "Alpha": 66,
+      "Beta": 73,
+      "Gamma": 72,
+      "Delta": 31,
+      "Echo": 92,
+      "Foxtrot": 42
+    },
+    "relevant_cats": [
+      "Echo",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.1325,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.4825,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.315,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.265,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.2725,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.56,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1325,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.4825,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0048",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_048.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "48",
+    "values": {
+      "Alpha": 17,
+      "Beta": 88,
+      "Gamma": 22,
+      "Delta": 47,
+      "Echo": 65,
+      "Foxtrot": 20
+    },
+    "relevant_cats": [
+      "Echo",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.3225,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.6575,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.6575,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.16,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6225,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4475,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3225,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6375,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0049",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_049.png",
+    "prompt": "What is the sum of the values for Alpha and Gamma? Reply with ONLY an integer.",
+    "answer": "89",
+    "values": {
+      "Alpha": 56,
+      "Beta": 34,
+      "Gamma": 33,
+      "Delta": 41,
+      "Echo": 78,
+      "Foxtrot": 25
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.385,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.545,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.385,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5375,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.545,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.49,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.23,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6025,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0050",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_050.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "45",
+    "values": {
+      "Alpha": 94,
+      "Beta": 60,
+      "Gamma": 49,
+      "Delta": 65,
+      "Echo": 77,
+      "Foxtrot": 38
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.1175,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.4325,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1175,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3575,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.4325,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3225,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2375,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.51,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0051",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_051.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "75",
+    "values": {
+      "Alpha": 87,
+      "Beta": 20,
+      "Gamma": 65,
+      "Delta": 94,
+      "Echo": 50,
+      "Foxtrot": 12
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.1675,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.6925,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1675,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.6375,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3225,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.1175,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4275,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6925,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0052",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_052.png",
+    "prompt": "What is the sum of the values for Delta and Beta? Reply with ONLY an integer.",
+    "answer": "100",
+    "values": {
+      "Alpha": 22,
+      "Beta": 88,
+      "Gamma": 30,
+      "Delta": 12,
+      "Echo": 77,
+      "Foxtrot": 54
+    },
+    "relevant_cats": [
+      "Delta",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.55078125,
+        0.6925,
+        0.640625,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.16,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.6225,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.16,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5675,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6925,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2375,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.3975,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0053",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_053.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "49",
+    "values": {
+      "Alpha": 18,
+      "Beta": 54,
+      "Gamma": 62,
+      "Delta": 82,
+      "Echo": 92,
+      "Foxtrot": 43
+    },
+    "relevant_cats": [
+      "Echo",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.1325,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.475,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.65,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3975,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3425,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2025,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1325,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.475,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0054",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_054.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "44",
+    "values": {
+      "Alpha": 87,
+      "Beta": 57,
+      "Gamma": 51,
+      "Delta": 32,
+      "Echo": 59,
+      "Foxtrot": 15
+    },
+    "relevant_cats": [
+      "Echo",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.3625,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.6725,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1675,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3775,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.42,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5525,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3625,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6725,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0055",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_055.png",
+    "prompt": "What is the sum of the values for Gamma and Echo? Reply with ONLY an integer.",
+    "answer": "120",
+    "values": {
+      "Alpha": 29,
+      "Beta": 45,
+      "Gamma": 82,
+      "Delta": 27,
+      "Echo": 38,
+      "Foxtrot": 86
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.2025,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.51,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.5725,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.4625,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.2025,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5875,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.51,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.175,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0056",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_056.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "59",
+    "values": {
+      "Alpha": 88,
+      "Beta": 63,
+      "Gamma": 36,
+      "Delta": 24,
+      "Echo": 45,
+      "Foxtrot": 29
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.16,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.5725,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.16,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.335,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.525,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6075,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4625,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.5725,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0057",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_057.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "50",
+    "values": {
+      "Alpha": 68,
+      "Beta": 82,
+      "Gamma": 49,
+      "Delta": 43,
+      "Echo": 18,
+      "Foxtrot": 57
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.3,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.65,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.2025,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.4325,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.475,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.65,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.3775,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0058",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_058.png",
+    "prompt": "What is the sum of the values for Beta and Gamma? Reply with ONLY an integer.",
+    "answer": "31",
+    "values": {
+      "Alpha": 14,
+      "Beta": 15,
+      "Gamma": 16,
+      "Delta": 89,
+      "Echo": 61,
+      "Foxtrot": 91
+    },
+    "relevant_cats": [
+      "Beta",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.6725,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.665,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.6775,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.6725,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.665,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.1525,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.35,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.14,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0059",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_059.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "64",
+    "values": {
+      "Alpha": 90,
+      "Beta": 81,
+      "Gamma": 26,
+      "Delta": 77,
+      "Echo": 72,
+      "Foxtrot": 18
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.1475,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.595,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1475,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.21,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.595,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2375,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2725,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.65,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0060",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_060.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "31",
+    "values": {
+      "Alpha": 66,
+      "Beta": 27,
+      "Gamma": 29,
+      "Delta": 46,
+      "Echo": 33,
+      "Foxtrot": 58
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.37,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.5875,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.315,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5875,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5725,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.455,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.545,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.37,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0061",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_061.png",
+    "prompt": "What is the sum of the values for Delta and Echo? Reply with ONLY an integer.",
+    "answer": "147",
+    "values": {
+      "Alpha": 34,
+      "Beta": 65,
+      "Gamma": 14,
+      "Delta": 55,
+      "Echo": 92,
+      "Foxtrot": 35
+    },
+    "relevant_cats": [
+      "Delta",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.55078125,
+        0.3925,
+        0.640625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.1325,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.5375,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3225,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6775,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3925,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1325,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.5325,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0062",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_062.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "66",
+    "values": {
+      "Alpha": 26,
+      "Beta": 92,
+      "Gamma": 84,
+      "Delta": 23,
+      "Echo": 49,
+      "Foxtrot": 87
+    },
+    "relevant_cats": [
+      "Beta",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.1325,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.595,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.595,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.1325,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.1875,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.615,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4325,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.1675,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0063",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_063.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "56",
+    "values": {
+      "Alpha": 74,
+      "Beta": 41,
+      "Gamma": 18,
+      "Delta": 19,
+      "Echo": 94,
+      "Foxtrot": 39
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.2575,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.65,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2575,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.49,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.65,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6425,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1175,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.5025,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0064",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_064.png",
+    "prompt": "What is the sum of the values for Echo and Foxtrot? Reply with ONLY an integer.",
+    "answer": "91",
+    "values": {
+      "Alpha": 25,
+      "Beta": 33,
+      "Gamma": 32,
+      "Delta": 84,
+      "Echo": 50,
+      "Foxtrot": 41
+    },
+    "relevant_cats": [
+      "Echo",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.4275,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.49,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.6025,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.545,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5525,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.1875,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4275,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.49,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0065",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_065.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "57",
+    "values": {
+      "Alpha": 33,
+      "Beta": 90,
+      "Gamma": 85,
+      "Delta": 72,
+      "Echo": 66,
+      "Foxtrot": 29
+    },
+    "relevant_cats": [
+      "Beta",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.1475,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.545,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.545,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.1475,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.1825,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2725,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.315,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.5725,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0066",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_066.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "56",
+    "values": {
+      "Alpha": 79,
+      "Beta": 66,
+      "Gamma": 74,
+      "Delta": 62,
+      "Echo": 39,
+      "Foxtrot": 18
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.2575,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.65,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2225,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.315,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.2575,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3425,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.5025,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.65,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0067",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_067.png",
+    "prompt": "What is the sum of the values for Foxtrot and Delta? Reply with ONLY an integer.",
+    "answer": "172",
+    "values": {
+      "Alpha": 13,
+      "Beta": 24,
+      "Gamma": 88,
+      "Delta": 81,
+      "Echo": 93,
+      "Foxtrot": 91
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.14,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.21,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.685,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.6075,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.16,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.21,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.125,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.14,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0068",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_068.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "57",
+    "values": {
+      "Alpha": 89,
+      "Beta": 84,
+      "Gamma": 32,
+      "Delta": 14,
+      "Echo": 74,
+      "Foxtrot": 77
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.1525,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.5525,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1525,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.1875,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5525,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6775,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2575,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2375,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0069",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_069.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "54",
+    "values": {
+      "Alpha": 74,
+      "Beta": 24,
+      "Gamma": 65,
+      "Delta": 17,
+      "Echo": 43,
+      "Foxtrot": 71
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.28,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.6575,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2575,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.6075,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3225,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6575,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.475,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.28,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0070",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_070.png",
+    "prompt": "What is the sum of the values for Beta and Gamma? Reply with ONLY an integer.",
+    "answer": "135",
+    "values": {
+      "Alpha": 40,
+      "Beta": 46,
+      "Gamma": 89,
+      "Delta": 36,
+      "Echo": 45,
+      "Foxtrot": 38
+    },
+    "relevant_cats": [
+      "Beta",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.455,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.1525,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.4975,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.455,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.1525,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.525,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4625,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.51,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0071",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_071.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "62",
+    "values": {
+      "Alpha": 33,
+      "Beta": 67,
+      "Gamma": 65,
+      "Delta": 34,
+      "Echo": 95,
+      "Foxtrot": 21
+    },
+    "relevant_cats": [
+      "Echo",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.1125,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.545,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.545,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3075,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3225,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5375,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1125,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.63,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0072",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_072.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "68",
+    "values": {
+      "Alpha": 90,
+      "Beta": 32,
+      "Gamma": 89,
+      "Delta": 62,
+      "Echo": 21,
+      "Foxtrot": 64
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.1525,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.63,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1475,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5525,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.1525,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3425,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.63,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.3275,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0073",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_073.png",
+    "prompt": "What is the sum of the values for Foxtrot and Gamma? Reply with ONLY an integer.",
+    "answer": "117",
+    "values": {
+      "Alpha": 58,
+      "Beta": 41,
+      "Gamma": 60,
+      "Delta": 24,
+      "Echo": 26,
+      "Foxtrot": 57
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.3775,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.3575,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.37,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.49,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3575,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6075,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.595,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.3775,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0074",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_074.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "59",
+    "values": {
+      "Alpha": 51,
+      "Beta": 35,
+      "Gamma": 77,
+      "Delta": 38,
+      "Echo": 32,
+      "Foxtrot": 94
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.1175,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.5325,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.42,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5325,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.2375,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.51,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.5525,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.1175,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0075",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_075.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "49",
+    "values": {
+      "Alpha": 92,
+      "Beta": 48,
+      "Gamma": 89,
+      "Delta": 85,
+      "Echo": 40,
+      "Foxtrot": 88
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.1525,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.4975,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1325,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.44,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.1525,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.1825,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4975,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.16,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0076",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_076.png",
+    "prompt": "What is the sum of the values for Beta and Echo? Reply with ONLY an integer.",
+    "answer": "49",
+    "values": {
+      "Alpha": 47,
+      "Beta": 16,
+      "Gamma": 52,
+      "Delta": 77,
+      "Echo": 33,
+      "Foxtrot": 14
+    },
+    "relevant_cats": [
+      "Beta",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.665,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.545,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.4475,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.665,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.4125,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2375,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.545,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6775,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0077",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_077.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "46",
+    "values": {
+      "Alpha": 65,
+      "Beta": 14,
+      "Gamma": 51,
+      "Delta": 64,
+      "Echo": 20,
+      "Foxtrot": 66
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.315,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.6375,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3225,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.6775,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.42,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3275,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.6375,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.315,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0078",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_078.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "56",
+    "values": {
+      "Alpha": 81,
+      "Beta": 47,
+      "Gamma": 90,
+      "Delta": 87,
+      "Echo": 32,
+      "Foxtrot": 88
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.16,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.5525,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.21,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.4475,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.1475,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.1675,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.5525,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.16,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0079",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_079.png",
+    "prompt": "What is the sum of the values for Echo and Gamma? Reply with ONLY an integer.",
+    "answer": "146",
+    "values": {
+      "Alpha": 70,
+      "Beta": 46,
+      "Gamma": 55,
+      "Delta": 19,
+      "Echo": 91,
+      "Foxtrot": 50
+    },
+    "relevant_cats": [
+      "Echo",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.14,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.3925,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2875,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.455,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3925,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6425,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.14,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.4275,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0080",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_080.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "44",
+    "values": {
+      "Alpha": 39,
+      "Beta": 72,
+      "Gamma": 53,
+      "Delta": 36,
+      "Echo": 77,
+      "Foxtrot": 83
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.195,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.5025,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.5025,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.2725,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.405,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.525,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2375,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.195,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0081",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_081.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "13",
+    "values": {
+      "Alpha": 14,
+      "Beta": 16,
+      "Gamma": 27,
+      "Delta": 21,
+      "Echo": 92,
+      "Foxtrot": 25
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.5875,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.6775,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.6775,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.665,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5875,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.63,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1325,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6025,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0082",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_082.png",
+    "prompt": "What is the sum of the values for Foxtrot and Gamma? Reply with ONLY an integer.",
+    "answer": "124",
+    "values": {
+      "Alpha": 90,
+      "Beta": 13,
+      "Gamma": 87,
+      "Delta": 72,
+      "Echo": 46,
+      "Foxtrot": 37
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.5175,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.1675,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1475,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.685,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.1675,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2725,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.455,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.5175,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0083",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_083.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "43",
+    "values": {
+      "Alpha": 43,
+      "Beta": 67,
+      "Gamma": 21,
+      "Delta": 24,
+      "Echo": 40,
+      "Foxtrot": 41
+    },
+    "relevant_cats": [
+      "Beta",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.3075,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.6075,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.475,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3075,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.63,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6075,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4975,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.49,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0084",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_084.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "46",
+    "values": {
+      "Alpha": 93,
+      "Beta": 40,
+      "Gamma": 68,
+      "Delta": 36,
+      "Echo": 82,
+      "Foxtrot": 72
+    },
+    "relevant_cats": [
+      "Echo",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.2025,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.525,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.125,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.4975,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.525,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2025,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2725,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0085",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_085.png",
+    "prompt": "What is the sum of the values for Delta and Echo? Reply with ONLY an integer.",
+    "answer": "63",
+    "values": {
+      "Alpha": 35,
+      "Beta": 15,
+      "Gamma": 57,
+      "Delta": 26,
+      "Echo": 37,
+      "Foxtrot": 36
+    },
+    "relevant_cats": [
+      "Delta",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.55078125,
+        0.595,
+        0.640625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.5175,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.5325,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.6725,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3775,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.595,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.5175,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.525,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0086",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_086.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "23",
+    "values": {
+      "Alpha": 59,
+      "Beta": 82,
+      "Gamma": 25,
+      "Delta": 76,
+      "Echo": 63,
+      "Foxtrot": 60
+    },
+    "relevant_cats": [
+      "Beta",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.2025,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.3625,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3625,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.2025,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6025,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.245,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.335,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.3575,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0087",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_087.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "49",
+    "values": {
+      "Alpha": 60,
+      "Beta": 30,
+      "Gamma": 79,
+      "Delta": 43,
+      "Echo": 73,
+      "Foxtrot": 82
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.2225,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.5675,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3575,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5675,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.2225,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.475,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.265,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2025,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0088",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_088.png",
+    "prompt": "What is the sum of the values for Alpha and Foxtrot? Reply with ONLY an integer.",
+    "answer": "136",
+    "values": {
+      "Alpha": 78,
+      "Beta": 45,
+      "Gamma": 19,
+      "Delta": 75,
+      "Echo": 53,
+      "Foxtrot": 58
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.23,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.37,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.23,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.4625,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6425,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2525,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.405,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.37,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0089",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_089.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "51",
+    "values": {
+      "Alpha": 29,
+      "Beta": 18,
+      "Gamma": 76,
+      "Delta": 58,
+      "Echo": 66,
+      "Foxtrot": 25
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.245,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.6025,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.5725,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.65,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.245,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.37,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.315,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6025,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0090",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_090.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "57",
+    "values": {
+      "Alpha": 51,
+      "Beta": 89,
+      "Gamma": 17,
+      "Delta": 74,
+      "Echo": 62,
+      "Foxtrot": 19
+    },
+    "relevant_cats": [
+      "Delta",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.55078125,
+        0.2575,
+        0.640625,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.6575,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.42,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.1525,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6575,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2575,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3425,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6425,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0091",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_091.png",
+    "prompt": "What is the sum of the values for Alpha and Delta? Reply with ONLY an integer.",
+    "answer": "115",
+    "values": {
+      "Alpha": 72,
+      "Beta": 13,
+      "Gamma": 24,
+      "Delta": 43,
+      "Echo": 15,
+      "Foxtrot": 41
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.2725,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.475,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2725,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.685,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6075,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.475,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.6725,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.49,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0092",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_092.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "49",
+    "values": {
+      "Alpha": 45,
+      "Beta": 48,
+      "Gamma": 72,
+      "Delta": 74,
+      "Echo": 46,
+      "Foxtrot": 95
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.1125,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.455,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.4625,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.44,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.2725,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2575,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.455,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.1125,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0093",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_093.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "47",
+    "values": {
+      "Alpha": 44,
+      "Beta": 65,
+      "Gamma": 71,
+      "Delta": 82,
+      "Echo": 24,
+      "Foxtrot": 67
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.28,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.6075,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.4675,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3225,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.28,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2025,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.6075,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.3075,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0094",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_094.png",
+    "prompt": "What is the sum of the values for Echo and Beta? Reply with ONLY an integer.",
+    "answer": "137",
+    "values": {
+      "Alpha": 87,
+      "Beta": 73,
+      "Gamma": 56,
+      "Delta": 65,
+      "Echo": 64,
+      "Foxtrot": 69
+    },
+    "relevant_cats": [
+      "Echo",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.3275,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.265,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1675,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.265,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.385,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3225,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3275,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2925,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0095",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_095.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "52",
+    "values": {
+      "Alpha": 55,
+      "Beta": 27,
+      "Gamma": 81,
+      "Delta": 53,
+      "Echo": 34,
+      "Foxtrot": 86
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.175,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.5375,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3925,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5875,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.21,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.405,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.5375,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.175,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0096",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_096.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "29",
+    "values": {
+      "Alpha": 77,
+      "Beta": 53,
+      "Gamma": 26,
+      "Delta": 27,
+      "Echo": 55,
+      "Foxtrot": 54
+    },
+    "relevant_cats": [
+      "Echo",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.3925,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.595,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2375,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.405,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.595,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5875,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3925,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.3975,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0097",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_097.png",
+    "prompt": "What is the sum of the values for Beta and Echo? Reply with ONLY an integer.",
+    "answer": "115",
+    "values": {
+      "Alpha": 81,
+      "Beta": 89,
+      "Gamma": 18,
+      "Delta": 12,
+      "Echo": 26,
+      "Foxtrot": 83
+    },
+    "relevant_cats": [
+      "Beta",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.1525,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.595,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.21,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.1525,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.65,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6925,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.595,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.195,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0098",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_098.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "66",
+    "values": {
+      "Alpha": 83,
+      "Beta": 95,
+      "Gamma": 29,
+      "Delta": 41,
+      "Echo": 48,
+      "Foxtrot": 22
+    },
+    "relevant_cats": [
+      "Beta",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.1125,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.5725,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.195,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.1125,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5725,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.49,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.44,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6225,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0099",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_099.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "20",
+    "values": {
+      "Alpha": 85,
+      "Beta": 65,
+      "Gamma": 71,
+      "Delta": 68,
+      "Echo": 80,
+      "Foxtrot": 92
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.1825,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.3225,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1825,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3225,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.28,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2175,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.1325,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0100",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_100.png",
+    "prompt": "What is the sum of the values for Gamma and Foxtrot? Reply with ONLY an integer.",
+    "answer": "54",
+    "values": {
+      "Alpha": 14,
+      "Beta": 83,
+      "Gamma": 35,
+      "Delta": 47,
+      "Echo": 50,
+      "Foxtrot": 19
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.5325,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.6425,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.6775,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.195,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5325,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4475,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4275,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6425,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0101",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_101.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "52",
+    "values": {
+      "Alpha": 82,
+      "Beta": 17,
+      "Gamma": 53,
+      "Delta": 34,
+      "Echo": 68,
+      "Foxtrot": 30
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.2025,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.5675,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2025,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.6575,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.405,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5375,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.5675,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0102",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_102.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "70",
+    "values": {
+      "Alpha": 37,
+      "Beta": 14,
+      "Gamma": 90,
+      "Delta": 47,
+      "Echo": 84,
+      "Foxtrot": 69
+    },
+    "relevant_cats": [
+      "Echo",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.1875,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.6775,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.5175,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.6775,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.1475,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4475,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1875,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2925,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0103",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_103.png",
+    "prompt": "What is the sum of the values for Echo and Foxtrot? Reply with ONLY an integer.",
+    "answer": "104",
+    "values": {
+      "Alpha": 67,
+      "Beta": 92,
+      "Gamma": 41,
+      "Delta": 63,
+      "Echo": 56,
+      "Foxtrot": 48
+    },
+    "relevant_cats": [
+      "Echo",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.385,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.44,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3075,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.1325,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.49,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.335,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.385,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.44,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0104",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_104.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "65",
+    "values": {
+      "Alpha": 48,
+      "Beta": 58,
+      "Gamma": 28,
+      "Delta": 53,
+      "Echo": 93,
+      "Foxtrot": 16
+    },
+    "relevant_cats": [
+      "Echo",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.125,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.58,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.44,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.37,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.58,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.405,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.125,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.665,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0105",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_105.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "52",
+    "values": {
+      "Alpha": 69,
+      "Beta": 84,
+      "Gamma": 27,
+      "Delta": 42,
+      "Echo": 17,
+      "Foxtrot": 60
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.2925,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.6575,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2925,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.1875,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5875,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4825,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.6575,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.3575,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0106",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_106.png",
+    "prompt": "What is the sum of the values for Beta and Delta? Reply with ONLY an integer.",
+    "answer": "124",
+    "values": {
+      "Alpha": 85,
+      "Beta": 60,
+      "Gamma": 66,
+      "Delta": 64,
+      "Echo": 42,
+      "Foxtrot": 83
+    },
+    "relevant_cats": [
+      "Beta",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.3575,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.3275,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1825,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3575,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.315,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3275,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4825,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.195,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0107",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_107.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "35",
+    "values": {
+      "Alpha": 31,
+      "Beta": 67,
+      "Gamma": 82,
+      "Delta": 47,
+      "Echo": 78,
+      "Foxtrot": 63
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Delta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.2025,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.55078125,
+        0.4475,
+        0.640625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.56,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3075,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.2025,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4475,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.23,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.335,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0108",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_108.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "60",
+    "values": {
+      "Alpha": 56,
+      "Beta": 75,
+      "Gamma": 29,
+      "Delta": 24,
+      "Echo": 92,
+      "Foxtrot": 15
+    },
+    "relevant_cats": [
+      "Beta",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.2525,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.6725,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.385,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.2525,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.5725,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6075,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.1325,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.6725,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0109",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_109.png",
+    "prompt": "What is the sum of the values for Echo and Foxtrot? Reply with ONLY an integer.",
+    "answer": "84",
+    "values": {
+      "Alpha": 90,
+      "Beta": 55,
+      "Gamma": 65,
+      "Delta": 57,
+      "Echo": 63,
+      "Foxtrot": 21
+    },
+    "relevant_cats": [
+      "Echo",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.335,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.63,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.1475,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3925,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3225,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3775,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.335,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.63,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0110",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_110.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "58",
+    "values": {
+      "Alpha": 33,
+      "Beta": 74,
+      "Gamma": 23,
+      "Delta": 82,
+      "Echo": 91,
+      "Foxtrot": 47
+    },
+    "relevant_cats": [
+      "Echo",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.14,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.545,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.545,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.2575,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.615,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.2025,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.14,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.4475,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0111",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_111.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "51",
+    "values": {
+      "Alpha": 46,
+      "Beta": 15,
+      "Gamma": 66,
+      "Delta": 29,
+      "Echo": 82,
+      "Foxtrot": 47
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.315,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.6725,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.455,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.6725,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.315,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5725,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.2025,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.4475,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0112",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_112.png",
+    "prompt": "What is the sum of the values for Gamma and Foxtrot? Reply with ONLY an integer.",
+    "answer": "124",
+    "values": {
+      "Alpha": 12,
+      "Beta": 65,
+      "Gamma": 71,
+      "Delta": 28,
+      "Echo": 40,
+      "Foxtrot": 53
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.28,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.405,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.6925,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3225,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.28,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.58,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4975,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.405,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0113",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_113.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "48",
+    "values": {
+      "Alpha": 19,
+      "Beta": 57,
+      "Gamma": 24,
+      "Delta": 29,
+      "Echo": 52,
+      "Foxtrot": 72
+    },
+    "relevant_cats": [
+      "Foxtrot",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.82421875,
+        0.2725,
+        0.9140625,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.6075,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.6425,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.3775,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6075,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.5725,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4125,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2725,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0114",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_114.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "48",
+    "values": {
+      "Alpha": 79,
+      "Beta": 88,
+      "Gamma": 49,
+      "Delta": 42,
+      "Echo": 31,
+      "Foxtrot": 45
+    },
+    "relevant_cats": [
+      "Alpha",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.140625,
+        0.2225,
+        0.23046875,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.56,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2225,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.16,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.4325,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4825,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.56,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.4625,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0115",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_115.png",
+    "prompt": "What is the sum of the values for Delta and Alpha? Reply with ONLY an integer.",
+    "answer": "133",
+    "values": {
+      "Alpha": 74,
+      "Beta": 20,
+      "Gamma": 14,
+      "Delta": 59,
+      "Echo": 54,
+      "Foxtrot": 67
+    },
+    "relevant_cats": [
+      "Delta",
+      "Alpha"
+    ],
+    "relevant_bboxes": [
+      [
+        0.55078125,
+        0.3625,
+        0.640625,
+        0.9125
+      ],
+      [
+        0.140625,
+        0.2575,
+        0.23046875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2575,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.6375,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.6775,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.3625,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3975,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.3075,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0116",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_116.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "51",
+    "values": {
+      "Alpha": 80,
+      "Beta": 41,
+      "Gamma": 62,
+      "Delta": 25,
+      "Echo": 86,
+      "Foxtrot": 35
+    },
+    "relevant_cats": [
+      "Echo",
+      "Foxtrot"
+    ],
+    "relevant_bboxes": [
+      [
+        0.6875,
+        0.175,
+        0.77734375,
+        0.9125
+      ],
+      [
+        0.82421875,
+        0.5325,
+        0.9140625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.2175,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.49,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.3425,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.6025,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.175,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.5325,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0117",
+    "task": "visual_chart",
+    "q_type": 0,
+    "image_path": "data/visual_chart_imgs/vchart_117.png",
+    "prompt": "What is the difference between the second-highest bar and the lowest bar in this chart? Reply with ONLY an integer.",
+    "answer": "62",
+    "values": {
+      "Alpha": 59,
+      "Beta": 83,
+      "Gamma": 21,
+      "Delta": 87,
+      "Echo": 64,
+      "Foxtrot": 46
+    },
+    "relevant_cats": [
+      "Beta",
+      "Gamma"
+    ],
+    "relevant_bboxes": [
+      [
+        0.27734375,
+        0.195,
+        0.3671875,
+        0.9125
+      ],
+      [
+        0.4140625,
+        0.63,
+        0.50390625,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.3625,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.195,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.63,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.1675,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.3275,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.455,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0118",
+    "task": "visual_chart",
+    "q_type": 1,
+    "image_path": "data/visual_chart_imgs/vchart_118.png",
+    "prompt": "What is the sum of the values for Gamma and Beta? Reply with ONLY an integer.",
+    "answer": "128",
+    "values": {
+      "Alpha": 83,
+      "Beta": 81,
+      "Gamma": 47,
+      "Delta": 40,
+      "Echo": 34,
+      "Foxtrot": 58
+    },
+    "relevant_cats": [
+      "Gamma",
+      "Beta"
+    ],
+    "relevant_bboxes": [
+      [
+        0.4140625,
+        0.4475,
+        0.50390625,
+        0.9125
+      ],
+      [
+        0.27734375,
+        0.21,
+        0.3671875,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.195,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.21,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.4475,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.4975,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.5375,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.37,
+        0.9140625,
+        0.9125
+      ]
+    }
+  },
+  {
+    "id": "vchart_0119",
+    "task": "visual_chart",
+    "q_type": 2,
+    "image_path": "data/visual_chart_imgs/vchart_119.png",
+    "prompt": "Subtract the second-lowest bar's value from the highest bar's value. Reply with ONLY an integer.",
+    "answer": "37",
+    "values": {
+      "Alpha": 61,
+      "Beta": 37,
+      "Gamma": 70,
+      "Delta": 84,
+      "Echo": 47,
+      "Foxtrot": 74
+    },
+    "relevant_cats": [
+      "Delta",
+      "Echo"
+    ],
+    "relevant_bboxes": [
+      [
+        0.55078125,
+        0.1875,
+        0.640625,
+        0.9125
+      ],
+      [
+        0.6875,
+        0.4475,
+        0.77734375,
+        0.9125
+      ]
+    ],
+    "all_bboxes": {
+      "Alpha": [
+        0.140625,
+        0.35,
+        0.23046875,
+        0.9125
+      ],
+      "Beta": [
+        0.27734375,
+        0.5175,
+        0.3671875,
+        0.9125
+      ],
+      "Gamma": [
+        0.4140625,
+        0.2875,
+        0.50390625,
+        0.9125
+      ],
+      "Delta": [
+        0.55078125,
+        0.1875,
+        0.640625,
+        0.9125
+      ],
+      "Echo": [
+        0.6875,
+        0.4475,
+        0.77734375,
+        0.9125
+      ],
+      "Foxtrot": [
+        0.82421875,
+        0.2575,
+        0.9140625,
+        0.9125
+      ]
+    }
+  }
+]
