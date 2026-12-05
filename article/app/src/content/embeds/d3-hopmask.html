@@ -18,8 +18,8 @@
     return ({ width }) => {
       const P = LL.palette(ctx.root);
       const chain = ['start object', 'hop-1 object', 'hop-2 object', 'final object'];
-      const light = d3.interpolateLab(P.surface, P[3])(0.42);
-      const col = (l) => (l === 'unmasked' ? P[1] : l === 'distractor' ? P.gray : d3.interpolateLab(light, P[3])(chain.indexOf(l) / 3));
+      const light = d3.interpolateLab(P.surface, P[4])(0.42);
+      const col = (l) => (l === 'unmasked' ? P[1] : l === 'distractor' ? P.gray : d3.interpolateLab(light, P[4])(chain.indexOf(l) / 3));
       const order = ['unmasked', 'distractor', 'start object', 'hop-1 object', 'hop-2 object', 'final object'];
       const data = order.map((l) => rows.find((r) => r.label === l));
       const m = { top: 8, right: 56, bottom: 34, left: 112 }, bh = 22, gap = 12;
@@ -30,7 +30,7 @@
       const tks = [0, .2, .4, .6, .8];
       g.selectAll('line.gl').data(tks).join('line').attr('x1', x).attr('x2', x).attr('y1', 0).attr('y2', ih).style('stroke', P.grid);
       g.selectAll('text.tk').data(tks).join('text').attr('class', 'll-axis').attr('x', x).attr('y', ih + 16).attr('text-anchor', 'middle').text((v) => `${v * 100}%`);
-      g.append('text').attr('class', 'll-axis-label').attr('x', iw / 2).attr('y', ih + 31).attr('text-anchor', 'middle').text(`pass-3 accuracy, Inkling-2-Mini, 3-hop chains (n = ${D.hop_mask.n}), 95% CI`);
+      LL.fit(g.append('text').attr('class', 'll-axis-label').attr('x', iw / 2).attr('y', ih + 31).attr('text-anchor', 'middle').text(`pass-3 accuracy, Inkling-2-Mini, 3-hop chains (n = ${D.hop_mask.n}), 95% CI`), iw + 2 * Math.min(m.left, m.right) - 4);
       data.forEach((r, i) => {
         const y = i * (bh + gap);
         g.append('text').attr('class', 'row-label').attr('x', -10).attr('y', y + bh / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(LABEL[r.label]);

@@ -27,7 +27,7 @@
       const x = d3.scaleLinear().domain([0, 1]).range([0, iw]), tks = [0, .25, .5, .75, 1];
       g.selectAll('line.gl').data(tks).join('line').attr('x1', x).attr('x2', x).attr('y1', -4).attr('y2', ih + 4).style('stroke', P.grid);
       g.selectAll('text.tk').data(tks).join('text').attr('class', 'll-axis').attr('x', x).attr('y', ih + 18).attr('text-anchor', 'middle').text((v) => `${v * 100}%`);
-      g.append('text').attr('class', 'll-axis-label').attr('x', iw / 2).attr('y', ih + 32).attr('text-anchor', 'middle').text('share of tokens escalated to 3 passes (entropy gate, τ = 0.15)');
+      LL.fit(g.append('text').attr('class', 'll-axis-label').attr('x', iw / 2).attr('y', ih + 32).attr('text-anchor', 'middle').text('share of tokens escalated to 3 passes (entropy gate, τ = 0.15)'), iw + 2 * Math.min(m.left, m.right) - 4);
       CATS.forEach(([c, lab, sub], i) => {
         const y0 = i * rowH;
         g.append('text').attr('class', 'row-label').attr('x', -10).attr('y', y0 + bh + (sub && !narrow ? -2 : 2)).attr('text-anchor', 'end').attr('dy', '0.32em').text(lab);

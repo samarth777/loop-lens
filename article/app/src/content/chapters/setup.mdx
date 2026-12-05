@@ -1,3 +1,5 @@
+import HtmlEmbed from '../../components/HtmlEmbed.astro';
+
 ## Setup
 
 Both models share a 24-layer decoder: hybrid sliding-window (1024) and global attention (global at layers 5, 11, 17 and 23, with per-head attention sinks), fine-grained MoE with 128 routed experts and top-8 routing, and a vision encoder whose merger maps each 40 × 40 px region to one image token. Computation has three stages:
@@ -6,11 +8,19 @@ Both models share a 24-layer decoder: hybrid sliding-window (1024) and global at
 - **Loop trunk** (layers 6–17), run *L* times. Before each pass, an attention-residual module [@chen2026attnres] aggregates earlier pass outputs and a learned gate blends them into the residual stream. Each pass has its own KV/convolution cache slot.
 - **Coda** (layers 18–23 and the LM head), run once after pass *L*.
 
+<HtmlEmbed
+  id="arch-tour"
+  src="d3-arch.html"
+  wide
+  title="The loop, and where each intervention acts"
+  caption="Step through the views. The same diagram returns, highlighted, wherever an intervention is used below."
+/>
+
 `Inkling-2-Mini` always runs *L* = 3. `TML-d24-varloop-research` was pretrained for 1–5 loops and RL-trained at 3, so *L* can be set at inference time. Most experiments use the varloop model; the key causal results are repeated on `Inkling-2-Mini`.
 
 ### Instrumentation
 
-We wrote a forward engine with five interventions, none of which changes weights:
+We wrote a forward engine with five interventions, none of which changes weights (the views in the diagram above):
 
 - **Coda lens.** After any pass *p*, run the trunk output through the unmodified coda and LM head: a logit lens that uses the model's own readout block.
 - **Attention extraction.** Exact post-softmax attention (including sinks) from the answer-query token to every image patch, at the full-attention trunk layers 11 and 17, per pass.

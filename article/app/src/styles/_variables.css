@@ -3,8 +3,8 @@
 /* ============================================================================ */
 :root {
   /* Loop-Lens pastel categorical palette (validated: scripts/validate_palette.js) */
-  --ll-1: #6C93DA; --ll-2: #EC9A68; --ll-3: #8C74D0; --ll-4: #2FA88A; --ll-5: #E58BB0;
-  --ll-gray: #B4B0BE; --ll-1-wash: #EAF0FB; --ll-2-wash: #FDF0E7; --ll-3-wash: #F1EDFA; --ll-4-wash: #E6F5F0; --ll-5-wash: #FCEEF4;
+  --ll-1: #316FBB; --ll-2: #F78EB9; --ll-3: #8B467F; --ll-4: #9E7ED9; --ll-5: #46C2FC;
+  --ll-gray: #B3ADB8; --ll-1-wash: rgba(49,111,187,.11); --ll-2-wash: rgba(247,142,185,.18); --ll-3-wash: rgba(139,70,127,.11); --ll-4-wash: rgba(158,126,217,.15); --ll-5-wash: rgba(70,194,252,.15);
 
   /* Neutrals */
   --neutral-900: rgb(17, 24, 39);
@@ -112,8 +112,8 @@
 /* Dark Theme Overrides */
 /* ============================================================================ */
 [data-theme="dark"] {
-  --ll-1: #7A9DE0; --ll-2: #D9814A; --ll-3: #9C88DE; --ll-4: #2E9E82; --ll-5: #D8749F;
-  --ll-gray: #6E6A78; --ll-1-wash: #1E2738; --ll-2-wash: #33251C; --ll-3-wash: #282338; --ll-4-wash: #1A2E29; --ll-5-wash: #33222B;
+  --ll-1: #2166C3; --ll-2: #D77A9A; --ll-3: #8D378F; --ll-4: #9C70F4; --ll-5: #28ABD2;
+  --ll-gray: #6F6A75; --ll-1-wash: rgba(33,102,195,.2); --ll-2-wash: rgba(215,122,154,.18); --ll-3-wash: rgba(141,55,143,.22); --ll-4-wash: rgba(156,112,244,.18); --ll-5-wash: rgba(40,171,210,.16);
 
   --page-bg: #0f1115;
   --surface-bg: #07080a;

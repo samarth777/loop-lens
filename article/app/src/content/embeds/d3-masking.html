@@ -31,7 +31,7 @@
       distractor: { label: 'distractor patches masked', shape: 'diamond' },
       target: { label: 'relevant patches masked', shape: 'square' },
       freeze_img: { label: 'image tokens frozen after pass 1', shape: 'diamond' },
-      mask_img: { label: 'all image keys masked', shape: 'square' },
+      mask_img: { label: 'all image keys masked', shape: 'triangle' },
     };
     const legendHost = document.createElement('div'); ctx.root.appendChild(legendHost);
     const svg = d3.select(ctx.root).append('svg');
@@ -53,7 +53,7 @@
       svg.attr('width', width).attr('height', h); svg.selectAll('*').remove();
       blocks.forEach((b) => {
         const g = svg.append('g').attr('transform', `translate(0,${b.y0})`);
-        g.append('text').attr('class', 'll-panel-title').attr('x', 0).attr('y', -8).text(b.title);
+        LL.fit(g.append('text').attr('class', 'll-panel-title').attr('x', 0).attr('y', -8).text(b.title), narrow ? width - 4 : width * 0.52);
         if (!narrow) g.append('text').attr('class', 'row-sub').attr('x', width - m.right).attr('y', -8).attr('text-anchor', 'end').text(`label: ${COND[b.conds[2]].label} vs unmasked`);
         const gg = g.append('g').attr('transform', `translate(${m.left},0)`);
         const ih = b.rows.length * rowH;

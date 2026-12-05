@@ -7,7 +7,7 @@
   const STYLE = `
   .ll-tip{position:absolute;top:0;left:0;z-index:20;pointer-events:none;opacity:0;transform:translate(-9999px,-9999px);transition:opacity .12s ease;
     padding:8px 11px;border-radius:10px;font-size:12px;line-height:1.45;min-width:120px;
-    background:color-mix(in srgb,var(--page-bg,#fff) 92%,transparent);backdrop-filter:blur(8px) saturate(1.1);
+    background:color-mix(in srgb,var(--page-bg,#fff) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px) saturate(1.1);
     border:1px solid var(--border-color);color:var(--text-color);box-shadow:0 6px 24px rgba(40,30,70,.12)}
   .ll-tip__head{font-weight:600;margin-bottom:4px;color:var(--text-color)}
   .ll-tip__row{display:flex;align-items:center;gap:2px;white-space:nowrap}
@@ -25,8 +25,8 @@
   .ll-series,.ll-direct{transition:opacity .15s ease}
   .ll-pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
   .ll-pill{font:inherit;font-size:12.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--border-color);background:transparent;color:var(--text-color);cursor:pointer;transition:background .15s,border-color .15s}
-  .ll-pill:hover{border-color:var(--ll-3)}
-  .ll-pill[aria-pressed="true"]{background:var(--ll-3-wash);border-color:var(--ll-3);font-weight:600}
+  .ll-pill:hover{border-color:var(--primary-color)}
+  .ll-pill[aria-pressed="true"]{background:color-mix(in srgb,var(--primary-color) 10%,transparent);border-color:var(--primary-color);color:var(--text-color);font-weight:600}
   .ll-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
   .ll-sub{font-size:12px;color:var(--muted-color)}
   .ll-legend .ll-sub{margin-left:5px}
@@ -46,11 +46,11 @@
 
   // Fixed entity -> slot assignments, so a benchmark keeps its color across every figure.
   const ENTITY = {
-    ai2d: 1, visual_count: 2, visual_chart: 3, visual_nhop: 4,
-    normal: 1, freeze_img: 2, mask_img: 5, mask_ctrl: 'gray', target: 5, distractor: 4,
-    image: 2, text: 1, answer: 3,
-    follows_corruption: 5, verbalized_correction: 4, silent_override: 1, other_error: 'gray',
-    fixed: 1, entropy: 3, random: 'gray',
+    ai2d: 1, visual_count: 3, visual_chart: 4, visual_nhop: 5,
+    normal: 1, freeze_img: 3, mask_img: 2, mask_ctrl: 'gray', target: 2, distractor: 5,
+    image: 3, text: 1, answer: 4,
+    follows_corruption: 2, verbalized_correction: 5, silent_override: 1, other_error: 'gray',
+    fixed: 1, entropy: 4, random: 'gray',
   };
   const SHAPE = { ai2d: 'circle', visual_count: 'square', visual_chart: 'diamond', visual_nhop: 'triangle',
     image: 'square', text: 'circle', answer: 'diamond', fixed: 'circle', entropy: 'diamond', random: 'square' };
@@ -58,9 +58,9 @@
   function palette(root) {
     const v = (n, fb) => cssVar(root, n) || fb;
     const P = {
-      1: v('--ll-1', '#6C93DA'), 2: v('--ll-2', '#EC9A68'), 3: v('--ll-3', '#8C74D0'), 4: v('--ll-4', '#2FA88A'), 5: v('--ll-5', '#E58BB0'),
-      gray: v('--ll-gray', '#B4B0BE'),
-      wash: { 1: v('--ll-1-wash', '#EAF0FB'), 2: v('--ll-2-wash', '#FDF0E7'), 3: v('--ll-3-wash', '#F1EDFA'), 4: v('--ll-4-wash', '#E6F5F0'), 5: v('--ll-5-wash', '#FCEEF4') },
+      1: v('--ll-1', '#316FBB'), 2: v('--ll-2', '#F78EB9'), 3: v('--ll-3', '#8B467F'), 4: v('--ll-4', '#9E7ED9'), 5: v('--ll-5', '#46C2FC'),
+      gray: v('--ll-gray', '#B3ADB8'), primary: v('--primary-color', '#b509ac'),
+      wash: { 1: v('--ll-1-wash', '#E8EFF8'), 2: v('--ll-2-wash', '#FEEEF5'), 3: v('--ll-3-wash', '#F3ECF2'), 4: v('--ll-4-wash', '#F2EEFA'), 5: v('--ll-5-wash', '#E6F6FE') },
       ink: v('--text-color', '#222'), muted: v('--muted-color', '#666'), grid: v('--grid-color', 'rgba(0,0,0,.08)'),
       axis: v('--axis-color', '#999'), surface: v('--page-bg', '#fff'), border: v('--border-color', 'rgba(0,0,0,.1)'),
     };
@@ -130,12 +130,12 @@
     const xs = o.x;
     const x = d3.scalePoint().domain(xs).range([0, iw]).padding(0.25);
     const y = d3.scaleLinear().domain(o.y).range([ih, 0]);
-    if (o.title) g.append('text').attr('class', 'll-panel-title').attr('x', m.left).attr('y', 14).text(o.title);
+    if (o.title) fit(g.append('text').attr('class', 'll-panel-title').attr('x', m.left).attr('y', 14).text(o.title), o.w - m.left - 2);
     // highlight column
     if (o.highlightX != null && xs.includes(o.highlightX)) {
       const step = x.step();
       root.append('rect').attr('x', x(o.highlightX) - step / 2).attr('y', 0).attr('width', step).attr('height', ih).attr('rx', 8)
-        .style('fill', P.wash[3]).style('opacity', document.documentElement.getAttribute('data-theme') === 'dark' ? 0.55 : 0.85);
+        .style('fill', P.wash[4]);
       if (o.highlightLabel) root.append('text').attr('class', 'll-hl-label').attr('x', x(o.highlightX)).attr('y', 11).attr('text-anchor', 'middle').text(o.highlightLabel);
     }
     // grid + axes
@@ -145,8 +145,8 @@
     const fmtY = o.yFormat || ((v) => v);
     root.append('g').attr('class', 'll-axis').selectAll('text').data(yt).join('text').attr('x', -8).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(fmtY);
     root.append('g').attr('class', 'll-axis').selectAll('text').data(xs).join('text').attr('x', x).attr('y', ih + 18).attr('text-anchor', 'middle').text(o.xTickFormat || ((v) => v));
-    if (o.xLabel) root.append('text').attr('class', 'll-axis-label').attr('x', iw / 2).attr('y', ih + 35).attr('text-anchor', 'middle').text(o.xLabel);
-    if (o.yLabel) root.append('text').attr('class', 'll-axis-label').attr('transform', `translate(${-m.left + 12},${ih / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(o.yLabel);
+    if (o.xLabel) fit(root.append('text').attr('class', 'll-axis-label').attr('x', iw / 2).attr('y', ih + 35).attr('text-anchor', 'middle').text(o.xLabel), iw + 2 * Math.min(m.left, m.right) - 4);
+    if (o.yLabel) fit(root.append('text').attr('class', 'll-axis-label').attr('transform', `translate(${-m.left + 12},${ih / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(o.yLabel), ih + m.top - 4);
     if (o.refLine) {
       root.append('line').attr('x1', 0).attr('x2', iw).attr('y1', y(o.refLine.y)).attr('y2', y(o.refLine.y)).style('stroke', P.muted).style('stroke-dasharray', '3 4').style('opacity', 0.7);
       if (o.refLine.label) root.append('text').attr('class', 'll-hl-label').attr('x', 4).attr('y', y(o.refLine.y) - 5).text(o.refLine.label);
@@ -202,6 +202,9 @@
     return `M${x0},${yTop}H${x1 - r}Q${x1},${yTop} ${x1},${yTop + r}V${yTop + h - r}Q${x1},${yTop + h} ${x1 - r},${yTop + h}H${x0}Z`;
   }
 
+  // shrink SVG text to fit maxW px (floor 9px) so long titles and axis labels never spill past the chart
+  const fit = (sel, maxW) => { sel.each(function () { const L = this.getComputedTextLength ? this.getComputedTextLength() : 0; if (!L || L <= maxW) return;
+    const fs = parseFloat(getComputedStyle(this).fontSize) || 12; this.style.fontSize = `${Math.max(9, (fs * maxW) / L).toFixed(2)}px`; }); return sel; };
   const pct = (v, d = 1) => (v == null ? '–' : `${(v * 100).toFixed(d)}%`);
-  window.LLCharts = { pills, palette, tooltip, legend, linePanel, symbolPath, shapeOf, swatch, hbarPath, pct, relax, ENTITY };
+  window.LLCharts = { pills, palette, tooltip, legend, linePanel, symbolPath, shapeOf, swatch, hbarPath, pct, relax, ENTITY , fit};
 })();

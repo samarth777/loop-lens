@@ -1,0 +1,65 @@
+<div class="d3-maskstrip"></div>
+<style>
+  .d3-maskstrip { font-size: 13px; }
+  .d3-maskstrip .q { font-size: 13px; color: var(--muted-color); margin: 0 0 10px; }
+  .d3-maskstrip .q b { color: var(--text-color); font-weight: 600; }
+  .d3-maskstrip .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .d3-maskstrip .cell { display: flex; flex-direction: column; gap: 7px; }
+  .d3-maskstrip .stage { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); background: #fff; isolation: isolate; }
+  .d3-maskstrip .stage img { display: block; width: 100%; height: auto; position: relative; z-index: 0 !important; pointer-events: none; }
+  .d3-maskstrip .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .d3-maskstrip .lab { font-size: 12.5px; font-weight: 650; color: var(--text-color); line-height: 1.3; }
+  .d3-maskstrip .res { font-size: 12px; color: var(--muted-color); line-height: 1.45; }
+  .d3-maskstrip .res b { color: var(--text-color); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .d3-maskstrip .chip { display: inline-block; padding: 0 7px; border-radius: 99px; font-weight: 650; color: var(--text-color); }
+  @media (max-width: 480px) { .d3-maskstrip .strip { gap: 6px; } .d3-maskstrip .lab { font-size: 11.5px; } .d3-maskstrip .res { font-size: 11px; } }
+</style>
+<script>
+  Embed.mount('d3-maskstrip', async (ctx) => {
+    const LL = await (window.LLCharts ? Promise.resolve(window.LLCharts) : (Embed._llp = Embed._llp || new Promise((ok, no) => { const s = document.createElement('script'); s.src = Embed.dataBase.replace(/data\/?$/, 'scripts/ll-charts.js'); s.onload = () => ok(window.LLCharts); s.onerror = no; document.head.appendChild(s); })));
+    const DEMO = await ctx.data('maskdemo.json');
+    let cur = 0;
+    const root = ctx.root;
+    LL.pills(root, DEMO.map((d, i) => ({ key: String(i), label: d.bench })), '0', (k) => { cur = +k; ctx.rerender(); }, 'Benchmark');
+    const q = document.createElement('div'); q.className = 'q'; root.appendChild(q);
+    const strip = document.createElement('div'); strip.className = 'strip'; root.appendChild(strip);
+    const KINDS = [
+      { key: 'none', label: 'unmasked', res: 'unmasked_correct', agg: 'unmasked' },
+      { key: 'target', label: 'relevant patches masked', res: 'target_correct', agg: 'target' },
+      { key: 'distractor', label: 'as many distractor patches masked', res: 'distractor_correct', agg: 'distractor' },
+    ];
+    const cells = KINDS.map((k) => {
+      const cell = document.createElement('div'); cell.className = 'cell'; strip.appendChild(cell);
+      const stage = document.createElement('div'); stage.className = 'stage'; cell.appendChild(stage);
+      const img = document.createElement('img'); img.alt = ''; stage.appendChild(img);
+      const svg = d3.select(stage).append('svg').attr('preserveAspectRatio', 'none');
+      const lab = document.createElement('div'); lab.className = 'lab'; lab.textContent = k.label; cell.appendChild(lab);
+      const res = document.createElement('div'); res.className = 'res'; cell.appendChild(res);
+      return { k, img, svg, res };
+    });
+    const uid = Math.random().toString(36).slice(2, 8);
+    ctx.describe('The same image unmasked, with its task-relevant patches masked, and with an equal number of distractor patches masked, from pass 2 onward. Masking relevant patches breaks the answer; masking distractors does not.');
+    return () => {
+      const P = LL.palette(root);
+      const d = DEMO[cur], [H, W] = d.grid;
+      q.innerHTML = `<b>“${d.prompt.split('?')[0].replace(/ in this (image|chart)$/, '')}?”</b> Patches are hidden from pass 2 on; pass 1 always sees the whole image. Pass-3 answer on this item, and pass-3 accuracy over all ${d.agg.n} items:`;
+      cells.forEach(({ k, img, svg, res }) => {
+        if (img.dataset.src !== d.id) { img.src = d.img; img.dataset.src = d.id; }
+        svg.attr('viewBox', `0 0 ${W} ${H}`); svg.selectAll('*').remove();
+        const col = k.key === 'target' ? P[2] : P[5];
+        const defs = svg.append('defs');
+        const pat = defs.append('pattern').attr('id', `m-${k.key}-${uid}`).attr('width', 0.25).attr('height', 0.25).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)');
+        pat.append('rect').attr('width', 0.25).attr('height', 0.25).style('fill', col).style('opacity', 0.5);
+        pat.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 0.25).style('stroke', col).style('stroke-width', 0.1);
+        // faint patch grid so readers see the token boundaries
+        for (let c = 1; c < W; c++) svg.append('line').attr('x1', c).attr('x2', c).attr('y1', 0).attr('y2', H).style('stroke', '#000').style('stroke-opacity', 0.06).style('stroke-width', 0.02);
+        for (let r = 1; r < H; r++) svg.append('line').attr('y1', r).attr('y2', r).attr('x1', 0).attr('x2', W).style('stroke', '#000').style('stroke-opacity', 0.06).style('stroke-width', 0.02);
+        const list = k.key === 'target' ? d.target_cells : k.key === 'distractor' ? d.distractor_cells : [];
+        svg.selectAll('rect.m').data(list).join('rect').attr('class', 'm').attr('x', (i) => i % W).attr('y', (i) => Math.floor(i / W)).attr('width', 1).attr('height', 1)
+          .style('fill', `url(#m-${k.key}-${uid})`).style('stroke', col).style('stroke-width', 0.04);
+        const ok = d[k.res];
+        res.innerHTML = `<span class="chip" style="background:${ok ? P.wash[5] : P.wash[2]}">${ok ? '✓ right' : '✗ wrong'}</span> · all items <b>${(d.agg[k.agg] * 100).toFixed(1)}%</b>${list.length ? ` <span>(${list.length} patches)</span>` : ''}`;
+      });
+    };
+  });
+</script>

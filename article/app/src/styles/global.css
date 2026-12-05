@@ -16,6 +16,7 @@
 @import './components/_card.css';
 @import './components/_form.css';
 @import './components/_mermaid.css';
+@import './_loop-lens.css';
 
 .demo-wide,
 .demo-full-width {

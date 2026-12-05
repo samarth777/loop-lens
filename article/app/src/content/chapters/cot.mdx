@@ -8,6 +8,8 @@ Everything so far is no-CoT, where the forward pass carries all of the reasoning
 - prefill and decode depths set separately (Pre ∈ {1, 3} × Dec ∈ {1, 3}), plus 3-pass prefill with image tokens frozen after pass 1 (Pre = 3\*);
 - entropy-gated decode at τ ∈ {0.15, 0.45, 1.00}, against random escalation at matched rates.
 
+<HtmlEmbed id="arch-gate" src="d3-arch.html" wide config={{ mode: 'gate' }} caption="Entropy gate: during decoding, a confident token exits after pass 1; an uncertain one runs all three passes." />
+
 <HtmlEmbed
   id="fig-policies"
   wide

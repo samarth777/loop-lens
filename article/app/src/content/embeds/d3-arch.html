@@ -1,0 +1,195 @@
+<div class="d3-arch"></div>
+<style>
+  .d3-arch { font-size: 13px; }
+  .d3-arch svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .d3-arch .blk { stroke-width: 1.25; }
+  .d3-arch .t { font-size: 12px; fill: var(--text-color); }
+  .d3-arch .t.b { font-weight: 650; }
+  .d3-arch .t.s { font-size: 10.5px; fill: var(--muted-color); }
+  .d3-arch .t.hl { fill: var(--text-color); font-weight: 600; }
+  .d3-arch .desc { margin-top: 10px; font-size: 13.5px; line-height: 1.55; color: var(--text-color); min-height: 3.1em; }
+  .d3-arch .desc b { font-weight: 650; }
+</style>
+<script>
+  Embed.mount('d3-arch', async (ctx) => {
+    const LL = await (window.LLCharts ? Promise.resolve(window.LLCharts) : (Embed._llp = Embed._llp || new Promise((ok, no) => { const s = document.createElement('script'); s.src = Embed.dataBase.replace(/data\/?$/, 'scripts/ll-charts.js'); s.onload = () => ok(window.LLCharts); s.onerror = no; document.head.appendChild(s); })));
+    const MODES = [
+      { key: 'arch', label: 'Architecture', text: '<b>Prelude</b> (layers 0–5) runs once per token. The <b>trunk</b> (layers 6–17) runs <i>L</i> times with the same weights; before each pass an attention-residual module mixes in earlier passes. The <b>coda</b> (layers 18–23 and the LM head) reads out once, after the last pass.' },
+      { key: 'lens', label: 'Coda lens', text: '<b>Coda lens.</b> Send the trunk output of any pass <i>p</i> through the model’s own coda and LM head, to read what it would answer if it stopped after pass <i>p</i>.' },
+      { key: 'attn', label: 'Attention readout', text: '<b>Attention readout.</b> Exact post-softmax attention from the answer position to every image patch, at the full-attention trunk layers 11 and 17, on every pass.' },
+      { key: 'mask', label: 'Key masking', text: '<b>Key masking.</b> Pass 1 sees the whole image. From pass 2 on, the keys of a chosen set of image patches are hidden at every trunk layer, so later passes cannot read them again.' },
+      { key: 'freeze', label: 'Image freeze', text: '<b>Image freeze.</b> Image tokens run the prelude and pass 1 only. Later passes skip them and read their pass-1 key/value states.' },
+      { key: 'gate', label: 'Entropy gate', text: '<b>Entropy gate</b> (decoding). Each new token runs pass 1 and checks its next-token entropy <i>H</i>₁ through the coda. If <i>H</i>₁ &lt; τ it exits early and its pass-1 states are copied into the pass-2 and pass-3 cache slots; otherwise it runs all three passes.' },
+    ];
+    const fixed = ctx.config && ctx.config.mode;
+    let mode = fixed || 'arch';
+    const root = ctx.root;
+    let pills = null;
+    if (!fixed) pills = LL.pills(root, MODES.map((m) => ({ key: m.key, label: m.label })), mode, (k) => { mode = k; ctx.rerender(); }, 'Diagram view');
+    const svg = d3.select(root).append('svg');
+    const desc = document.createElement('div'); desc.className = 'desc'; if (!fixed || ctx.config.showText) root.appendChild(desc);
+    const uid = Math.random().toString(36).slice(2, 8);
+    ctx.describe('Diagram of the looped transformer: a prelude, a trunk run three times with shared weights, and a coda, with image-token and text-token lanes inside each trunk pass. Views highlight where each intervention acts.');
+    return ({ width }) => {
+      const P = LL.palette(root);
+      const H = width >= 700;            // horizontal layout on wide screens, vertical on phones
+      svg.style('max-width', H ? null : '420px').style('margin', H ? null : '0 auto');
+      // geometry in flow (u) / across (v) coordinates
+      const G = H
+        ? { W: 940, U: { inp: [0, 92], pre: [118, 206], p: [[236, 356], [382, 502], [528, 648]], coda: [678, 768], out: [794, 940] },
+            blk: [36, 188], title: 51, img: [60, 118], txt: [126, 184], ann: 206, top: 22, Hh: 262 }
+        : { W: 360, U: { inp: [0, 64], pre: [88, 140], p: [[168, 268], [290, 390], [412, 512]], coda: [540, 594], out: [616, 652] },
+            blk: [8, 244], title: 0, img: [16, 124], txt: [128, 236], ann: 254, top: 0, Hh: 360 };
+      const vbH = H ? G.Hh : G.U.out[1] + 12;
+      const vbW = H ? G.W : G.Hh;
+      svg.attr('viewBox', `0 0 ${vbW} ${vbH}`).attr('height', null);
+      svg.selectAll('*').remove();
+      const pt = (u, v) => (H ? [u, v] : [v, u]);
+      const rect = (g, u, v, attrs = {}) => { const [x, y] = pt(u[0], v[0]); const [x2, y2] = pt(u[1], v[1]); return g.append('rect').attr('x', Math.min(x, x2)).attr('y', Math.min(y, y2)).attr('width', Math.abs(x2 - x)).attr('height', Math.abs(y2 - y)).attr('rx', attrs.rx ?? 10); };
+      const text = (g, u, v, s, cls = 't', anchor = 'middle') => { const [x, y] = pt(u, v); return g.append('text').attr('class', cls).attr('x', x).attr('y', y).attr('dy', '0.34em').attr('text-anchor', anchor).text(s); };
+      const mid = (r) => (r[0] + r[1]) / 2;
+      // offset a label along the short axis of a block: v in the horizontal layout, u in the vertical one
+      const textOff = (g, u, v, d, s, cls) => (H ? text(g, u, v + d, s, cls) : text(g, u + d, v, s, cls));
+      const defs = svg.append('defs');
+      const mkArrow = (id, col) => defs.append('marker').attr('id', id).attr('viewBox', '0 0 10 10').attr('refX', 8.5).attr('refY', 5).attr('markerWidth', 6.5).attr('markerHeight', 6.5).attr('orient', 'auto-start-reverse')
+        .append('path').attr('d', 'M1,1 L9,5 L1,9').style('fill', 'none').style('stroke', col).style('stroke-width', 1.6).style('stroke-linecap', 'round').style('stroke-linejoin', 'round');
+      mkArrow(`a-${uid}`, P.muted); mkArrow(`ah-${uid}`, P.primary);
+      const hatch = defs.append('pattern').attr('id', `h-${uid}`).attr('width', 6).attr('height', 6).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)');
+      hatch.append('rect').attr('width', 6).attr('height', 6).style('fill', P.wash[2]);
+      hatch.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 6).style('stroke', P[2]).style('stroke-width', 2.2).style('opacity', 0.75);
+      const arrow = (g, a, b, hl = false, dashed = false, curve = 0) => {
+        const [x1, y1] = pt(...a), [x2, y2] = pt(...b);
+        const mx = (x1 + x2) / 2 + (H ? 0 : curve), my = (y1 + y2) / 2 + (H ? curve : 0);
+        return g.append('path').attr('d', curve ? `M${x1},${y1} Q${mx},${my} ${x2},${y2}` : `M${x1},${y1} L${x2},${y2}`).style('fill', 'none')
+          .style('stroke', hl ? P.primary : P.muted).style('stroke-width', hl ? 1.8 : 1.2).style('opacity', hl ? 1 : 0.7).style('stroke-dasharray', dashed ? '4 3' : null).attr('marker-end', `url(#${hl ? 'ah' : 'a'}-${uid})`);
+      };
+      const g = svg.append('g');
+      const imgFaded = mode === 'gate';
+      // ---- input ----
+      const gi = g.append('g').style('opacity', 1);
+      const iu = G.U.inp;
+      { // input icons, drawn in screen space so they read the same in both layouts
+        const [X, Y] = pt(mid(iu), mid(G.img)), [Xt, Yt] = pt(mid(iu), mid(G.txt)), n = 4, s = H ? 11 : 10;
+        for (let r = 0; r < 3; r++) for (let c = 0; c < n; c++) gi.append('rect').attr('x', X - (n * s) / 2 + c * s + 1).attr('y', Y - 6 - 1.5 * s + r * s).attr('width', s - 2.5).attr('height', s - 2.5).attr('rx', 2).style('fill', P[3]).style('opacity', imgFaded ? 0.3 : 0.55 + 0.1 * ((r + c) % 3));
+        gi.append('text').attr('class', 't s').attr('x', X).attr('y', Y + 18).attr('dy', '0.34em').attr('text-anchor', 'middle').text(H && !imgFaded ? 'image patches' : 'image');
+        for (let c = 0; c < 4; c++) gi.append('rect').attr('x', Xt - 26 + c * 13.5).attr('y', Yt - 14).attr('width', 11).attr('height', 9).attr('rx', 4.5).style('fill', c === 3 ? P[4] : P[1]).style('opacity', 0.75);
+        gi.append('text').attr('class', 't s').attr('x', Xt).attr('y', Yt + 8).attr('dy', '0.34em').attr('text-anchor', 'middle').text(mode === 'gate' ? 'new token' : (H ? 'text + answer' : 'text'));
+      }
+      // ---- prelude, coda, out ----
+      const plain = (u, title, sub, fill) => { rect(g, u, G.blk).attr('class', 'blk').style('fill', fill).style('stroke', P.border); textOff(g, mid(u), mid(G.blk), -8, title, 't b'); textOff(g, mid(u), mid(G.blk), 10, sub, 't s'); };
+      plain(G.U.pre, 'Prelude', H ? 'layers 0–5' : '0–5', P.wash[1]);
+      plain(G.U.coda, 'Coda', H ? 'layers 18–23' : '18–23', P.wash[1]);
+      rect(g, G.U.out, [mid(G.txt) - 18, mid(G.txt) + 18], { rx: 18 }).style('fill', 'none').style('stroke', P.border);
+      text(g, mid(G.U.out), mid(G.txt), H ? 'answer' : 'out', 't b');
+      // ---- trunk passes ----
+      G.U.p.forEach((u, k) => {
+        const p = k + 1, gp = g.append('g');
+        rect(gp, u, G.blk, { rx: 12 }).attr('class', 'blk').style('fill', P.wash[4]).style('stroke', P[4]).style('stroke-opacity', 0.45);
+        if (H) text(gp, mid(u), G.title, `trunk · pass ${p}`, 't b');
+        else text(gp, u[0] + 12, mid(G.blk), `trunk · pass ${p}`, 't b');
+        const lu = H ? [u[0] + 8, u[1] - 8] : [u[0] + 24, u[1] - 8];
+        // image lane
+        const masked = mode === 'mask' && p >= 2, frozen = mode === 'freeze' && p >= 2;
+        const il = rect(gp, lu, G.img, { rx: 8 }).style('fill', masked ? `url(#h-${uid})` : frozen ? 'transparent' : P.wash[3]).style('stroke', masked ? P[2] : P[3]).style('stroke-opacity', frozen || masked ? 0.9 : 0.35)
+          .style('stroke-dasharray', frozen ? '4 3' : null).style('opacity', imgFaded ? 0.35 : 1);
+        const ilabel = masked ? 'keys masked' : frozen ? (H ? 'skipped' : 'skipped') : (mode === 'mask' && p === 1 ? 'whole image' : 'image tokens');
+        const imgLabel = textOff(gp, mid(lu), mid(G.img), frozen ? -7 : 0, ilabel, masked || frozen || (mode === 'mask' && p === 1) ? 't hl' : 't s');
+        imgLabel.style('opacity', imgFaded ? 0.4 : 1);
+        if (masked) imgLabel.style('paint-order', 'stroke').style('stroke', P.surface).style('stroke-width', 4);
+        if (frozen) textOff(gp, mid(lu), mid(G.img), 9, 'reads pass-1 KV', 't s');
+        // text lane
+        rect(gp, lu, G.txt, { rx: 8 }).style('fill', P.wash[1]).style('stroke', P[1]).style('stroke-opacity', 0.35);
+        text(gp, mid(lu), mid(G.txt), mode === 'gate' ? (p === 1 ? 'pass 1: check H₁' : 'only if H₁ ≥ τ') : 'text + answer', mode === 'gate' && p === 1 ? 't hl' : 't s');
+        // attention from answer position to image lane
+        if (mode === 'attn' || mode === 'mask') {
+          const au = lu[1] - (H ? 14 : 12);
+          const a = arrow(gp, [au, G.txt[0] + (H ? 8 : 10)], [au, G.img[1] - (H ? 4 : 6)], mode === 'attn' || p === 1, false);
+          if (mode === 'mask' && p >= 2) {
+            a.style('opacity', 0.45);
+            const [cx, cy] = pt(au, (G.txt[0] + G.img[1]) / 2);
+            gp.append('path').attr('d', `M${cx - 5},${cy - 5} L${cx + 5},${cy + 5} M${cx + 5},${cy - 5} L${cx - 5},${cy + 5}`).style('stroke', P[2]).style('stroke-width', 2.2).style('stroke-linecap', 'round');
+          }
+        }
+      });
+      // ---- flow arrows between blocks ----
+      const lanes = [['img', G.img], ['txt', G.txt]];
+      const seq = [G.U.inp, G.U.pre, ...G.U.p];
+      lanes.forEach(([name, lv]) => {
+        for (let i = 0; i < seq.length - 1; i++) {
+          if (mode === 'freeze' && name === 'img' && i >= 2) continue;
+          const a = arrow(g, [seq[i][1] + 3, mid(lv)], [seq[i + 1][0] - 3, mid(lv)]);
+          if (name === 'img' && imgFaded) a.style('opacity', 0.25);
+        }
+      });
+      arrow(g, [G.U.p[2][1] + 3, mid(G.txt)], [G.U.coda[0] - 3, mid(G.txt)], mode === 'gate');
+      arrow(g, [G.U.coda[1] + 3, mid(G.txt)], [G.U.out[0] - 3, mid(G.txt)]);
+      // ---- mode overlays ----
+      const ov = g.append('g');
+      const annV = G.ann;
+      if (mode === 'arch') {
+        if (H) {
+          const [x1] = pt(G.U.p[0][0], 0), [x2] = pt(G.U.p[2][1], 0);
+          ov.append('path').attr('d', `M${x1},${G.top + 8} V${G.top} H${x2} V${G.top + 8}`).style('fill', 'none').style('stroke', P[4]).style('stroke-width', 1.3);
+          ov.append('text').attr('class', 't s').attr('x', (x1 + x2) / 2).attr('y', G.top - 8).attr('text-anchor', 'middle').text('same weights, run L times (L = 3 here)');
+          [[0, 1], [1, 2], [0, 2]].forEach(([a, b]) => { const xa = mid(G.U.p[a]), xb = mid(G.U.p[b]); const yb = G.blk[1] + 6;
+            ov.append('path').attr('d', `M${xa},${yb} Q${(xa + xb) / 2},${yb + (b - a) * 22 + 8} ${xb},${yb}`).style('fill', 'none').style('stroke', P[4]).style('stroke-width', 1.1).style('opacity', 0.6).attr('marker-end', `url(#a-${uid})`); });
+          ov.append('text').attr('class', 't s').attr('x', mid(G.U.p[1])).attr('y', G.blk[1] + 52).attr('text-anchor', 'middle').text('attention residuals: each pass reads earlier passes');
+        } else {
+          const x = G.blk[1] + 10, y1 = G.U.p[0][0], y2 = G.U.p[2][1];
+          ov.append('path').attr('d', `M${x - 6},${y1} H${x} V${y2} H${x - 6}`).style('fill', 'none').style('stroke', P[4]).style('stroke-width', 1.3);
+          ov.append('text').attr('class', 't s').attr('x', x + 8).attr('y', (y1 + y2) / 2 - 8).text('same weights,');
+          ov.append('text').attr('class', 't s').attr('x', x + 8).attr('y', (y1 + y2) / 2 + 8).text('run L = 3 times');
+        }
+      }
+      if (mode === 'lens') {
+        [0, 1].forEach((k) => {
+          const u = G.U.p[k], cu = mid(u);
+          if (H) {
+            rect(ov, [cu - 36, cu + 36], [annV + 4, annV + 32], { rx: 8 }).style('fill', 'transparent').style('stroke', P.primary).style('stroke-dasharray', '4 3');
+            text(ov, cu, annV + 18, 'coda + head', 't hl');
+            arrow(ov, [cu, G.blk[1] + 2], [cu, annV + 2], true);
+            text(ov, cu, annV + 46, `answer after pass ${k + 1}`, 't s');
+          } else {
+            rect(ov, [cu - 18, cu + 18], [annV + 4, annV + 100], { rx: 8 }).style('fill', 'transparent').style('stroke', P.primary).style('stroke-dasharray', '4 3');
+            text(ov, cu - 6, annV + 52, 'coda lens', 't hl');
+            text(ov, cu + 9, annV + 52, `after pass ${k + 1}`, 't s');
+            arrow(ov, [cu, G.blk[1] + 2], [cu, annV + 2], true);
+          }
+        });
+      }
+      if (mode === 'attn') {
+        const cu = mid(G.U.p[1]);
+        if (H) text(ov, cu, annV + 14, 'answer → image attention, layers 11 and 17, every pass', 't hl');
+        else { text(ov, G.U.p[1][0] + 40, annV + 6, 'answer →', 't hl', 'start'); text(ov, G.U.p[1][0] + 56, annV + 6, 'image attn', 't s', 'start'); }
+      }
+      if (mode === 'mask') {
+        if (H) { text(ov, mid(G.U.p[0]), annV + 14, 'pass 1: full image', 't s'); text(ov, (mid(G.U.p[1]) + mid(G.U.p[2])) / 2, annV + 14, 'passes 2–3: chosen patches hidden', 't hl'); }
+      }
+      if (mode === 'freeze') {
+        // horizontal: arcs run above the blocks, clear of the pass titles; vertical: down the left margin
+        [1, 2].forEach((k) => { const ua = H ? mid(G.U.p[0]) + 18 : G.U.p[0][1] - 10, ub = G.U.p[k][0] + (H ? 12 : 14); const v = H ? G.blk[0] - 1 : G.img[0] + 2;
+          const [x1, y1] = pt(ua, v), [x2, y2] = pt(ub, v);
+          const bend = H ? -(12 + k * 8) : -(14 + k * 8);
+          const path = H ? `M${x1},${y1} Q${(x1 + x2) / 2},${y1 + bend} ${x2},${y2}` : `M${x1},${y1} Q${x1 + bend},${(y1 + y2) / 2} ${x2},${y2}`;
+          ov.append('path').attr('d', path).style('fill', 'none').style('stroke', P[3]).style('stroke-width', 1.6).style('stroke-dasharray', '4 3').attr('marker-end', `url(#a-${uid})`); });
+        if (H) text(ov, (mid(G.U.p[1]) + mid(G.U.p[2])) / 2, annV + 14, 'image tokens skip passes 2–3 (58–77% of prefill tokens)', 't hl');
+      }
+      if (mode === 'gate') {
+        const a = G.U.p[0], c = G.U.coda;
+        if (H) {
+          const x1 = a[1] - 30, x2 = c[0] + 16, y0 = G.blk[1] + 2, y = annV + 22;
+          ov.append('path').attr('d', `M${x1},${y0} C${x1},${y + 10} ${x2},${y + 10} ${x2},${y0}`).style('fill', 'none').style('stroke', P.primary).style('stroke-width', 1.8).attr('marker-end', `url(#ah-${uid})`);
+          ov.append('text').attr('class', 't hl').attr('x', (x1 + x2) / 2).attr('y', y + 22).attr('text-anchor', 'middle').text('if H₁ < τ: exit after pass 1, copy its KV into slots 2–3');
+        } else {
+          const y1 = a[1] - 20, y2 = c[0] + 10, x0 = G.blk[1] + 2, x = annV + 30;
+          ov.append('path').attr('d', `M${x0},${y1} C${x},${y1} ${x},${y2} ${x0},${y2}`).style('fill', 'none').style('stroke', P.primary).style('stroke-width', 1.8).attr('marker-end', `url(#ah-${uid})`);
+          ov.append('text').attr('class', 't hl').attr('x', x + 4).attr('y', (y1 + y2) / 2 - 8).text('H₁ < τ:');
+          ov.append('text').attr('class', 't s').attr('x', x + 4).attr('y', (y1 + y2) / 2 + 8).text('exit early');
+        }
+      }
+      const m = MODES.find((d) => d.key === mode);
+      desc.innerHTML = m ? m.text : '';
+      if (pills) pills.set(mode);
+    };
+  });
+</script>

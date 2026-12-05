@@ -15,4 +15,8 @@ case "${1:-build}" in
         rm -rf /u/samarth0710/loop-lens/article/dist /u/samarth0710/loop-lens/article/shots
         cp -r dist /u/samarth0710/loop-lens/article/dist; cp -r $S/shots /u/samarth0710/loop-lens/article/shots; echo SHOT_DONE ;;
   dbg) npm run build >/dev/null 2>&1; node scripts/debug-explorer.mjs $S/app/dist 2>&1 | tail -60 ;;
+  live) ls $S/pw/chromium* >/dev/null 2>&1 || npx playwright install chromium 2>&1 | tail -1; node scripts/shot-page.mjs https://samarth777.github.io/loop-lens/ /tmp/llsite-samarth0710/liveshots 2>&1 | tail -20; mkdir -p /u/samarth0710/loop-lens/article/liveshots; cp /tmp/llsite-samarth0710/liveshots/fig-04.png /tmp/llsite-samarth0710/liveshots/hero.png /u/samarth0710/loop-lens/article/liveshots/ ;;
+  home) ls $S/pw/chromium* >/dev/null 2>&1 || npx playwright install chromium 2>&1 | tail -1
+        node scripts/inspect-home.mjs "${2:-https://samarth777.github.io/}" $S/home 2>&1 | tail -150
+        mkdir -p /u/samarth0710/loop-lens/article/home; cp $S/home/*.png /u/samarth0710/loop-lens/article/home/ ;;
 esac

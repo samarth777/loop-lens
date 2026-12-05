@@ -24,7 +24,7 @@
       svg.attr('width', width).attr('height', panels.length * blockH + 20); svg.selectAll('*').remove();
       panels.forEach(([kind, title], pi) => {
         const g = svg.append('g').attr('transform', `translate(0,${pi * blockH})`);
-        g.append('text').attr('class', 'll-panel-title').attr('x', 0).attr('y', 14).text(title);
+        LL.fit(g.append('text').attr('class', 'll-panel-title').attr('x', 0).attr('y', 14).text(title), width - 4);
         D.corrupt[kind].forEach((row, i) => {
           const y = 26 + i * (bh + gap);
           g.append('text').attr('class', 'row-label').attr('x', m.left - 10).attr('y', y + bh / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(`L = ${row.L}`);

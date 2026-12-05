@@ -16,14 +16,19 @@
   .d3-explorer .passes { display: flex; flex-direction: column; gap: 6px; }
   .d3-explorer .pass { display: grid; grid-template-columns: 56px 1fr 64px; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: background .15s, border-color .15s; background: none; color: inherit; font: inherit; text-align: left; }
   .d3-explorer .pass:hover { border-color: var(--border-color); }
-  .d3-explorer .pass[aria-pressed="true"] { background: var(--ll-3-wash); border-color: var(--ll-3); }
+  .d3-explorer .pass[aria-pressed="true"] { background: color-mix(in srgb, var(--primary-color) 9%, transparent); border-color: var(--primary-color); }
   .d3-explorer .pass .pn { font-weight: 600; font-size: 12.5px; }
   .d3-explorer .bar { height: 8px; border-radius: 99px; background: var(--grid-color); overflow: hidden; }
   .d3-explorer .bar > i { display: block; height: 100%; border-radius: 99px; transition: width .3s ease; }
   .d3-explorer .pred { font-variant-numeric: tabular-nums; font-size: 12.5px; text-align: right; white-space: nowrap; }
   .d3-explorer .controls { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
   .d3-explorer .play { font: inherit; font-size: 12.5px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-color); background: transparent; color: var(--text-color); cursor: pointer; }
-  .d3-explorer .play:hover { border-color: var(--ll-3); }
+  .d3-explorer .play:hover { border-color: var(--primary-color); }
+  .d3-explorer .inv { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; color: var(--text-color); margin: 0 0 10px; }
+  .d3-explorer .inv span { font-weight: 400; color: var(--muted-color); }
+  .d3-explorer .scrub { margin-top: 10px; }
+  .d3-explorer .scrub input { width: 100%; accent-color: var(--primary-color); }
+  .d3-explorer .scrub .ticks { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted-color); padding: 0 4px; }
   .d3-explorer .note { font-size: 11.5px; color: var(--muted-color); margin-top: 8px; line-height: 1.45; }
 </style>
 <script>
@@ -34,8 +39,9 @@
     const score = (e) => (!e.correct[0] && e.correct[2] ? 2 : 0) + (e.correct[2] ? 1 : 0);
     const benches = [...new Set(EX.map((e) => e.bench))];
     const byBench = Object.fromEntries(benches.map((b) => [b, EX.filter((e) => e.bench === b).sort((a, c) => score(c) - score(a))]));
-    let bench = benches.includes('Visual-Count') ? 'Visual-Count' : benches[0], idx = 0, pass = 3, timer = null, hideEdge = true;
+    let bench = benches.includes('Visual-Count') ? 'Visual-Count' : benches[0], idx = 0, pass = 2, timer = null, hideEdge = true;
     const root = ctx.root;
+    const inv = document.createElement('div'); inv.className = 'inv'; inv.innerHTML = 'Compare passes 2 and 3. <span>Where does the attention move, and when does the answer change?</span>'; root.appendChild(inv);
     const top = document.createElement('div'); top.className = 'll-row'; root.appendChild(top);
     const bp = LL.pills(top, benches.map((b) => ({ key: b, label: b })), bench, (k) => { bench = k; idx = 0; buildEx(); ctx.rerender(); }, 'Benchmark');
     const exRow = document.createElement('div'); root.appendChild(exRow);
@@ -43,14 +49,21 @@
     const buildEx = () => { exRow.innerHTML = ''; ep = LL.pills(exRow, byBench[bench].map((e, i) => ({ key: String(i), label: `example ${i + 1}` })), String(idx), (k) => { idx = +k; ctx.rerender(); }, 'Example'); };
     buildEx();
     const wrap = document.createElement('div'); wrap.className = 'wrap'; root.appendChild(wrap);
-    const stage = document.createElement('div'); stage.className = 'stage'; wrap.appendChild(stage);
+    const stageCol = document.createElement('div'); wrap.appendChild(stageCol);
+    const stage = document.createElement('div'); stage.className = 'stage'; stageCol.appendChild(stage);
     const img = document.createElement('img'); img.alt = ''; stage.appendChild(img);
     const canvas = document.createElement('canvas'); stage.appendChild(canvas);
     const boxes = d3.select(stage).append('svg').attr('viewBox', '0 0 1 1').attr('preserveAspectRatio', 'none');
+    const scrub = document.createElement('div'); scrub.className = 'scrub'; stageCol.appendChild(scrub);
+    scrub.innerHTML = '<input type="range" min="1" max="5" step="1" aria-label="Loop pass"><div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>';
+    const range = scrub.querySelector('input');
+    range.addEventListener('input', () => { stop(); pass = +range.value; ctx.rerender(); });
     const side = document.createElement('div'); wrap.appendChild(side);
     const q = document.createElement('div'); q.className = 'q'; side.appendChild(q);
     const passes = document.createElement('div'); passes.className = 'passes'; side.appendChild(passes);
     const controls = document.createElement('div'); controls.className = 'controls'; side.appendChild(controls);
+    const flip = document.createElement('button'); flip.type = 'button'; flip.className = 'play'; flip.textContent = 'flip pass 2 ↔ 3'; controls.appendChild(flip);
+    flip.addEventListener('click', () => { stop(); pass = pass === 2 ? 3 : 2; ctx.rerender(); });
     const play = document.createElement('button'); play.type = 'button'; play.className = 'play'; play.textContent = '▶ play passes 1→5'; controls.appendChild(play);
     const edgeRow = document.createElement('div'); edgeRow.className = 'll-row'; edgeRow.style.marginTop = '10px'; side.appendChild(edgeRow);
     const edgeLbl = document.createElement('span'); edgeLbl.className = 'll-sub'; edgeLbl.textContent = 'outer ring of patches:'; edgeRow.appendChild(edgeLbl);
@@ -62,10 +75,11 @@
     play.addEventListener('click', () => { if (timer) return stop(); pass = 1; ctx.rerender(); play.textContent = '❚❚ pause';
       timer = setInterval(() => { pass = pass % 5 + 1; ctx.rerender(); }, ctx.reducedMotion ? 2400 : 1300); });
     ctx.onCleanup(stop);
-    const heat = d3.interpolateRgbBasis(['rgba(255,255,255,0)', '#C9BDF0', '#8C74D0', '#E07BA5', '#F2A36B']);
+    const heat = d3.interpolateRgbBasis(['rgba(255,255,255,0)', '#CFE3F5', '#B9A8E8', '#D27AB8', '#A2288F']);
     ctx.describe('Interactive explorer: pick an example and a loop pass to see where the answer token attends in the image and what the model would answer at that pass.');
     return () => {
       const e = byBench[bench][idx];
+      range.value = String(pass);
       const P = LL.palette(root);
       if (img.dataset.src !== e.id) { img.src = e.img; img.dataset.src = e.id; }
       q.innerHTML = `<b>${e.prompt.replace(/</g, '&lt;')}</b><span class="ll-sub">correct answer: ${e.answer}</span>`;
@@ -73,7 +87,7 @@
       e.preds.forEach((pr, i) => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'pass'; b.setAttribute('aria-pressed', String(i + 1 === pass));
         const ok = e.correct[i];
-        b.innerHTML = `<span class="pn">pass ${i + 1}</span><span class="bar"><i style="width:${Math.round((e.p[i] || 0) * 100)}%;background:${ok ? P[4] : P[5]}"></i></span><span class="pred">${String(pr).slice(0, 10)} ${ok ? '✓' : '✗'}</span>`;
+        b.innerHTML = `<span class="pn">pass ${i + 1}</span><span class="bar"><i style="width:${Math.round((e.p[i] || 0) * 100)}%;background:${ok ? P[5] : P[2]}"></i></span><span class="pred">${String(pr).slice(0, 10)} ${ok ? '✓' : '✗'}</span>`;
         b.title = `top-1 probability ${(e.p[i] * 100).toFixed(0)}%`;
         b.addEventListener('click', () => { stop(); pass = i + 1; ctx.rerender(); });
         passes.appendChild(b);
@@ -90,7 +104,7 @@
       canvas.width = gw * 24; canvas.height = gh * 24; const cc = canvas.getContext('2d'); cc.imageSmoothingEnabled = true; cc.imageSmoothingQuality = 'high'; cc.clearRect(0, 0, canvas.width, canvas.height); cc.drawImage(off, 0, 0, canvas.width, canvas.height);
       canvas.style.mixBlendMode = 'multiply';
       boxes.selectAll('rect').data(e.targets || []).join('rect').attr('x', (b) => b[0]).attr('y', (b) => b[1]).attr('width', (b) => b[2] - b[0]).attr('height', (b) => b[3] - b[1])
-        .attr('rx', 0.01).style('fill', 'none').style('stroke', '#2FA88A').style('stroke-width', 2).attr('vector-effect', 'non-scaling-stroke').style('stroke-dasharray', '5 4');
+        .attr('rx', 0.01).style('fill', 'none').style('stroke', P.ink).style('stroke-width', 2).attr('vector-effect', 'non-scaling-stroke').style('stroke-dasharray', '5 4');
     };
   });
 </script>

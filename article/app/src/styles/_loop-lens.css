@@ -1,0 +1,114 @@
+/* Loop-Lens theme: match samarth777.github.io (watercolor background, Inter stack, magenta/cyan accent). */
+:root {
+  --default-font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --primary-base: #b509ac;
+  --primary-color: #b509ac;
+  --text-color: rgba(0, 0, 0, .86);
+  --muted-color: rgba(0, 0, 0, .58);
+  --page-bg: #ffffff;
+  --surface-bg: rgba(255, 255, 255, .6);
+  --border-color: rgba(0, 0, 0, .09);
+  --grid-color: rgba(0, 0, 0, .07);
+  --table-header-bg: rgba(255, 255, 255, .55);
+  --table-row-odd-bg: rgba(255, 255, 255, .28);
+  --ll-card-bg: rgba(255, 255, 255, .62);
+  --ll-overlay: rgba(255, 255, 255, .68);
+}
+[data-theme="dark"] {
+  --primary-base: #2698ba;
+  --primary-color: #2698ba;
+  --text-color: #e8e8e8;
+  --muted-color: rgba(232, 232, 232, .62);
+  --page-bg: #1c1c1d;
+  --surface-bg: rgba(30, 30, 33, .62);
+  --border-color: rgba(255, 255, 255, .1);
+  --grid-color: rgba(255, 255, 255, .08);
+  --table-header-bg: rgba(40, 40, 44, .6);
+  --table-row-odd-bg: rgba(255, 255, 255, .025);
+  --ll-card-bg: rgba(30, 30, 33, .62);
+  --ll-overlay: rgba(18, 18, 20, .88);
+}
+
+html, body { background-color: var(--page-bg) !important; }
+body {
+  font-family: var(--default-font-family);
+  letter-spacing: -0.005em;
+  background-image: linear-gradient(var(--ll-overlay), var(--ll-overlay)), url("/loop-lens/watercolor-mountain-background.webp") !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+}
+/* elements that used an opaque page colour become see-through */
+.hero, header.meta, .content-grid, main, footer, .footer, .site-footer { background: transparent !important; }
+header.meta .meta-cols { border-color: var(--border-color); }
+
+/* ---------- compact opening ---------- */
+.hero { padding-top: 40px !important; }
+.hero-title { font-size: clamp(2rem, 1.1rem + 2.6vw, 3.1rem) !important; letter-spacing: -0.04em !important; line-height: 1.05 !important; font-weight: 750 !important; }
+.hero-desc { font-size: clamp(1.02rem, .95rem + .3vw, 1.18rem) !important; color: var(--muted-color) !important; max-width: 44rem; margin-left: auto; margin-right: auto; }
+.hero-banner { margin-top: 18px !important; }
+
+/* ---------- headings, links ---------- */
+.content-grid main h2 { font-weight: 700; letter-spacing: -0.025em; }
+.content-grid main h3 { font-weight: 650; letter-spacing: -0.015em; }
+.content-grid main a:not(.citation):not([class*="button"]) { color: var(--primary-color); }
+
+/* ---------- figure cards: translucent over the watercolor ---------- */
+.html-embed__card:not(.is-frameless) {
+  background: var(--ll-card-bg) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(1.05);
+  backdrop-filter: blur(6px) saturate(1.05);
+  border: 1px solid var(--border-color) !important;
+  border-radius: 14px !important;
+}
+.note { background: var(--ll-card-bg) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* ---------- tables: never scroll horizontally ---------- */
+.content-grid main .table-scroll {
+  overflow: visible !important;
+  background: var(--ll-card-bg) !important;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-radius: 12px;
+}
+.content-grid main .table-scroll > table { width: 100% !important; min-width: 0 !important; max-width: 100% !important; table-layout: auto; background: transparent !important; }
+.content-grid main th, .content-grid main td {
+  white-space: normal !important; word-break: normal; overflow-wrap: anywhere;
+  font-size: 13.5px !important; line-height: 1.35; padding: 6px 8px !important;
+  font-variant-numeric: tabular-nums; vertical-align: middle !important;
+}
+.content-grid main .table-scroll > table th, .content-grid main .table-scroll > table td { border-right: none !important; }
+.content-grid main thead th { font-weight: 650; color: var(--text-color); }
+.content-grid main td:not(:first-child), .content-grid main th:not(:first-child) { text-align: center; }
+.content-grid main td:first-child { overflow-wrap: normal; }
+.content-grid main td code { font-size: 12.5px; }
+
+/* phones: each row becomes a small labelled card (labels come from data-label, added at build time) */
+@media (max-width: 640px) {
+  .content-grid main .table-scroll > table thead { display: none; }
+  .content-grid main .table-scroll > table, .content-grid main .table-scroll > table tbody,
+  .content-grid main .table-scroll > table tr, .content-grid main .table-scroll > table td { display: block; width: 100%; }
+  .content-grid main .table-scroll > table tr { padding: 8px 10px; border-bottom: 1px solid var(--border-color); }
+  .content-grid main .table-scroll > table tbody tr:nth-child(odd) td { background: transparent !important; }
+  .content-grid main .table-scroll > table td { border: none !important; padding: 2px 0 !important; text-align: right !important; display: flex; justify-content: space-between; gap: 12px; }
+  .content-grid main .table-scroll > table td::before { content: attr(data-label); color: var(--muted-color); text-align: left; font-size: 12.5px; }
+  .content-grid main .table-scroll > table td:first-child { font-weight: 650; text-align: left !important; display: block; padding-bottom: 4px !important; }
+  .content-grid main .table-scroll > table td:first-child::before { content: none; }
+}
+
+/* sidenotes / TOC pick up the accent */
+.toc a.active, .toc a[aria-current="true"] { color: var(--primary-color) !important; }
+
+/* recurring diagrams and inline demos are not numbered figures */
+.content-grid > main figure.html-embed[id^="arch-"], .content-grid > main figure.html-embed[id^="demo-"] { counter-increment: none; }
+.content-grid > main figure.html-embed[id^="arch-"] > .html-embed__desc::before,
+.content-grid > main figure.html-embed[id^="demo-"] > .html-embed__desc::before { content: none; }
+.content-grid > main figure.html-embed[id^="arch-"]:not(#arch-tour) .html-embed__card { padding: 14px 16px !important; }
+
+/* callout accents from the chart palette (no warm hues) */
+.note.note--info { border-left-color: var(--ll-4) !important; }
+.note.note--success { border-left-color: var(--ll-5) !important; }
+.note.note--danger { border-left-color: var(--ll-2) !important; }
+
+/* long inline code (model names) may wrap instead of pushing past the column on phones */
+main :not(pre) > code, .content-grid main p code, .content-grid main .note code, .content-grid main li code { white-space: normal; overflow-wrap: anywhere; }

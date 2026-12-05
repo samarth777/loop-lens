@@ -32,9 +32,25 @@ export default function rehypeWrapTables() {
       if (idx >= 0) parent.children.splice(idx, 1, wrapper);
     };
 
+    // Label every body cell with its column header (data-label) so narrow screens can
+    // render rows as labelled cards instead of scrolling horizontally.
+    const textOf = (n) => (n.type === 'text' ? n.value : getChildren(n).map(textOf).join(''));
+    const labelCells = (table) => {
+      let headers = [];
+      walk(table, null, (n) => { if (isElement(n) && n.tagName === 'thead') { const tr = getChildren(n).find((c) => isElement(c) && c.tagName === 'tr'); if (tr) headers = getChildren(tr).filter((c) => isElement(c) && (c.tagName === 'th' || c.tagName === 'td')).map((c) => textOf(c).trim()); } });
+      if (!headers.length) return;
+      walk(table, null, (n) => {
+        if (!isElement(n) || n.tagName !== 'tbody') return;
+        getChildren(n).filter((r) => isElement(r) && r.tagName === 'tr').forEach((tr) => {
+          getChildren(tr).filter((c) => isElement(c) && c.tagName === 'td').forEach((td, i) => { td.properties = td.properties || {}; if (headers[i]) td.properties.dataLabel = headers[i]; });
+        });
+      });
+    };
+
     walk(tree, null, (node, parent) => {
       if (!isElement(node)) return;
       if (node.tagName !== 'table') return;
+      labelCells(node);
       wrapTable(node, parent);
     });
   };

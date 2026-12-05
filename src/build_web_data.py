@@ -152,3 +152,47 @@ for dom, short, lab in [("visual_chart", "chart", "Visual-Chart"), ("visual_coun
                    "tokens": t["tokens"], "passes": t["token_passes"], "entropy": [r4(x) for x in t["token_entropies"]]})
 json.dump(tr, open(OUT / "traces.json", "w"), separators=(",", ":"))
 print("traces.json", len(tr), (OUT / "traces.json").stat().st_size)
+
+# --- lead figure + mask demo (exact patch sets, same rule as exp1b_matched_visual_controls.py) ---
+def boxes_to_cells(bbs, H, W):
+    out = set()
+    for x0, y0, x1, y1 in bbs:
+        c0, c1 = max(0, math.floor(x0 * W)), min(W, math.ceil(x1 * W)); r0, r1 = max(0, math.floor(y0 * H)), min(H, math.ceil(y1 * H))
+        if c1 <= c0: c1 = min(W, c0 + 1)
+        if r1 <= r0: r1 = min(H, r0 + 1)
+        out.update(r * W + c for r in range(r0, r1) for c in range(c0, c1))
+    return sorted(out)
+
+D_ROOT = R.parent / "data"
+byid = {e["id"]: e for e in exps}
+mcit = {it["id"]: it for dom in ["visual_count", "visual_chart"] for it in mc[dom]["items"]}
+demo = []
+for eid, dom in [("vcount_0015", "visual_count"), ("vchart_0001", "visual_chart")]:
+    e = byid[eid]; H, W = e["grid"]
+    rec = next(r for r in json.load(open(D_ROOT / f"{dom}.json")) if r["id"] == eid)
+    if dom == "visual_count":
+        tgt = boxes_to_cells(rec["target_bboxes"], H, W)
+        dist = [p for p in boxes_to_cells(rec["distractor_bboxes"], H, W) if p not in set(tgt)][: len(tgt)]
+        agg = data["matched"]["visual_count"]; tk, n = "mask_target_correct", mc[dom]["n"]
+    else:
+        rel = set(rec["relevant_cats"]); tgt = boxes_to_cells(rec["relevant_bboxes"], H, W)
+        dist = boxes_to_cells([bb for cat, bb in rec["all_bboxes"].items() if cat not in rel][: len(rec["relevant_bboxes"])], H, W)
+        agg = data["matched"]["visual_chart"]; tk, n = "mask_relevant_correct", mc[dom]["n"]
+    it = mcit[eid]
+    demo.append({"id": eid, "bench": e["bench"], "prompt": e["prompt"], "answer": e["answer"], "grid": e["grid"], "img": e["img"],
+                 "target_cells": tgt, "distractor_cells": dist, "unmasked_correct": e["correct"][2],
+                 "target_correct": it[tk][2], "distractor_correct": it["mask_distractor_correct"][2],
+                 "agg": {"n": n, "unmasked": agg["normal"], "target": agg["target"], "distractor": agg["distractor"]}})
+json.dump(demo, open(OUT / "maskdemo.json", "w"), separators=(",", ":"))
+def target_share(e):
+    H, W = e["grid"]; out = []
+    cells = set(boxes_to_cells(e["targets"], H, W))
+    for m in e["maps"]:
+        m = np.array(m, float); m[0, :] = m[-1, :] = 0; m[:, 0] = m[:, -1] = 0; m = m / m.sum()
+        out.append(r4(sum(m.flat[i] for i in cells)))
+    return out, r4(len(cells) / (H * W))
+lead = {k: byid["vcount_0003"][k] for k in ["id", "bench", "prompt", "answer", "preds", "correct", "p", "grid", "maps", "targets", "img"]}
+lead["target_share"], lead["target_area"] = target_share(byid["vcount_0003"])
+lead["agg"] = {"n": data["accuracy"][1]["n"], "p1": data["accuracy"][1]["normal"][0]["acc"], "p3": data["accuracy"][1]["normal"][2]["acc"]}
+json.dump(lead, open(OUT / "lead.json", "w"), separators=(",", ":"))
+print("maskdemo.json", [(d["id"], len(d["target_cells"]), len(d["distractor_cells"])) for d in demo], "lead.json", (OUT / "lead.json").stat().st_size)

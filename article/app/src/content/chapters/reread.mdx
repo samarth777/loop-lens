@@ -35,9 +35,13 @@ Pass 3 is the sweet spot, and it is the depth the varloop model was RL-trained a
 
 ### The re-reading is causal
 
+<HtmlEmbed id="arch-mask" src="d3-arch.html" wide config={{ mode: 'mask' }} caption="Key masking: pass 1 sees the whole image; passes 2 and 3 cannot read the hidden patches." />
+
 If pass 1 compressed everything the model needs from the image, masking all image keys from pass 2 on would be harmless. Instead it drops pass-3 accuracy below pass-1 accuracy: counting 78.8% → 21.9%, charts 30.8% → 0.0%, AI2D 90.8% → 75.0% (all *p* < 10⁻⁴).
 
 Masking every image key is a large distribution shift, so the stronger test masks matched subsets: the patches covering the objects the question is about, or an equal number of distractor patches.
+
+<HtmlEmbed id="demo-mask" src="d3-maskstrip.html" caption="What the two matched masks hide on one item of each benchmark (the patch grid is the model's image tokens). The relevant-patch mask breaks the answer; the distractor mask, the same size, does not." />
 
 <HtmlEmbed
   id="fig-masking"
@@ -50,6 +54,8 @@ Masking every image key is a large distribution shift, so the stronger test mask
 Hiding distractor bars even helps a little on charts (30.8% → 36.7%), which fits the idea that later passes are looking for specific bars and clutter gets in the way.
 
 ### Where the attention goes
+
+<HtmlEmbed id="arch-attn" src="d3-arch.html" wide config={{ mode: 'attn' }} caption="Attention readout: what the answer position attends to in the image, on every pass." />
 
 - **Image attention peaks at pass 3.** Answer-token attention mass on image patches stays flat over passes 1–2, spikes at pass 3, then falls back: Visual-Count 11.7 → 12.4 → 27.7 → 13.5%, Visual-Chart 14.6 → 14.8 → 22.8 → 16.1%.
 - **The gaze moves most on pass 2→3.** The attention centroid over the patch grid shifts 2.3–3.8× further between passes 2 and 3 than between 1 and 2 (Visual-Count 0.021 → 0.079 image widths, Visual-Chart 0.023 → 0.065, AI2D 0.025 → 0.064).
@@ -76,5 +82,5 @@ Hiding distractor bars even helps a little on charts (30.8% → 36.7%), which fi
   id="fig-hopmask"
   src="d3-hopmask.html"
   title="Masking one pointer-chain cell from pass 2"
-  caption="Pass-3 accuracy on 3-hop chains when a single cell is masked from pass 2 onward. Lavender shades follow the cell's position in the chain; the dashed line is the unmasked accuracy. Whiskers are 95% Wilson intervals."
+  caption="Pass-3 accuracy on 3-hop chains when a single cell is masked from pass 2 onward. Plum shades follow the cell's position in the chain; the dashed line is the unmasked accuracy. Whiskers are 95% Wilson intervals."
 />

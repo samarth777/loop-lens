@@ -15,10 +15,10 @@
       const P = LL.palette(ctx.root);
       const pr = D.coda_probe, xs = [1, 2, 3, 4, 5];
       const S = [
-        { key: 'pc', label: 'prefers corrupted count', color: P[5], shape: 'square', points: pr.picks_corrupt_by_pass.map((v, i) => ({ x: xs[i], y: v })) },
-        { key: 'pt', label: 'prefers true count', color: P[4], shape: 'diamond', points: pr.picks_true_by_pass.map((v, i) => ({ x: xs[i], y: v })) },
-        { key: 'mc', label: 'mean p(corrupted)', color: P[5], shape: 'square', dashed: true, hollow: true, markSize: 48, points: pr.mean_p_corrupt_by_pass.map((v, i) => ({ x: xs[i], y: v })) },
-        { key: 'mt', label: 'mean p(true)', color: P[4], shape: 'diamond', dashed: true, hollow: true, markSize: 48, points: pr.mean_p_true_by_pass.map((v, i) => ({ x: xs[i], y: v })) },
+        { key: 'pc', label: 'prefers corrupted count', color: P[2], shape: 'square', points: pr.picks_corrupt_by_pass.map((v, i) => ({ x: xs[i], y: v })) },
+        { key: 'pt', label: 'prefers true count', color: P[5], shape: 'diamond', points: pr.picks_true_by_pass.map((v, i) => ({ x: xs[i], y: v })) },
+        { key: 'mc', label: 'mean p(corrupted)', color: P[2], shape: 'square', dashed: true, hollow: true, markSize: 48, points: pr.mean_p_corrupt_by_pass.map((v, i) => ({ x: xs[i], y: v })) },
+        { key: 'mt', label: 'mean p(true)', color: P[5], shape: 'diamond', dashed: true, hollow: true, markSize: 48, points: pr.mean_p_true_by_pass.map((v, i) => ({ x: xs[i], y: v })) },
       ];
       LL.legend(legendHost, S.map((s) => ({ key: s.key, label: s.label, color: s.color, shape: s.shape, line: true, dashed: s.dashed })), { onHover: (k) => p.focus(k) });
       const h = Math.max(260, Math.min(340, Math.round(width * 0.45)));

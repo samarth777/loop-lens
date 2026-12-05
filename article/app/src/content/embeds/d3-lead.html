@@ -1,0 +1,69 @@
+<div class="d3-lead"></div>
+<style>
+  .d3-lead { max-width: 860px; margin: 0 auto; text-align: left; }
+  .d3-lead .q { font-size: 15px; line-height: 1.45; color: var(--text-color); text-align: center; margin: 0 auto 14px; max-width: 640px; }
+  .d3-lead .q b { font-weight: 650; }
+  .d3-lead .row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; }
+  .d3-lead .panel { display: flex; flex-direction: column; gap: 10px; }
+  .d3-lead .stage { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-color); background: #fff; isolation: isolate; box-shadow: 0 8px 30px rgba(60, 40, 80, .08); }
+  .d3-lead .stage img { display: block; width: 100%; height: auto; position: relative; z-index: 0 !important; pointer-events: none; }
+  .d3-lead .stage canvas, .d3-lead .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .d3-lead .stage canvas { z-index: 1; mix-blend-mode: multiply; }
+  .d3-lead .stage svg { z-index: 2; }
+  .d3-lead .ans { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--ll-card-bg, var(--surface-bg)); border: 1px solid var(--border-color); }
+  .d3-lead .ans .pn { font-size: 12.5px; color: var(--muted-color); white-space: nowrap; }
+  .d3-lead .ans .pred { font-size: 22px; font-weight: 750; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .d3-lead .ans .mark { font-size: 13px; font-weight: 650; padding: 2px 8px; border-radius: 99px; }
+  .d3-lead .ans .conf { margin-left: auto; font-size: 12px; color: var(--muted-color); white-space: nowrap; }
+  .d3-lead .mid { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted-color); font-size: 12px; text-align: center; width: 74px; }
+  .d3-lead .mid svg { display: block; }
+  .d3-lead .cap { font-size: 13px; line-height: 1.55; color: var(--muted-color); margin: 14px auto 0; max-width: 700px; text-align: center; }
+  .d3-lead .cap b { color: var(--text-color); font-weight: 600; }
+  @media (max-width: 560px) { .d3-lead .row { grid-template-columns: 1fr 1fr; } .d3-lead .mid { display: none; } .d3-lead .ans .conf { display: none; } .d3-lead .ans .pred { font-size: 18px; } }
+</style>
+<script>
+  Embed.mount('d3-lead', async (ctx) => {
+    const LL = await (window.LLCharts ? Promise.resolve(window.LLCharts) : (Embed._llp = Embed._llp || new Promise((ok, no) => { const s = document.createElement('script'); s.src = Embed.dataBase.replace(/data\/?$/, 'scripts/ll-charts.js'); s.onload = () => ok(window.LLCharts); s.onerror = no; document.head.appendChild(s); })));
+    const e = await ctx.data('lead.json');
+    const PASSES = [1, 3];
+    const root = ctx.root;
+    const q = document.createElement('div'); q.className = 'q'; root.appendChild(q);
+    q.innerHTML = `<b>“${e.prompt.split('?')[0]}?”</b> <span style="color:var(--muted-color)">The answer is ${e.answer}.</span>`;
+    const row = document.createElement('div'); row.className = 'row'; root.appendChild(row);
+    const panels = PASSES.map((p, k) => {
+      if (k === 1) { const mid = document.createElement('div'); mid.className = 'mid'; row.appendChild(mid);
+        mid.innerHTML = '<svg width="56" height="34" viewBox="0 0 56 34"><path d="M6 22 C 14 4, 42 4, 50 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M45 17 L50 22 L52 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>two more<br>loop passes</span>'; }
+      const panel = document.createElement('div'); panel.className = 'panel'; row.appendChild(panel);
+      const stage = document.createElement('div'); stage.className = 'stage'; panel.appendChild(stage);
+      const img = document.createElement('img'); img.src = e.img; img.alt = `Counting image, attention at pass ${p}`; stage.appendChild(img);
+      const canvas = document.createElement('canvas'); stage.appendChild(canvas);
+      const svg = d3.select(stage).append('svg').attr('viewBox', '0 0 1 1').attr('preserveAspectRatio', 'none');
+      const ans = document.createElement('div'); ans.className = 'ans'; panel.appendChild(ans);
+      return { p, canvas, svg, ans };
+    });
+    const cap = document.createElement('div'); cap.className = 'cap'; root.appendChild(cap);
+    const tgt = e.prompt.match(/many (.+?) are/); const what = tgt ? tgt[1] : 'targets';
+    const sh = (i) => Math.round(e.target_share[i] * 100);
+    cap.innerHTML = `Same image, same weights: only the number of loop passes differs. The heatmap shows where the answer token attends; dashed boxes mark the ${what}. At pass 1 the model answers ${e.preds[0]}, at pass 3 it answers ${e.preds[2]}, and the share of its image attention that lands on the ${what} rises from <b>${sh(0)}%</b> to <b>${sh(2)}%</b> (they cover ${Math.round(e.target_area * 100)}% of the image). Across all ${e.agg.n} counting items, accuracy rises from ${Math.round(e.agg.p1 * 100)}% at pass 1 to ${Math.round(e.agg.p3 * 100)}% at pass 3.`;
+    ctx.describe(`Opening figure: the same counting image at loop pass 1 and pass 3. At pass 1 the model answers ${e.preds[0]} (wrong); at pass 3 it answers ${e.preds[2]} (right), and more of its attention falls on the target objects.`);
+    const heat = d3.interpolateRgbBasis(['rgba(255,255,255,0)', '#CFE3F5', '#B9A8E8', '#D27AB8', '#A2288F']);
+    return () => {
+      const P = LL.palette(root);
+      panels.forEach(({ p, canvas, svg, ans }) => {
+        const raw = e.maps[p - 1], gh = raw.length, gw = raw[0].length;
+        const edge = (r, c) => r === 0 || c === 0 || r === gh - 1 || c === gw - 1;
+        const inner = []; raw.forEach((row, r) => row.forEach((v, c) => { if (!edge(r, c)) inner.push(v); }));
+        const ref = d3.quantile(inner.sort(d3.ascending), 0.995) || 1;
+        const off = document.createElement('canvas'); off.width = gw; off.height = gh; const oc = off.getContext('2d'); const id = oc.createImageData(gw, gh);
+        for (let r = 0; r < gh; r++) for (let c = 0; c < gw; c++) { const v = edge(r, c) ? 0 : Math.max(0, Math.min(1, raw[r][c] / ref)); const col = d3.rgb(heat(Math.pow(v, 0.7))); const k = (r * gw + c) * 4;
+          id.data[k] = col.r; id.data[k + 1] = col.g; id.data[k + 2] = col.b; id.data[k + 3] = Math.round(255 * Math.min(0.9, Math.pow(v, 0.75) * 0.95)); }
+        oc.putImageData(id, 0, 0);
+        canvas.width = gw * 24; canvas.height = gh * 24; const cc = canvas.getContext('2d'); cc.imageSmoothingEnabled = true; cc.imageSmoothingQuality = 'high'; cc.clearRect(0, 0, canvas.width, canvas.height); cc.drawImage(off, 0, 0, canvas.width, canvas.height);
+        svg.selectAll('rect').data(e.targets || []).join('rect').attr('x', (b) => b[0] - 0.008).attr('y', (b) => b[1] - 0.008).attr('width', (b) => b[2] - b[0] + 0.016).attr('height', (b) => b[3] - b[1] + 0.016)
+          .attr('rx', 0.012).style('fill', 'none').style('stroke', '#2a2730').style('stroke-opacity', 0.55).style('stroke-width', 1.5).attr('vector-effect', 'non-scaling-stroke').style('stroke-dasharray', '4 3');
+        const ok = e.correct[p - 1];
+        ans.innerHTML = `<span class="pn">pass ${p}</span><span class="pred">${e.preds[p - 1]}</span><span class="mark" style="background:${ok ? P.wash[5] : P.wash[2]};color:var(--text-color)">${ok ? '✓ right' : '✗ wrong'}</span><span class="conf">p = ${(e.p[p - 1] * 100).toFixed(0)}%</span>`;
+      });
+    };
+  });
+</script>
