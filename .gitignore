@@ -14,6 +14,5 @@ article/liveshots/
 video/_init_demo/
 video/_docs/
 video/snaps/
-video/*.mp4
 video/project/.hyperframes/
 video/project/renders/
