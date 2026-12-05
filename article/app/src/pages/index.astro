@@ -40,7 +40,11 @@ const Article = (ArticleMod as any).default;
 // Helper to strip HTML tags
 const stripHtml = (text: string) => String(text || "").replace(/<[^>]*>/g, "");
 // docTitle without HTML tags for SEO/meta
-const docTitle = stripHtml(articleFM?.title ?? "Untitled article");
+// line breaks are for the hero only; <title> and social cards get one line
+const docTitle = stripHtml(articleFM?.title ?? "Untitled article")
+  .replace(/\\n|\n/g, " ")
+  .replace(/\s+/g, " ")
+  .trim();
 // Allow explicit line breaks in the title via "\n" or YAML newlines
 const docTitleHtml = (articleFM?.title ?? "Untitled article")
   .replace(/\\n/g, "<br/>")

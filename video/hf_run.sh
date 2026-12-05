@@ -22,6 +22,15 @@ case $MODE in
   snap)
     rm -rf $W/snaps; $HF snapshot --at "$AT" --no-end -o $W/snaps 2>&1 | tail -15
     mkdir -p $OUT/snaps && rm -f $OUT/snaps/*.png $OUT/snaps/*.jpg; cp $W/snaps/* $OUT/snaps/ 2>/dev/null; ls $OUT/snaps ;;
+  og)
+    # social card: 1200x630 single frame from video/og -> article/app/public/og-card.jpg
+    O=$S/hf/og; mkdir -p $O && rsync -a --delete --exclude .hyperframes --exclude snaps /u/samarth0710/loop-lens/video/og/ $O/ && cd $O
+    $HF lint 2>&1 | grep -E "error|✗" | head -10
+    rm -rf snaps; $HF snapshot --at 0.5 --no-end -o snaps 2>&1 | tail -4
+    P=$(ls snaps/*.png | head -1); ffprobe -v error -show_entries stream=width,height -of compact "$P"
+    ffmpeg -v error -y -i "$P" -q:v 2 -pix_fmt yuvj444p og-card.jpg
+    cp og-card.jpg /u/samarth0710/loop-lens/article/app/public/og-card.jpg; cp "$P" /u/samarth0710/loop-lens/video/og-preview.png
+    ls -la og-card.jpg ;;
   render)
     $HF render -o $W/loop-lens-explainer.mp4 -q delivery -f 30 -w 2 2>&1 | tail -25
     cp $W/loop-lens-explainer.mp4 $OUT/ && ffprobe -v error -show_entries format=duration,size:stream=codec_name,pix_fmt,width,height,r_frame_rate,nb_frames -of compact $OUT/loop-lens-explainer.mp4 ;;
