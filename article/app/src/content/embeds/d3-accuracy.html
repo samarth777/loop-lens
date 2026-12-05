@@ -13,7 +13,7 @@
     const legendHost = document.createElement('div'); ctx.root.appendChild(legendHost);
     const svg = d3.select(ctx.root).append('svg');
     const tip = LL.tooltip(ctx.root);
-    ctx.describe('Line chart of no-CoT accuracy by loop pass for four visual benchmarks. Accuracy peaks at pass 3 on every benchmark.');
+    ctx.describe('Line chart of no-CoT accuracy by loop pass for four visual benchmarks. Varloop accuracy improves from pass 1 to pass 3 on all four benchmarks.');
     return ({ width }) => {
       const P = LL.palette(ctx.root);
       const rows = model === 'varloop' ? D.accuracy : D.mini;
