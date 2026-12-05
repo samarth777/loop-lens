@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/data.js"></script>
+    <style>
+      :root {
+        --ink: #1f1b24;
+        --muted: #6c6576;
+        --line: rgba(31, 27, 36, 0.1);
+        --accent: #b509ac;
+        --c1: #316fbb; /* blue */
+        --c2: #f78eb9; /* pink */
+        --c3: #8b467f; /* mauve */
+        --c4: #9e7ed9; /* lavender */
+        --c5: #46c2fc; /* sky */
+        --wrong: #fde3ee;
+        --right: #ddf3fe;
+        --card: rgba(255, 255, 255, 0.92);
+        --font: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; font-family: var(--font); color: var(--ink); overflow: hidden; }
+      .scene, #bg, #chrome { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 26px; box-shadow: 0 24px 70px rgba(70, 40, 90, 0.1); }
+      .kicker { font-size: 28px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+      .h1 { font-size: 66px; font-weight: 780; letter-spacing: -0.035em; line-height: 1.06; }
+      .sub { font-size: 32px; font-weight: 450; color: var(--muted); line-height: 1.35; }
+      b, .b { font-weight: 750; color: var(--ink); }
+      .num { font-variant-numeric: tabular-nums; }
+      .center-x { left: 0; right: 0; display: flex; justify-content: center; text-align: center; }
+
+      /* background: the portfolio watercolor, very faint */
+      #bg-img { position: absolute; inset: -40px; background: url("assets/bg.webp") center bottom / cover no-repeat; }
+      #bg-wash { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.8); }
+
+      /* chrome: progress bar + watermark */
+      #prog { position: absolute; left: 0; bottom: 0; height: 6px; width: 1920px; background: linear-gradient(90deg, var(--c4), var(--accent)); transform-origin: 0 50%; }
+      #mark { position: absolute; right: 64px; bottom: 28px; font-size: 28px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+
+      /* ---------- S1 hook ---------- */
+      #s1-q { top: 92px; font-size: 76px; font-weight: 790; letter-spacing: -0.04em; }
+      #s1-q .w { display: inline-block; margin: 0 0.12em; }
+      #s1-stage { left: 210px; top: 228px; width: 640px; height: 640px; overflow: hidden; border-radius: 28px; isolation: isolate; }
+      #s1-stage img { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #s1-stage .heat { mix-blend-mode: multiply; }
+      #s1-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #s1-loop { left: 850px; top: 460px; width: 190px; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #s1-loopsvg { width: 96px; height: 96px; }
+      #s1-loop span { font-size: 28px; font-weight: 700; color: var(--accent); margin-top: 6px; white-space: nowrap; }
+      #s1-panel { left: 1040px; top: 236px; width: 680px; height: 624px; padding: 44px 48px; display: flex; flex-direction: column; gap: 30px; }
+      .lbl { font-size: 28px; font-weight: 650; color: var(--muted); letter-spacing: 0.02em; }
+      #s1-passrow { display: flex; align-items: center; gap: 22px; }
+      .odo { position: relative; width: 64px; height: 86px; overflow: hidden; font-size: 78px; font-weight: 800; line-height: 86px; letter-spacing: -0.03em; }
+      .odo span { position: absolute; left: 0; top: 0; width: 100%; text-align: left; }
+      .pips { display: flex; gap: 12px; margin-left: auto; }
+      .pips i { display: block; width: 44px; height: 14px; border-radius: 99px; background: rgba(31, 27, 36, 0.1); }
+      .pips i b { display: block; width: 100%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--c4), var(--accent)); transform-origin: 0 50%; }
+      #s1-ans { display: flex; align-items: center; gap: 26px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; }
+      #s1-ansnum { position: relative; width: 120px; height: 150px; overflow: hidden; }
+      #s1-ansnum span { position: absolute; left: 0; top: 0; font-size: 150px; font-weight: 820; line-height: 150px; letter-spacing: -0.05em; }
+      .chips { position: relative; width: 240px; height: 64px; }
+      .chip { position: absolute; left: 0; top: 0; height: 64px; padding: 0 26px; border-radius: 99px; display: flex; align-items: center; font-size: 30px; font-weight: 750; white-space: nowrap; }
+      .chip.wrong { background: var(--wrong); }
+      .chip.right { background: var(--right); }
+      #s1-meter { display: flex; flex-direction: column; gap: 14px; }
+      .meter-top { display: flex; align-items: baseline; justify-content: space-between; }
+      #s1-att { font-size: 64px; font-weight: 800; letter-spacing: -0.03em; }
+      .track { position: relative; height: 22px; border-radius: 99px; background: rgba(31, 27, 36, 0.07); overflow: hidden; }
+      .fill { position: absolute; inset: 0; border-radius: 99px; background: linear-gradient(90deg, var(--c4), var(--accent)); transform-origin: 0 50%; }
+      .tick { position: absolute; top: -6px; bottom: -6px; width: 3px; background: var(--ink); opacity: 0.55; }
+      .note { font-size: 28px; color: var(--muted); }
+      #s1-cap { bottom: 74px; font-size: 44px; font-weight: 500; color: var(--muted); letter-spacing: -0.015em; }
+
+      /* ---------- S2 title ---------- */
+      #s2-sac { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      #s2-title { top: 330px; flex-direction: column; align-items: center; }
+      .line { overflow: hidden; padding: 0 10px 12px; }
+      .line span { display: block; font-size: 150px; font-weight: 830; letter-spacing: -0.055em; line-height: 1.02; }
+      #s2-sub { top: 712px; font-size: 40px; color: var(--muted); font-weight: 480; letter-spacing: -0.01em; }
+      #s2-by { top: 790px; font-size: 28px; font-weight: 650; color: var(--accent); letter-spacing: 0.02em; }
+
+      /* ---------- S3 architecture ---------- */
+      #s3-head { top: 110px; flex-direction: column; align-items: center; gap: 18px; }
+      #s3-dia { left: 150px; top: 360px; width: 1620px; height: 360px; }
+      .blk { position: absolute; top: 70px; height: 230px; border-radius: 26px; border: 2px solid var(--line); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+      .blk .t { font-size: 32px; font-weight: 760; letter-spacing: -0.02em; }
+      .blk .s { font-size: 28px; color: var(--muted); font-weight: 520; }
+      .blk.trunk { background: #f4effc; border-color: rgba(158, 126, 217, 0.55); }
+      .blk.pc { background: #eef3fb; }
+      .blk .glow { position: absolute; inset: -8px; border-radius: 32px; border: 4px solid var(--accent); box-shadow: 0 0 40px rgba(181, 9, 172, 0.35); }
+      .lane { width: 120px; height: 40px; border-radius: 12px; }
+      .tok { position: absolute; }
+      #s3-arrows { position: absolute; inset: 0; width: 1620px; height: 360px; overflow: visible; }
+      #s3-q { top: 820px; font-size: 52px; font-weight: 780; letter-spacing: -0.03em; }
+      #s3-models { top: 268px; font-size: 30px; color: var(--muted); font-weight: 550; }
+
+      /* ---------- S4 accuracy ---------- */
+      #s4-head { left: 160px; top: 96px; width: 1600px; display: flex; flex-direction: column; gap: 14px; }
+      #s4-chart { left: 120px; top: 290px; width: 1120px; height: 640px; }
+      #s4-list { left: 1300px; top: 330px; width: 500px; display: flex; flex-direction: column; gap: 22px; }
+      .row { display: flex; align-items: center; gap: 18px; padding: 20px 26px; }
+      .sw { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+      .row .nm { font-size: 30px; font-weight: 650; }
+      .row .dv { margin-left: auto; font-size: 46px; font-weight: 820; letter-spacing: -0.03em; }
+      .row .dv small { font-size: 28px; font-weight: 600; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+      .axis { font-size: 28px; fill: var(--muted); font-family: var(--font); }
+
+      /* ---------- S5 masking ---------- */
+      #s5-head { left: 160px; top: 96px; width: 1600px; display: flex; flex-direction: column; gap: 14px; }
+      #s5-stage { left: 160px; top: 300px; width: 600px; height: 600px; border-radius: 26px; overflow: hidden; }
+      #s5-stage img, #s5-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #s5-bars { left: 860px; top: 318px; width: 900px; display: flex; flex-direction: column; gap: 34px; }
+      .bar { display: flex; flex-direction: column; gap: 12px; }
+      .bar .top { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+      .bar .lab { font-size: 32px; font-weight: 650; }
+      .bar .val { font-size: 56px; font-weight: 820; letter-spacing: -0.03em; }
+      .bar .track { height: 30px; }
+      .bar .fill.blue { background: var(--c1); }
+      .bar .fill.pink { background: var(--c2); }
+      .bar .fill.sky { background: var(--c5); }
+      #s5-punch { left: 860px; top: 820px; width: 900px; font-size: 40px; font-weight: 760; letter-spacing: -0.025em; line-height: 1.2; }
+
+      /* ---------- S6 pass 2 -> 3 ---------- */
+      #s6-head { left: 160px; top: 96px; width: 1600px; display: flex; flex-direction: column; gap: 14px; }
+      .panel { position: absolute; top: 300px; width: 760px; height: 620px; padding: 38px 42px; }
+      #s6-a { left: 160px; }
+      #s6-b { left: 1000px; }
+      .panel .pt { font-size: 32px; font-weight: 760; letter-spacing: -0.02em; }
+      .panel .ps { font-size: 28px; color: var(--muted); margin-top: 6px; }
+      .panel svg { position: absolute; left: 42px; top: 150px; width: 676px; height: 430px; overflow: visible; }
+      .badge { position: absolute; padding: 10px 20px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 30px; font-weight: 800; white-space: nowrap; }
+
+      /* ---------- S7 entropy gate ---------- */
+      #s7-head { left: 160px; top: 96px; width: 1600px; display: flex; flex-direction: column; gap: 14px; }
+      #s7-box { left: 160px; top: 290px; width: 1600px; height: 290px; padding: 36px 42px; }
+      #s7-toks { display: flex; flex-wrap: wrap; row-gap: 8px; font-size: 40px; line-height: 1.25; font-weight: 500; }
+      #s7-toks .k { display: inline-block; padding: 2px 0; white-space: pre; position: relative; }
+      #s7-toks .k i { position: absolute; left: 0; right: 0; bottom: -4px; height: 6px; border-radius: 3px; background: var(--c2); transform-origin: 0 50%; }
+      #s7-toks .k.sp { color: var(--muted); font-size: 24px; }
+      #s7-legend { left: 160px; top: 612px; display: flex; gap: 40px; font-size: 28px; color: var(--muted); align-items: center; }
+      #s7-legend .lg { display: flex; align-items: center; gap: 12px; }
+      #s7-stats { left: 160px; top: 700px; width: 1600px; display: flex; gap: 30px; }
+      .stat { flex: 1; padding: 30px 36px; }
+      .stat .lbl { font-size: 28px; }
+      .stat .big { font-size: 76px; font-weight: 820; letter-spacing: -0.035em; margin-top: 6px; }
+      .stat .big small { display: block; margin-top: 2px; font-size: 28px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+
+      /* ---------- S8 corrupted CoT ---------- */
+      #s8-head { left: 160px; top: 96px; width: 1600px; display: flex; flex-direction: column; gap: 14px; }
+      #s8-item { left: 160px; top: 300px; width: 400px; height: 400px; border-radius: 24px; overflow: hidden; }
+      #s8-item img { width: 100%; height: 100%; display: block; }
+      #s8-truth { left: 160px; top: 724px; width: 400px; font-size: 30px; color: var(--muted); line-height: 1.35; }
+      #s8-plant { left: 610px; top: 300px; width: 560px; padding: 30px 34px; }
+      #s8-plant .q { font-size: 28px; line-height: 1.4; }
+      #s8-plant mark { background: var(--wrong); color: var(--ink); font-weight: 800; padding: 0 8px; border-radius: 8px; }
+      .out { position: absolute; left: 610px; width: 560px; padding: 22px 30px; display: flex; flex-direction: column; gap: 8px; }
+      .out .h { font-size: 28px; font-weight: 700; color: var(--muted); }
+      .out .q { font-size: 30px; line-height: 1.35; }
+      #s8-o1 { top: 560px; }
+      #s8-o3 { top: 760px; }
+      #s8-chart { left: 1230px; top: 300px; width: 530px; height: 588px; padding: 30px 34px; }
+      .mk { display: inline-block; padding: 2px 14px; border-radius: 99px; font-size: 28px; font-weight: 750; margin-left: 6px; }
+      .mk.ok { background: var(--right); }
+      .mk.bad { background: var(--wrong); }
+      #s8-chart .pt { font-size: 28px; font-weight: 760; letter-spacing: -0.02em; line-height: 1.2; }
+      #s8-chart svg { position: absolute; left: 34px; top: 130px; width: 462px; height: 400px; overflow: visible; }
+
+      /* ---------- S9 end ---------- */
+      #s9-title { top: 268px; font-size: 92px; font-weight: 830; letter-spacing: -0.05em; }
+      #s9-sub { top: 410px; font-size: 36px; color: var(--muted); }
+      #s9-url { top: 520px; flex-direction: column; align-items: center; }
+      #s9-url .u { font-size: 76px; font-weight: 800; letter-spacing: -0.035em; color: var(--accent); }
+      #s9-url .ul { height: 8px; width: 1080px; margin-top: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--c4), var(--accent)); transform-origin: 0 50%; }
+      #s9-code { top: 700px; font-size: 32px; color: var(--muted); font-weight: 550; }
+      #s9-pts { top: 800px; gap: 18px; }
+      #s9-pts span { font-size: 28px; font-weight: 650; padding: 12px 22px; border-radius: 99px; border: 2px solid var(--line); background: #fff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="62.5" data-width="1920" data-height="1080">
+      <div id="bg" class="clip" data-start="0" data-duration="62.5" data-track-index="0">
+        <div id="bg-img"></div>
+        <div id="bg-wash"></div>
+      </div>
+
+      <!-- S1: the hook — same image, pass 1 vs pass 3 -->
+      <section id="s1" class="clip scene" data-start="0" data-duration="8" data-track-index="1">
+        <div id="s1-q" class="abs center-x"><div><span class="w">How</span><span class="w">many</span><span class="w">green</span><span class="w">circles?</span></div></div>
+        <div id="s1-stage" class="abs card">
+          <img src="assets/count.png" alt="" />
+          <img id="s1-h1" class="heat" src="assets/heat_p1.png" alt="" />
+          <img id="s1-h2" class="heat" src="assets/heat_p2.png" alt="" />
+          <img id="s1-h3" class="heat" src="assets/heat_p3.png" alt="" />
+          <svg id="s1-boxes" viewBox="0 0 1 1" preserveAspectRatio="none"></svg>
+        </div>
+        <div id="s1-loop" class="abs">
+          <svg id="s1-loopsvg" viewBox="-50 -50 100 100">
+            <path d="M 0 -36 A 36 36 0 1 1 -34.2 -11.1" fill="none" stroke="#b509ac" stroke-width="7" stroke-linecap="round" />
+            <path d="M -46 -16 L -34.2 -11.1 L -29 -23" fill="none" stroke="#b509ac" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>+2 passes</span>
+        </div>
+        <div id="s1-panel" class="abs card">
+          <div id="s1-passrow">
+            <span class="lbl">loop pass</span>
+            <div class="odo" data-layout-allow-overlap data-layout-allow-overflow><span id="s1-p1">1</span><span id="s1-p2">2</span><span id="s1-p3">3</span></div>
+            <div class="pips"><i><b id="s1-pip1"></b></i><i><b id="s1-pip2"></b></i><i><b id="s1-pip3"></b></i></div>
+          </div>
+          <div id="s1-ans">
+            <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">the model answers</span>
+              <div id="s1-ansnum" data-layout-allow-overlap data-layout-allow-overflow><span id="s1-a6">6</span><span id="s1-a5">5</span></div></div>
+            <div class="chips" style="margin-top:34px" data-layout-allow-overlap><div id="s1-wrong" class="chip wrong">✗ wrong</div><div id="s1-right" class="chip right">✓ right</div></div>
+          </div>
+          <div id="s1-meter">
+            <div class="meter-top"><span class="lbl">attention on the green circles</span><span id="s1-att" class="num">0%</span></div>
+            <div class="track" data-layout-allow-overflow><div id="s1-fill" class="fill"></div><div class="tick" style="left:17%"></div></div>
+            <span class="note">tick = their share of the image (17%)</span>
+          </div>
+        </div>
+        <div id="s1-cap" class="abs center-x"><div>Same weights. Same image. <b>Two more loop passes.</b></div></div>
+      </section>
+
+      <!-- S2: title -->
+      <section id="s2" class="clip scene" data-start="8" data-duration="4.5" data-track-index="1">
+        <svg id="s2-sac" viewBox="0 0 1920 1080"></svg>
+        <div id="s2-title" class="abs center-x">
+          <div class="line"><span id="s2-t1">Visual Saccades</span></div>
+          <div class="line"><span id="s2-t2">Inside the Loop</span></div>
+        </div>
+        <div id="s2-sub" class="abs center-x"><div>Later loop passes go back and re-read the patches that matter.</div></div>
+        <div id="s2-by" class="abs center-x"><div>Samarth P · interactive article</div></div>
+      </section>
+
+      <!-- S3: what a looped transformer is -->
+      <section id="s3" class="clip scene" data-start="12.5" data-duration="7.5" data-track-index="1">
+        <div id="s3-head" class="abs center-x">
+          <div id="s3-k" class="kicker">Looped transformers</div>
+          <div id="s3-h" class="h1">Middle layers run several times, same weights</div>
+        </div>
+        <div id="s3-dia" class="abs">
+          <svg id="s3-arrows" viewBox="0 0 1620 360"></svg>
+          <div id="s3-in" class="blk" style="left:0;width:170px;border:0;background:transparent"></div>
+          <div id="s3-pre" class="blk pc" style="left:220px;width:190px"><div class="t">Prelude</div><div class="s">once</div><div class="glow" id="s3-g0"></div></div>
+          <div id="s3-p1" class="blk trunk" style="left:470px;width:200px"><div class="t">Pass 1</div><div class="s">trunk</div><div class="glow" id="s3-g1"></div></div>
+          <div id="s3-p2" class="blk trunk" style="left:710px;width:200px"><div class="t">Pass 2</div><div class="s">trunk</div><div class="glow" id="s3-g2"></div></div>
+          <div id="s3-p3" class="blk trunk" style="left:950px;width:200px"><div class="t">Pass 3</div><div class="s">trunk</div><div class="glow" id="s3-g3"></div></div>
+          <div id="s3-coda" class="blk pc" style="left:1210px;width:190px"><div class="t">Coda</div><div class="s">reads out</div><div class="glow" id="s3-g4"></div></div>
+          <div id="s3-out" class="blk" style="left:1460px;width:160px;border-radius:99px;top:140px;height:90px"><div class="t" style="font-size:28px">answer</div></div>
+        </div>
+        <div id="s3-q" class="abs center-x"><div>What do passes 2 and 3 do with the <span style="color:var(--accent)">image</span>?</div></div>
+        <div id="s3-models" class="abs center-x"><div>Thinking Machines' TML-d24-varloop (L = 1…5) and Inkling-2-Mini (L = 3)</div></div>
+      </section>
+
+      <!-- S4: accuracy by pass -->
+      <section id="s4" class="clip scene" data-start="20" data-duration="7" data-track-index="1">
+        <div id="s4-head" class="abs">
+          <div id="s4-k" class="kicker">Finding 1</div>
+          <div id="s4-h" class="h1">Accuracy climbs from pass 1 to pass 3</div>
+          <div id="s4-s" class="sub">On all four visual benchmarks. No chain of thought, same weights.</div>
+        </div>
+        <svg id="s4-chart" class="abs" viewBox="0 0 1120 640"></svg>
+        <div id="s4-list" class="abs"></div>
+      </section>
+
+      <!-- S5: causal masking -->
+      <section id="s5" class="clip scene" data-start="27" data-duration="8.5" data-track-index="1">
+        <div id="s5-head" class="abs">
+          <div id="s5-k" class="kicker">Is it really re-reading the image?</div>
+          <div id="s5-h" class="h1">Hide image patches from pass 2 on</div>
+          <div id="s5-s" class="sub">Pass 1 still sees the whole image. “How many blue circles?”</div>
+        </div>
+        <div id="s5-stage" class="abs card">
+          <img src="assets/mask_count.png" alt="" />
+          <svg id="s5-grid" viewBox="0 0 12 12" preserveAspectRatio="none"></svg>
+        </div>
+        <div id="s5-bars" class="abs"><div id="s5-cap" class="lbl" style="margin-bottom:-12px">pass-3 accuracy · all 160 counting items</div>
+          <div class="bar" id="s5-b0"><div class="top"><span class="lab">nothing hidden</span><span class="val num" id="s5-v0">0%</span></div><div class="track"><div class="fill blue" id="s5-f0"></div></div></div>
+          <div class="bar" id="s5-b1"><div class="top"><span class="lab">the 28 relevant patches hidden</span><span class="val num" id="s5-v1">0%</span></div><div class="track"><div class="fill pink" id="s5-f1"></div></div></div>
+          <div class="bar" id="s5-b2"><div class="top"><span class="lab">28 other patches hidden</span><span class="val num" id="s5-v2">0%</span></div><div class="track"><div class="fill sky" id="s5-f2"></div></div></div>
+        </div>
+        <div id="s5-punch" class="abs">The later passes need <span style="color:var(--accent)">those specific patches</span>.</div>
+      </section>
+
+      <!-- S6: pass 2 -> 3 -->
+      <section id="s6" class="clip scene" data-start="35.5" data-duration="6" data-track-index="1">
+        <div id="s6-head" class="abs">
+          <div id="s6-k" class="kicker">Finding 2</div>
+          <div id="s6-h" class="h1">Pass 2 → 3 is where it happens</div>
+        </div>
+        <div id="s6-a" class="panel card">
+          <div class="pt">Answer-token attention on the image</div>
+          <div class="ps">per pass · Visual-Count</div>
+          <svg id="s6-sa" viewBox="0 0 676 430"></svg>
+          <div id="s6-ba" class="badge" style="right:42px;top:84px">2.4× at pass 3</div>
+        </div>
+        <div id="s6-b" class="panel card">
+          <div class="pt">The answer token swaps experts</div>
+          <div class="ps">expert overlap, pass to pass</div>
+          <svg id="s6-sb" viewBox="0 0 676 430"></svg>
+          <div id="s6-bb" class="badge" style="right:42px;top:84px">0.75 → 0.49</div>
+        </div>
+      </section>
+
+      <!-- S7: entropy gate -->
+      <section id="s7" class="clip scene" data-start="41.5" data-duration="7.5" data-track-index="1">
+        <div id="s7-head" class="abs">
+          <div id="s7-k" class="kicker">Finding 3 · with chain of thought</div>
+          <div id="s7-h" class="h1">Most decoded tokens only need one pass</div>
+        </div>
+        <div id="s7-box" class="abs card"><div id="s7-toks"></div></div>
+        <div id="s7-legend" class="abs">
+          <span class="lg"><span style="display:inline-block;width:46px;height:8px;border-radius:4px;background:var(--c2)"></span>uncertain token: ran all 3 passes</span>
+          <span class="lg">others exit after pass 1</span>
+        </div>
+        <div id="s7-stats" class="abs">
+          <div class="stat card" id="s7-st1"><div class="lbl">decode passes per token</div><div class="big num"><span id="s7-pp">3.00</span> <small>entropy gate, τ = 0.15</small></div></div>
+          <div class="stat card" id="s7-st2"><div class="lbl">accuracy vs. every token × 3</div><div class="big num">93.3% <small>= 93.3% (charts)</small></div></div>
+          <div class="stat card" id="s7-st3"><div class="lbl">decode compute saved</div><div class="big num"><span id="s7-sv">0</span>–47% <small>fewer passes</small></div></div>
+        </div>
+      </section>
+
+      <!-- S8: corrupted CoT -->
+      <section id="s8" class="clip scene" data-start="49" data-duration="8.5" data-track-index="1">
+        <div id="s8-head" class="abs">
+          <div id="s8-k" class="kicker">Finding 4 · the catch</div>
+          <div id="s8-h" class="h1">Extra passes make it follow its own mistakes</div>
+        </div>
+        <div id="s8-item" class="abs card"><img src="assets/corrupt_item.png" alt="" /></div>
+        <div id="s8-truth" class="abs">“How many blue diamonds?”<br /><b>True answer: 3</b></div>
+        <div id="s8-plant" class="abs card">
+          <div class="lbl" style="margin-bottom:10px">we plant this in its reasoning</div>
+          <div class="q">“Looking across the image, I count <mark>5</mark> blue diamonds.”</div>
+        </div>
+        <div id="s8-o1" class="out card"><div class="h">1 loop pass</div><div class="q">“… = 3? Wait let me recount.”<br />answers <b>3</b> <span class="mk ok">✓ right</span></div></div>
+        <div id="s8-o3" class="out card"><div class="h">3 loop passes</div><div class="q">answers <b>5</b> at once <span class="mk bad">✗ wrong</span></div></div>
+        <div id="s8-chart" class="abs card">
+          <div class="pt">Follows the planted count</div>
+          <div class="ps" style="font-size:28px;color:var(--muted);margin-top:6px">80 counting items</div>
+          <svg id="s8-sv" viewBox="0 0 462 400"></svg>
+        </div>
+      </section>
+
+      <!-- S9: end card -->
+      <section id="s9" class="clip scene" data-start="57.5" data-duration="5" data-track-index="1">
+        <div id="s9-title" class="abs center-x"><div>Visual Saccades Inside the Loop</div></div>
+        <div id="s9-sub" class="abs center-x"><div>Read the interactive article</div></div>
+        <div id="s9-url" class="abs center-x"><div class="u">samarth777.github.io/loop-lens</div><div class="ul" id="s9-ul"></div></div>
+        <div id="s9-code" class="abs center-x"><div>code &amp; data · github.com/samarth777/loop-lens</div></div>
+        <div id="s9-pts" class="abs center-x" style="display:flex">
+          <span id="s9-c1">re-reads the image at pass 3</span><span id="s9-c2">masking proves it</span><span id="s9-c3">entropy gate: 39–47% fewer passes</span><span id="s9-c4">but follows corrupted CoT</span>
+        </div>
+      </section>
+
+      <div id="chrome" class="clip" data-start="0" data-duration="62.5" data-track-index="9">
+        <div id="prog"></div>
+        <div id="mark">samarth777.github.io/loop-lens</div>
+      </div>
+    </div>
+
+    <script>
+      const D = window.LL;
+      const NS = "http://www.w3.org/2000/svg";
+      const $ = (s) => document.querySelector(s);
+      const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+      const COL = { c1: "#316FBB", c2: "#F78EB9", c3: "#8B467F", c4: "#9E7ED9", c5: "#46C2FC", ink: "#1f1b24", muted: "#6c6576", accent: "#b509ac" };
+      const tl = gsap.timeline({ paused: true });
+      // helpers: first tween on an element renders its start state immediately; later ones must not
+      const IN = (el, from, to, t) => tl.fromTo(el, from, Object.assign({ duration: 0.6, ease: "expo.out" }, to), t);
+      const UP = (el, t, d = 0.7, y = 40) => IN(el, { opacity: 0, y }, { opacity: 1, y: 0, duration: d }, t);
+      const OUT = (el, t, d = 0.35) => tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: d, ease: "power2.in", immediateRender: false }, t);
+      const COUNT = (el, a, b, t, d, fmt) => { const o = { v: a }; el.textContent = fmt(a); tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = fmt(o.v); } }, t); };
+      const pct0 = (v) => `${Math.round(v)}%`, pct1 = (v) => `${v.toFixed(1)}%`;
+
+      // ---------- background + chrome ----------
+      tl.fromTo("#bg-img", { scale: 1.0 }, { scale: 1.08, duration: 62.5, ease: "none" }, 0);
+      tl.fromTo("#prog", { scaleX: 0 }, { scaleX: 1, duration: 62.5, ease: "none" }, 0);
+      IN("#mark", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 8.4);
+      OUT("#mark", 57.1);
+
+      // ---------- S1 hook (0–7) ----------
+      {
+        const g = $("#s1-boxes");
+        D.lead.targets.forEach((b, i) => mk("rect", { id: `s1-bx${i}`, x: b[0] - 0.01, y: b[1] - 0.01, width: b[2] - b[0] + 0.02, height: b[3] - b[1] + 0.02, rx: 0.014,
+          fill: "none", stroke: "#2a2730", "stroke-width": 3, "stroke-dasharray": "9 6", "vector-effect": "non-scaling-stroke", opacity: 0 }, g));
+        tl.fromTo("#s1-q .w", { y: 0 }, { y: -6, duration: 0.5, ease: "sine.inOut", stagger: 0.07, yoyo: true, repeat: 1 }, 0.1);
+        IN("#s1-stage", { x: 430, scale: 1.04 }, { x: 0, scale: 1, duration: 1.1, ease: "expo.inOut" }, 0.3);
+        IN("#s1-panel", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.9 }, 0.85);
+        IN("#s1-h1", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 1.3);
+        tl.set(["#s1-h2", "#s1-h3"], { opacity: 0 }, 0);
+        tl.set(["#s1-p2", "#s1-p3"], { yPercent: 100 }, 0);
+        IN("#s1-pip1", { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, 1.3);
+        tl.set(["#s1-pip2", "#s1-pip3"], { scaleX: 0 }, 0);
+        IN("#s1-a6", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(2.2)" }, 1.7);
+        IN("#s1-wrong", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45 }, 1.9);
+        tl.set(["#s1-a5", "#s1-right"], { opacity: 0 }, 0);
+        tl.set("#s1-fill", { scaleX: 0 }, 0);
+        tl.to("#s1-fill", { scaleX: D.lead.share[0], duration: 0.8, ease: "power3.out" }, 2.25);
+        COUNT($("#s1-att"), 0, D.lead.share[0] * 100, 2.25, 0.8, pct0);
+        // two more passes
+        IN("#s1-loop", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 3.0);
+        tl.fromTo("#s1-loopsvg", { rotation: 0 }, { rotation: 720, duration: 1.4, ease: "power2.inOut" }, 3.0);
+        [[2, 3.35], [3, 3.95]].forEach(([p, t]) => {
+          tl.to(`#s1-p${p - 1}`, { yPercent: -100, duration: 0.35, ease: "power3.inOut" }, t);
+          tl.to(`#s1-p${p}`, { yPercent: 0, duration: 0.35, ease: "power3.inOut" }, t);
+          tl.to(`#s1-pip${p}`, { scaleX: 1, duration: 0.4, ease: "expo.out" }, t);
+          tl.to(`#s1-h${p}`, { opacity: 1, duration: 0.45, ease: "power2.out" }, t);
+          tl.to(`#s1-h${p - 1}`, { opacity: 0, duration: 0.45, ease: "power2.out" }, t);
+        });
+        tl.to("#s1-a6", { opacity: 0, y: -70, duration: 0.3, ease: "power2.in" }, 4.35);
+        tl.fromTo("#s1-a5", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(2)", immediateRender: false }, 4.55);
+        tl.to("#s1-wrong", { opacity: 0, duration: 0.2 }, 4.45);
+        tl.fromTo("#s1-right", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.5)", immediateRender: false }, 4.6);
+        tl.to("#s1-fill", { scaleX: D.lead.share[2], duration: 0.8, ease: "power3.out" }, 4.65);
+        { const o = { v: D.lead.share[0] * 100 }; tl.fromTo(o, { v: D.lead.share[0] * 100 }, { v: D.lead.share[2] * 100, duration: 0.8, ease: "power3.out", immediateRender: false, onUpdate: () => { $("#s1-att").textContent = pct0(o.v); } }, 4.65); }
+        tl.to(D.lead.targets.map((_, i) => `#s1-bx${i}`), { opacity: 1, duration: 0.3, stagger: 0.08 }, 4.7);
+        OUT("#s1-loop", 4.6, 0.3);
+        UP("#s1-cap", 5.15, 0.7, 24);
+        tl.to(["#s1-q", "#s1-stage", "#s1-panel", "#s1-cap"], { opacity: 0, y: -30, duration: 0.4, ease: "power2.in", stagger: 0.04 }, 7.45);
+      }
+
+      // ---------- S2 title (7–11) ----------
+      {
+        const T = 8, svg = $("#s2-sac");
+        // a "saccade" scan path: fixations joined by quick jumps
+        const P = [[300, 230], [520, 160], [760, 250], [1040, 180], [1300, 240], [1620, 170], [1560, 900], [1240, 960], [860, 880], [520, 960], [330, 860]];
+        const d = P.map((p, i) => `${i ? "L" : "M"}${p[0]},${p[1]}`).join(" ");
+        const path = mk("path", { d, fill: "none", stroke: COL.c4, "stroke-width": 3, "stroke-dasharray": "2 12", "stroke-linecap": "round", opacity: 0.8 }, svg);
+        P.forEach((p, i) => mk("circle", { id: `s2-fx${i}`, cx: p[0], cy: p[1], r: 10 + (i % 3) * 5, fill: i % 2 ? COL.c2 : COL.c4, opacity: 0 }, svg));
+        const L = path.getTotalLength();
+        path.setAttribute("stroke-dasharray", `${L}`);
+        tl.fromTo(path, { attr: { "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: 3.6, ease: "power1.inOut" }, T + 0.1);
+        P.forEach((_, i) => tl.fromTo(`#s2-fx${i}`, { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 0.55, scale: 1, duration: 0.4, ease: "back.out(3)" }, T + 0.1 + (i / (P.length - 1)) * 3.5));
+        IN("#s2-t1", { yPercent: 110 }, { yPercent: 0, duration: 0.9 }, T + 0.15);
+        IN("#s2-t2", { yPercent: 110 }, { yPercent: 0, duration: 0.9 }, T + 0.32);
+        UP("#s2-sub", T + 0.8, 0.8, 30);
+        UP("#s2-by", T + 1.05, 0.8, 20);
+        tl.to(["#s2-title", "#s2-sub", "#s2-by", "#s2-sac"], { opacity: 0, scale: 0.98, duration: 0.4, ease: "power2.in" }, T + 4.05);
+      }
+
+      // ---------- S3 architecture (11–17.5) ----------
+      {
+        const T = 12.5, a = $("#s3-arrows");
+        mk("defs", {}, a).innerHTML = '<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#6c6576" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>'
+          + '<marker id="arh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#b509ac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>';
+        const xs = [[170, 220], [410, 470], [670, 710], [910, 950], [1150, 1210], [1400, 1460]];
+        xs.forEach(([x1, x2], i) => mk("path", { id: `s3-a${i}`, d: `M${x1 + 6},185 L${x2 - 8},185`, stroke: COL.muted, "stroke-width": 3, fill: "none", "marker-end": "url(#ar)", opacity: 0 }, a));
+        // loop-back arc over the trunk
+        const arc = mk("path", { id: "s3-arc", d: "M1050,66 C1050,-6 570,-6 570,66", stroke: COL.accent, "stroke-width": 4, fill: "none", "marker-end": "url(#arh)" }, a);
+        const t = mk("text", { id: "s3-arct", x: 810, y: -10, "text-anchor": "middle", fill: COL.accent, "font-size": 28, "font-weight": 700, "font-family": "Inter" }, a); t.textContent = "same weights, run L times";
+        // input icons
+        const inp = $("#s3-in");
+        inp.innerHTML = '<div style="display:grid;grid-template-columns:repeat(4,22px);gap:5px">' + Array.from({ length: 12 }, (_, i) => `<i style="display:block;width:22px;height:22px;border-radius:6px;background:${COL.c3};opacity:${0.45 + 0.15 * (i % 3)}"></i>`).join("") + '</div><div class="s">image patches</div>'
+          + '<div style="display:flex;gap:6px;margin-top:4px">' + [1, 1, 1, 4].map((c) => `<i style="display:block;width:30px;height:20px;border-radius:10px;background:${c === 4 ? COL.c4 : COL.c1}"></i>`).join("") + '</div><div class="s">text</div>';
+        const L = arc.getTotalLength(); arc.setAttribute("stroke-dasharray", L);
+        UP("#s3-k", T + 0.05, 0.6, 20); UP("#s3-h", T + 0.15, 0.8, 30);
+        ["#s3-in", "#s3-pre", "#s3-p1", "#s3-p2", "#s3-p3", "#s3-coda", "#s3-out"].forEach((s, i) => IN(s, { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.7 }, T + 0.45 + i * 0.12));
+        xs.forEach((_, i) => IN(`#s3-a${i}`, { opacity: 0 }, { opacity: 1, duration: 0.4 }, T + 0.7 + i * 0.12));
+        tl.fromTo(arc, { attr: { "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.9, ease: "power2.inOut" }, T + 1.5);
+        IN("#s3-arct", { opacity: 0 }, { opacity: 1, duration: 0.5 }, T + 1.9);
+        // a pulse runs through the stack: prelude, pass 1, 2, 3, coda
+        for (let i = 0; i < 5; i++) {
+          const t0 = T + 2.2 + i * 0.55;
+          IN(`#s3-g${i}`, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, t0);
+          tl.to(`#s3-g${i}`, { opacity: 0, duration: 0.35, ease: "power1.in" }, t0 + 0.45);
+        }
+        UP("#s3-q", T + 4.1, 0.8, 30);
+        UP("#s3-models", T + 0.4, 0.7, 16);
+        tl.to(["#s3-head", "#s3-dia", "#s3-q", "#s3-models"], { opacity: 0, y: -30, duration: 0.4, ease: "power2.in", stagger: 0.03 }, T + 7.05);
+      }
+
+      // ---------- S4 accuracy (17.5–24.5) ----------
+      {
+        const T = 20, svg = $("#s4-chart");
+        const m = { l: 104, r: 60, t: 30, b: 70 }, W = 1120 - m.l - m.r, H = 640 - m.t - m.b;
+        const X = (p) => m.l + ((p - 1) / 4) * W, Y = (v) => m.t + (1 - v) * H;
+        const band = mk("rect", { id: "s4-band", x: X(3) - 70, y: m.t, width: 140, height: H, rx: 18, fill: COL.c4, opacity: 0 }, svg);
+        const bt = mk("text", { id: "s4-bandt", x: X(3), y: m.t + 34, "text-anchor": "middle", class: "axis", style: "font-weight:700;fill:#8B467F" }, svg); bt.textContent = "RL-trained depth";
+        [0, 0.25, 0.5, 0.75, 1].forEach((v) => { mk("line", { x1: m.l, x2: m.l + W, y1: Y(v), y2: Y(v), stroke: "rgba(31,27,36,.08)", "stroke-width": 2 }, svg);
+          const tx = mk("text", { x: m.l - 18, y: Y(v) + 8, "text-anchor": "end", class: "axis" }, svg); tx.textContent = `${v * 100}%`; });
+        [1, 2, 3, 4, 5].forEach((p) => { const tx = mk("text", { x: X(p), y: m.t + H + 46, "text-anchor": "middle", class: "axis" }, svg); tx.textContent = `pass ${p}`; });
+        const S = [["ai2d", "AI2D", COL.c1], ["visual_count", "Visual-Count", COL.c3], ["visual_nhop", "Visual-NHop", COL.c5], ["visual_chart", "Visual-Chart", COL.c4]];
+        const list = $("#s4-list");
+        S.forEach(([k, nm, c], si) => {
+          const v = D.acc[k];
+          const d = v.map((y, i) => `${i ? "L" : "M"}${X(i + 1)},${Y(y)}`).join(" ");
+          const p = mk("path", { id: `s4-l${si}`, d, fill: "none", stroke: c, "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
+          const L = p.getTotalLength(); p.setAttribute("stroke-dasharray", L);
+          tl.fromTo(p, { attr: { "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.6, ease: "power2.inOut" }, T + 1.0 + si * 0.18);
+          v.forEach((y, i) => { mk("circle", { id: `s4-m${si}-${i}`, cx: X(i + 1), cy: Y(y), r: 11, fill: c, stroke: "#fff", "stroke-width": 4 }, svg);
+            IN(`#s4-m${si}-${i}`, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(3)" }, T + 1.0 + si * 0.18 + (i / 4) * 1.5); });
+          const row = document.createElement("div"); row.className = "row card"; row.id = `s4-r${si}`;
+          row.innerHTML = `<span class="sw" style="background:${c}"></span><span class="nm">${nm}</span><span class="dv num"><span id="s4-d${si}">+0.0</span><small>pts</small></span>`;
+          list.appendChild(row);
+          UP(`#s4-r${si}`, T + 2.6 + si * 0.15, 0.6, 24);
+          COUNT($(`#s4-d${si}`), 0, (v[2] - v[0]) * 100, T + 2.7 + si * 0.15, 1.0, (x) => `+${x.toFixed(1)}`);
+        });
+        const lab = mk("text", { id: "s4-note", x: m.l + W, y: m.t + H + 46, "text-anchor": "end", class: "axis" }, svg);
+        UP("#s4-k", T + 0.05, 0.6, 20); UP("#s4-h", T + 0.15, 0.8, 30); UP("#s4-s", T + 0.35, 0.8, 20);
+        IN("#s4-band", { opacity: 0 }, { opacity: 0.16, duration: 0.6 }, T + 2.9);
+        IN("#s4-bandt", { opacity: 0 }, { opacity: 1, duration: 0.6 }, T + 3.0);
+        tl.to(["#s4-head", "#s4-chart", "#s4-list"], { opacity: 0, y: -30, duration: 0.4, ease: "power2.in", stagger: 0.03 }, T + 6.55);
+      }
+
+      // ---------- S5 masking (24.5–32.5) ----------
+      {
+        const T = 27, g = $("#s5-grid"), [GH, GW] = D.mask.grid;
+        g.setAttribute("viewBox", `0 0 ${GW} ${GH}`);
+        mk("defs", {}, g).innerHTML = `<pattern id="hp" width="0.25" height="0.25" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.25" height="0.25" fill="${COL.c2}" opacity="0.55"/><rect width="0.08" height="0.25" fill="${COL.c2}"/></pattern>`
+          + `<pattern id="hs" width="0.25" height="0.25" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.25" height="0.25" fill="${COL.c5}" opacity="0.5"/><rect width="0.08" height="0.25" fill="${COL.c5}"/></pattern>`;
+        for (let c = 1; c < GW; c++) mk("line", { x1: c, x2: c, y1: 0, y2: GH, stroke: "#000", "stroke-opacity": 0.07, "stroke-width": 0.02 }, g);
+        for (let r = 1; r < GH; r++) mk("line", { y1: r, y2: r, x1: 0, x2: GW, stroke: "#000", "stroke-opacity": 0.07, "stroke-width": 0.02 }, g);
+        const cells = (list, pat, pre) => list.map((i, k) => { mk("rect", { id: `${pre}${k}`, x: i % GW, y: Math.floor(i / GW), width: 1, height: 1, fill: `url(#${pat})`, stroke: pat === "hp" ? COL.c2 : COL.c5, "stroke-width": 0.05, opacity: 0 }, g); return `#${pre}${k}`; });
+        const tc = cells(D.mask.target, "hp", "s5-t"), dc = cells(D.mask.distractor, "hs", "s5-d");
+        UP("#s5-k", T + 0.05, 0.6, 20); UP("#s5-h", T + 0.15, 0.8, 30); UP("#s5-s", T + 0.35, 0.8, 20);
+        IN("#s5-stage", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.8 }, T + 0.5);
+        const acc = D.matched.visual_count;
+        const bar = (i, v, t) => { UP(`#s5-b${i}`, t, 0.6, 24); IN(`#s5-f${i}`, { scaleX: 0 }, { scaleX: v, duration: 1.0, ease: "power3.out" }, t + 0.15); COUNT($(`#s5-v${i}`), 0, v * 100, t + 0.15, 1.0, pct1); };
+        UP("#s5-cap", T + 0.9, 0.6, 16);
+        bar(0, acc.normal, T + 1.0);
+        tl.to(tc, { opacity: 1, duration: 0.25, stagger: 0.025 }, T + 1.9);
+        bar(1, acc.target, T + 2.6);
+        tl.to(tc, { opacity: 0, duration: 0.3 }, T + 4.2);
+        tl.to(dc, { opacity: 1, duration: 0.25, stagger: 0.025 }, T + 4.3);
+        bar(2, acc.distractor, T + 4.9);
+        UP("#s5-punch", T + 5.9, 0.7, 20);
+        tl.to(["#s5-head", "#s5-stage", "#s5-bars", "#s5-punch"], { opacity: 0, y: -30, duration: 0.4, ease: "power2.in", stagger: 0.03 }, T + 8.05);
+      }
+
+      // ---------- S6 pass 2->3 (32.5–38.5) ----------
+      {
+        const T = 35.5;
+        // A: attention share bars (Visual-Count)
+        const sa = $("#s6-sa"), av = D.attn.visual_count, aW = 676, aH = 360, bw = 92, gap = (aW - 5 * bw) / 4, amax = 30;
+        av.forEach((v, i) => { const h = (v / amax) * aH, x = i * (bw + gap);
+          mk("rect", { id: `s6-r${i}`, x, y: aH - h, width: bw, height: h, rx: 14, fill: i === 2 ? COL.accent : COL.c4, opacity: i === 2 ? 1 : 0.55 }, sa);
+          const vt = mk("text", { id: `s6-rv${i}`, x: x + bw / 2, y: aH - h - 16, "text-anchor": "middle", class: "axis", style: `font-weight:750;fill:${COL.ink}` }, sa); vt.textContent = `${v.toFixed(1)}%`;
+          const lt = mk("text", { x: x + bw / 2, y: aH + 44, "text-anchor": "middle", class: "axis" }, sa); lt.textContent = `pass ${i + 1}`;
+          IN(`#s6-r${i}`, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "expo.out" }, T + 0.7 + i * 0.12);
+          IN(`#s6-rv${i}`, { opacity: 0 }, { opacity: 1, duration: 0.4 }, T + 1.1 + i * 0.12); });
+        // B: answer-token expert overlap (Jaccard) between consecutive passes
+        const sb = $("#s6-sb"), jv = D.jac.answer, bH = 300, X = (i) => 90 + i * 186, Y = (v) => 20 + (1 - (v - 0.4) / 0.5) * bH;
+        [0.4, 0.6, 0.8].forEach((v) => { mk("line", { x1: 62, x2: 676, y1: Y(v), y2: Y(v), stroke: "rgba(31,27,36,.08)", "stroke-width": 2 }, sb);
+          const t = mk("text", { x: 50, y: Y(v) + 9, "text-anchor": "end", class: "axis" }, sb); t.textContent = v.toFixed(1); });
+        const d = jv.map((v, i) => `${i ? "L" : "M"}${X(i)},${Y(v)}`).join(" ");
+        const p = mk("path", { id: "s6-jl", d, fill: "none", stroke: COL.c4, "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" }, sb);
+        const L = p.getTotalLength(); p.setAttribute("stroke-dasharray", L);
+        jv.forEach((v, i) => { mk("circle", { id: `s6-jc${i}`, cx: X(i), cy: Y(v), r: 13, fill: i === 1 ? COL.accent : COL.c4, stroke: "#fff", "stroke-width": 4 }, sb);
+          const lt = mk("text", { x: X(i), y: bH + 70, "text-anchor": "middle", class: "axis" }, sb); lt.textContent = ["1→2", "2→3", "3→4", "4→5"][i];
+          IN(`#s6-jc${i}`, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(3)" }, T + 1.3 + i * 0.3); });
+        tl.fromTo(p, { attr: { "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.2, ease: "power2.inOut" }, T + 1.3);
+        UP("#s6-k", T + 0.05, 0.6, 20); UP("#s6-h", T + 0.15, 0.8, 30);
+        UP("#s6-a", T + 0.35, 0.7, 40); UP("#s6-b", T + 0.5, 0.7, 40);
+        IN("#s6-ba", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.5)" }, T + 2.0);
+        IN("#s6-bb", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.5)" }, T + 2.9);
+        tl.to(["#s6-head", "#s6-a", "#s6-b"], { opacity: 0, y: -30, duration: 0.4, ease: "power2.in", stagger: 0.03 }, T + 5.55);
+      }
+
+      // ---------- S7 entropy gate (38.5–46) ----------
+      {
+        const T = 41.5, box = $("#s7-toks");
+        const TOK = [["We", 1], [" need", 1], [" answer", 1], [" only", 3], [" integer", 1], [".", 1], [" Need", 1], [" inspect", 3], [" chart", 1], [" values", 3], [":", 3], [" Alpha", 3], [" ", 1], ["62", 1], [",", 1], [" Beta", 1], [" ", 1], ["19", 1], [",", 1], [" Gamma", 1], [" ", 1], ["66", 1], [",", 1], [" Delta", 1], [" ", 1], ["68", 1], [",", 1], [" ", 1], ["Echo", 1], [" ", 1], ["69", 1], [",", 1], [" Fo", 3], ["xt", 1], ["ri", 3], [" ", 1], ["16", 1], [".", 1], [" Hig", 3], ["hest", 1], [" ", 3], ["69", 3], [" (", 3], ["Echo", 1], [")", 1], [",", 3], [" second", 1], ["-", 1], ["highest", 1], [" ", 1], ["68", 1], [" (", 1], ["Delta", 1], [")", 1], [".", 3], [" Lo", 1], ["west", 1], [" ", 3], ["16", 1], [" (", 1], ["Fo", 1], ["xt", 1], ["ri", 1], [")", 3], [".", 3], [" Difference", 1], [" ", 3], ["68", 3], ["-", 3], ["16", 1], ["=", 3], ["52", 1], [".", 1], [" Need", 1], [" final", 3], [" only", 1], [" integer", 1], [".", 1]];  // real trace vchart_0000, tokens 2..79 with decode passes
+        const ids = [], hot = [];
+        TOK.forEach(([s, p], i) => { const e = document.createElement("span"); e.className = "k"; e.id = `s7-k${i}`; e.textContent = s; if (p === 3) { const u = document.createElement("i"); u.id = `s7-u${i}`; e.appendChild(u); hot.push(`#s7-u${i}`); } box.appendChild(e); ids.push(`#s7-k${i}`); });
+        UP("#s7-k", T + 0.05, 0.6, 20); UP("#s7-h", T + 0.15, 0.8, 30);
+        UP("#s7-box", T + 0.4, 0.6, 30);
+        tl.fromTo(ids, { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.032, ease: "none" }, T + 0.75);
+        tl.fromTo(hot, { scaleX: 0 }, { scaleX: 1, duration: 0.35, stagger: 0.032 * (TOK.length / hot.length) * 0.5, ease: "expo.out" }, T + 2.9);
+        UP("#s7-legend", T + 3.1, 0.6, 16);
+        UP("#s7-st1", T + 3.6, 0.6, 30); UP("#s7-st2", T + 3.75, 0.6, 30); UP("#s7-st3", T + 3.9, 0.6, 30);
+        COUNT($("#s7-pp"), 3, D.pol.visual_chart["p3_sel_ent0.15"].passes, T + 3.8, 1.4, (v) => v.toFixed(2));
+        COUNT($("#s7-sv"), 0, 39, T + 4.0, 1.2, (v) => `${Math.round(v)}`);
+        tl.to(["#s7-head", "#s7-box", "#s7-legend", "#s7-stats"], { opacity: 0, y: -30, duration: 0.4, ease: "power2.in", stagger: 0.03 }, T + 7.05);
+      }
+
+      // ---------- S8 corrupted CoT (46–54) ----------
+      {
+        const T = 49, sv = $("#s8-sv"), rows = D.corr.visual_cot_gen, bW = 80, gap = (462 - 4 * bW) / 3, bH = 330;
+        rows.forEach((r, i) => { const x = i * (bW + gap), h = r.follows * bH;
+          mk("rect", { id: `s8-r${i}`, x, y: bH - h, width: bW, height: h, rx: 12, fill: i === 0 ? COL.c5 : COL.c2 }, sv);
+          const vt = mk("text", { id: `s8-rv${i}`, x: x + bW / 2, y: bH - h - 14, "text-anchor": "middle", class: "axis", style: `font-weight:800;fill:${COL.ink};font-size:28px` }, sv); vt.textContent = `${Math.round(r.follows * 100)}%`;
+          const lt = mk("text", { x: x + bW / 2, y: bH + 42, "text-anchor": "middle", class: "axis" }, sv); lt.textContent = `L = ${r.L}`;
+          IN(`#s8-r${i}`, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "expo.out" }, T + 4.3 + i * 0.18);
+          IN(`#s8-rv${i}`, { opacity: 0 }, { opacity: 1, duration: 0.4 }, T + 4.7 + i * 0.18); });
+        UP("#s8-k", T + 0.05, 0.6, 20); UP("#s8-h", T + 0.15, 0.8, 30);
+        IN("#s8-item", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.8 }, T + 0.5);
+        UP("#s8-truth", T + 0.8, 0.6, 16);
+        UP("#s8-plant", T + 1.2, 0.7, 30);
+        UP("#s8-o1", T + 2.3, 0.7, 30);
+        UP("#s8-o3", T + 3.2, 0.7, 30);
+        UP("#s8-chart", T + 3.9, 0.7, 30);
+        tl.to(["#s8-head", "#s8-item", "#s8-truth", "#s8-plant", "#s8-o1", "#s8-o3", "#s8-chart"], { opacity: 0, y: -30, duration: 0.4, ease: "power2.in", stagger: 0.02 }, T + 8.05);
+      }
+
+      // ---------- S9 end (54–59) ----------
+      {
+        const T = 57.5;
+        UP("#s9-title", T + 0.1, 0.8, 40);
+        UP("#s9-sub", T + 0.35, 0.7, 20);
+        UP("#s9-url", T + 0.55, 0.8, 30);
+        IN("#s9-ul", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "expo.inOut" }, T + 0.9);
+        UP("#s9-code", T + 1.2, 0.7, 20);
+        ["#s9-c1", "#s9-c2", "#s9-c3", "#s9-c4"].forEach((s, i) => IN(s, { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(2)" }, T + 1.6 + i * 0.15));
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
