@@ -1,0 +1,44 @@
+---
+title: "Visual Saccades\nInside the Loop"
+subtitle: "What a multimodal looped transformer does with its image on loop passes 2 and 3"
+description: "Without chain of thought, the looped VLMs Inkling-2-Mini and TML-d24-varloop re-read task-relevant image patches on later loop passes, and the re-reading is causal. With chain of thought, an entropy gate saves 39–47% of decode passes, and extra passes make the model follow its own mistakes."
+authors:
+  - name: "Samarth P"
+    url: "https://samarth777.github.io/"
+published: "Dec. 05, 2026"
+licence: >
+  Text and figures are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC‑BY 4.0</a>. Code and raw results are on <a href="https://github.com/samarth777/loop-lens" target="_blank" rel="noopener noreferrer">GitHub</a>.
+tags:
+  - interpretability
+  - looped transformers
+  - vision-language models
+banner: "banner-saccade.html"
+tocExpanded: true
+showPdf: false
+seoThumbImage: "https://samarth777.github.io/loop-lens/og.png"
+links:
+  - label: "Code & data"
+    url: "https://github.com/samarth777/loop-lens"
+---
+
+import Intro from "./chapters/intro.mdx";
+import Setup from "./chapters/setup.mdx";
+import Reread from "./chapters/reread.mdx";
+import Modality from "./chapters/modality.mdx";
+import Cot from "./chapters/cot.mdx";
+import Faithfulness from "./chapters/faithfulness.mdx";
+import Implications from "./chapters/implications.mdx";
+
+<Intro />
+
+<Setup />
+
+<Reread />
+
+<Modality />
+
+<Cot />
+
+<Faithfulness />
+
+<Implications />

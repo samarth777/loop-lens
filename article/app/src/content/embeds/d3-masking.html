@@ -1,0 +1,89 @@
+<div class="d3-masking"></div>
+<style>
+  .d3-masking { font-size: 13px; }
+  .d3-masking svg { display: block; overflow: visible; }
+  .d3-masking .row-label { font-size: 12.5px; fill: var(--text-color); }
+  .d3-masking .row-sub { font-size: 11px; fill: var(--muted-color); }
+  .d3-masking .delta { font-size: 11.5px; font-weight: 600; fill: var(--text-color); }
+</style>
+<script>
+  Embed.mount('d3-masking', async (ctx) => {
+    const LL = await (window.LLCharts ? Promise.resolve(window.LLCharts) : (Embed._llp = Embed._llp || new Promise((ok, no) => { const s = document.createElement('script'); s.src = Embed.dataBase.replace(/data\/?$/, 'scripts/ll-charts.js'); s.onload = () => ok(window.LLCharts); s.onerror = no; document.head.appendChild(s); })));
+    const D = await ctx.data('loop_lens.json');
+    const acc = Object.fromEntries(D.accuracy.map((r) => [r.key, r]));
+    const mini = Object.fromEntries(D.mini.map((r) => [r.key, r]));
+    const at3 = (r, c) => r[c][2].acc;
+    // Panel A: matched patch sets. Panel B: whole-image interventions. p = exact McNemar vs unmasked (B) or distractor vs relevant (A).
+    const A = [
+      { label: 'Visual-Count', sub: 'n = 160 · 23.7 target vs 21.4 distractor patches', vals: { normal: D.matched.visual_count.normal, distractor: D.matched.visual_count.distractor, target: D.matched.visual_count.target }, p: '1.6 × 10⁻¹⁶ (76 vs 6 discordant)' },
+      { label: 'Visual-Chart', sub: 'n = 120 · 2 relevant bars, 28.0 vs 25.5 patches', vals: { normal: D.matched.visual_chart.normal, distractor: D.matched.visual_chart.distractor, target: D.matched.visual_chart.target }, p: '3.8 × 10⁻¹¹ (40 vs 1 discordant)' },
+    ];
+    const B = [
+      { label: 'AI2D', sub: 'varloop', vals: { normal: at3(acc.ai2d, 'normal'), freeze_img: at3(acc.ai2d, 'freeze_img'), mask_img: at3(acc.ai2d, 'mask_img') }, p: { freeze_img: '1.0', mask_img: '< 10⁻⁴' } },
+      { label: 'Visual-Count', sub: 'varloop', vals: { normal: at3(acc.visual_count, 'normal'), freeze_img: at3(acc.visual_count, 'freeze_img'), mask_img: at3(acc.visual_count, 'mask_img') }, p: { freeze_img: '0.25', mask_img: '< 10⁻⁴' } },
+      { label: 'Visual-Chart', sub: 'varloop', vals: { normal: at3(acc.visual_chart, 'normal'), freeze_img: at3(acc.visual_chart, 'freeze_img'), mask_img: at3(acc.visual_chart, 'mask_img') }, p: { freeze_img: '0.0075', mask_img: '< 10⁻⁴' } },
+      { label: 'Visual-NHop', sub: 'varloop', vals: { normal: at3(acc.visual_nhop, 'normal'), freeze_img: at3(acc.visual_nhop, 'freeze_img'), mask_img: at3(acc.visual_nhop, 'mask_img') }, p: { freeze_img: '0.009', mask_img: '< 10⁻⁴' } },
+      { label: 'Visual-NHop', sub: 'Inkling-2-Mini', vals: { normal: at3(mini.visual_nhop, 'normal'), freeze_img: at3(mini.visual_nhop, 'freeze_img'), mask_img: at3(mini.visual_nhop, 'mask_img') }, p: { freeze_img: '0.0027', mask_img: '3 × 10⁻⁴' } },
+      { label: 'Visual-Chart', sub: 'Inkling-2-Mini', vals: { normal: at3(mini.visual_chart, 'normal'), freeze_img: at3(mini.visual_chart, 'freeze_img'), mask_img: at3(mini.visual_chart, 'mask_img') }, p: {} },
+    ];
+    const COND = {
+      normal: { label: 'unmasked', shape: 'circle' },
+      distractor: { label: 'distractor patches masked', shape: 'diamond' },
+      target: { label: 'relevant patches masked', shape: 'square' },
+      freeze_img: { label: 'image tokens frozen after pass 1', shape: 'diamond' },
+      mask_img: { label: 'all image keys masked', shape: 'square' },
+    };
+    const legendHost = document.createElement('div'); ctx.root.appendChild(legendHost);
+    const svg = d3.select(ctx.root).append('svg');
+    const tip = LL.tooltip(ctx.root);
+    ctx.describe('Dot plots of pass-3 accuracy under masking interventions applied from pass 2 onward. Masking relevant patches collapses accuracy while masking matched distractor patches does not.');
+    return ({ width }) => {
+      const P = LL.palette(ctx.root);
+      const color = (c) => P.of(c);
+      LL.legend(legendHost, Object.entries(COND).map(([k, c]) => ({ key: k, label: c.label, color: color(k), shape: c.shape })));
+      const narrow = width < 560;
+      const labelW = narrow ? 0 : 150, rowH = narrow ? 46 : 34, m = { left: labelW + 8, right: 24 };
+      const iw = width - m.left - m.right;
+      const x = d3.scaleLinear().domain([0, 1]).range([0, iw]);
+      const panels = [{ title: 'A · Matched patch sets, masked from pass 2', rows: A, conds: ['normal', 'distractor', 'target'] },
+                      { title: 'B · Whole-image interventions', rows: B, conds: ['normal', 'freeze_img', 'mask_img'] }];
+      let yOff = 0; const blocks = [];
+      panels.forEach((pn) => { blocks.push({ ...pn, y0: yOff + 22 }); yOff += 22 + pn.rows.length * rowH + 34; });
+      const h = yOff;
+      svg.attr('width', width).attr('height', h); svg.selectAll('*').remove();
+      blocks.forEach((b) => {
+        const g = svg.append('g').attr('transform', `translate(0,${b.y0})`);
+        g.append('text').attr('class', 'll-panel-title').attr('x', 0).attr('y', -8).text(b.title);
+        if (!narrow) g.append('text').attr('class', 'row-sub').attr('x', width - m.right).attr('y', -8).attr('text-anchor', 'end').text(`label: ${COND[b.conds[2]].label} vs unmasked`);
+        const gg = g.append('g').attr('transform', `translate(${m.left},0)`);
+        const ih = b.rows.length * rowH;
+        const ticks = [0, .25, .5, .75, 1];
+        gg.selectAll('line.gl').data(ticks).join('line').attr('x1', x).attr('x2', x).attr('y1', 0).attr('y2', ih).style('stroke', P.grid);
+        gg.selectAll('text.tk').data(ticks).join('text').attr('class', 'll-axis').attr('x', x).attr('y', ih + 15).attr('text-anchor', 'middle').text((v) => `${v * 100}%`);
+        b.rows.forEach((r, i) => {
+          const cy = i * rowH + (narrow ? 30 : rowH / 2);
+          if (narrow) gg.append('text').attr('class', 'row-label').attr('x', 0).attr('y', cy - 16).text(r.label).append('tspan').attr('class', 'row-sub').text(`  ${r.sub.split(' · ')[0]}`);
+          else { g.append('text').attr('class', 'row-label').attr('x', labelW).attr('y', cy - 2).attr('text-anchor', 'end').text(r.label);
+                 g.append('text').attr('class', 'row-sub').attr('x', labelW).attr('y', cy + 11).attr('text-anchor', 'end').text(r.sub.split(' · ')[0]); }
+          const vs = b.conds.map((c) => r.vals[c]);
+          gg.append('line').attr('x1', x(d3.min(vs))).attr('x2', x(d3.max(vs))).attr('y1', cy).attr('y2', cy).style('stroke', P.gray).style('stroke-width', 3).style('stroke-linecap', 'round').style('opacity', 0.45);
+          // label the drop from the comparison condition
+          const from = b.conds[1], to = b.conds[2];
+          const d = (r.vals[to] - r.vals[b.conds[0]]) * 100;
+          gg.append('text').attr('class', 'delta').attr('x', x(Math.max(...vs)) + 12).attr('y', cy).attr('dy', '0.32em').text(`${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(1)}`)
+            .append('tspan').attr('class', 'row-sub').text(' pts');
+          b.conds.forEach((c) => {
+            gg.append('path').attr('transform', `translate(${x(r.vals[c])},${cy})`).attr('d', LL.symbolPath(COND[c].shape, 110))
+              .style('fill', color(c)).style('stroke', P.surface).style('stroke-width', 2).style('cursor', 'default')
+              .on('pointerenter pointermove', (ev) => {
+                const [px, py] = d3.pointer(ev, ctx.root);
+                const pv = typeof r.p === 'string' ? (c === 'target' ? `<div class="ll-tip__note">relevant vs distractor: p = ${r.p}</div>` : '') : (r.p[c] ? `<div class="ll-tip__note">vs unmasked: McNemar p = ${r.p[c]}</div>` : '');
+                tip.show(`<div class="ll-tip__head">${r.label} <span class="ll-sub">${r.sub}</span></div>` + b.conds.map((cc) => `<div class="ll-tip__row" style="${cc === c ? '' : 'opacity:.6'}">${LL.swatch(color(cc), COND[cc].shape)}<span>${COND[cc].label}</span><b>${LL.pct(r.vals[cc])}</b></div>`).join('') + pv, px, py);
+              })
+              .on('pointerleave', () => tip.hide());
+          });
+        });
+      });
+    };
+  });
+</script>

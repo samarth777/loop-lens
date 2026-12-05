@@ -1,0 +1,16 @@
+## Implications
+
+- **Depth should depend on the token.** In decode, a zero-training entropy gate already saves 39–47% of decode passes at no measured cost. Prefill savings, such as freezing image tokens or a 1-pass prefill, are safe on some tasks (diagram QA, chart CoT) and not others (counting, relational no-CoT), so a learned, modality-aware halting gate [@elbayad2020depth; @schuster2022calm] looks more promising than a fixed rule.
+- **Pass 3 is specialised.** The attention peak, the expert turnover and the post-3 accuracy decay on charts all line up at the RL depth. Cross-loop distillation [@wang2026loopopd] or RL with randomised readout depth might make the passes beyond 3 useful.
+- **Train against self-anchoring.** Because extra passes sharpen confidence in whatever the CoT says, RL for looped reasoners should include corrupted-prefix and backtracking-recovery data, so that depth buys verification rather than early closure.
+
+## Limitations
+
+- **Two models.** Both are from one family (sparse MoE, attention residuals). Dense looped VLMs may behave differently.
+- **One unexplained case.** On `Inkling-2-Mini` Visual-Count (*n* = 100), the coda lens reads 12% → 60% at passes 1–2, but the final pass-3 answer is only 25%. Freezing image tokens *raises* it to 53%, and masking a control patch set drops it to 0%. Every other model–task pair shows a pass-3 peak; we have not found why this one does not, so we leave it out of the headline numbers and report it here.
+- **Mostly synthetic benchmarks.** AI2D is real; Visual-Count, Visual-Chart and Visual-NHop are rendered, because the patch-masking and hop experiments need exact boxes.
+- **Small CoT samples.** Section 3 uses 60 items per task, so only large differences are significant. The CoT versions of the n-hop and text-math tasks were started but not completed.
+- **Single greedy run.** Every number comes from one deterministic run; we report paired McNemar tests, not seeds.
+- **Pass counts, not wall-clock time.** Savings are counted in loop passes in an eager PyTorch engine. Turning them into latency needs pass-masked batched kernels in a serving stack such as vLLM or SGLang.
+
+Code, data generators and raw results: [github.com/samarth777/loop-lens](https://github.com/samarth777/loop-lens).

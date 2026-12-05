@@ -1,0 +1,80 @@
+import HtmlEmbed from '../../components/HtmlEmbed.astro';
+import Sidenote from '../../components/Sidenote.astro';
+
+## 1. Later passes re-read the image
+
+We evaluate without CoT: the thinking block is prefilled empty, so all reasoning must happen inside the forward pass. There are four benchmarks with 600 items in total:
+
+- **AI2D** [@kembhavi2016ai2d] (*n* = 120): real science-diagram multiple choice.
+- **Visual-Count** (*n* = 160): cluttered multi-shape, multi-colour scenes, with a box for every target and distractor.
+- **Visual-Chart** (*n* = 120): 6-bar charts with two-step arithmetic questions (e.g. second-highest minus lowest bar), with a box for every bar.
+- **Visual-NHop** (*n* = 200): 3 × 3 pointer grids (cells hold `-> B3`-style pointers or a target word), 50 items each at 1–4 hops, with a box per hop.
+
+<HtmlEmbed
+  id="fig-accuracy"
+  src="d3-accuracy.html"
+  title="No-CoT accuracy peaks at pass 3"
+  caption="Accuracy by loop pass, with 95% Wilson intervals. The varloop model is run at <i>L</i> = 1…5; for <code>Inkling-2-Mini</code>, passes 1–2 are read through the coda lens of a 3-pass run. Greedy decoding, one run. Hover for values."
+/>
+
+| No-CoT accuracy (%) | *n* | P1 | P2 | P3 | P4 | P5 | Δ P1→P3 | McNemar *p* |
+|---|---|---|---|---|---|---|---|---|
+| AI2D | 120 | 80.0 | 85.8 | **90.8** | 90.8 | 90.0 | +10.8 | 2.3e−3 |
+| Visual-Count | 160 | 66.2 | 54.4 | **78.8** | 78.8 | 81.2 | +12.5 | 5.5e−3 |
+| Visual-NHop (all hops) | 200 | 21.0 | 27.0 | **35.5** | 36.0 | 32.5 | +14.5 | 1.5e−4 |
+| &emsp;1-hop only | 50 | 28.0 | 34.0 | **64.0** | 56.0 | 52.0 | +36.0 | – |
+| Visual-Chart | 120 | 3.3 | 19.2 | **30.8** | 20.8 | 14.2 | +27.5 | 2.3e−10 |
+| `Inkling-2-Mini`, Visual-NHop | 200 | 24.0 | 32.5 | **49.0** | – | – | +25.0 | – |
+| `Inkling-2-Mini`, Visual-Chart | 100 | 0.0 | 0.0 | **51.0** | – | – | +51.0 | – |
+
+Pass 3 is the sweet spot, and it is the depth the varloop model was RL-trained at. Beyond it, accuracy plateaus (AI2D, counting) or decays: Visual-Chart falls from 30.8% at pass 3 to 14.2% at pass 5 (*p* = 1.1 × 10⁻⁵), the same depth-extrapolation fragility reported on text tasks [@barnes2026varloop]. Counting also *dips* at pass 2 (66.2% → 54.4%) before recovering, so intermediate passes are not simply partial answers.
+
+<Sidenote>
+`Inkling-2-Mini` on Visual-Count (*n* = 100) is the one case that does not fit: the coda lens reads 60% at pass 2, but the final pass-3 answer is 25%. It is visible under the model toggle in Figure 1 and discussed under limitations.
+</Sidenote>
+
+### The re-reading is causal
+
+If pass 1 compressed everything the model needs from the image, masking all image keys from pass 2 on would be harmless. Instead it drops pass-3 accuracy below pass-1 accuracy: counting 78.8% → 21.9%, charts 30.8% → 0.0%, AI2D 90.8% → 75.0% (all *p* < 10⁻⁴).
+
+Masking every image key is a large distribution shift, so the stronger test masks matched subsets: the patches covering the objects the question is about, or an equal number of distractor patches.
+
+<HtmlEmbed
+  id="fig-masking"
+  wide
+  src="d3-masking.html"
+  title="Masking relevant patches from pass 2 collapses pass-3 accuracy"
+  caption="<b>A.</b> Matched patch sets (relevant vs an equal number of distractor patches). Discordant pairs, distractor vs relevant: Visual-Count 76 vs 6 (<i>p</i> = 1.6 × 10⁻¹⁶), Visual-Chart 40 vs 1 (<i>p</i> = 3.8 × 10⁻¹¹). <b>B.</b> Masking every image key, or freezing image tokens after pass 1. Hover a marker for the McNemar test against the unmasked run."
+/>
+
+Hiding distractor bars even helps a little on charts (30.8% → 36.7%), which fits the idea that later passes are looking for specific bars and clutter gets in the way.
+
+### Where the attention goes
+
+- **Image attention peaks at pass 3.** Answer-token attention mass on image patches stays flat over passes 1–2, spikes at pass 3, then falls back: Visual-Count 11.7 → 12.4 → 27.7 → 13.5%, Visual-Chart 14.6 → 14.8 → 22.8 → 16.1%.
+- **The gaze moves most on pass 2→3.** The attention centroid over the patch grid shifts 2.3–3.8× further between passes 2 and 3 than between 1 and 2 (Visual-Count 0.021 → 0.079 image widths, Visual-Chart 0.023 → 0.065, AI2D 0.025 → 0.064).
+
+<HtmlEmbed
+  id="fig-attention"
+  wide
+  src="d3-attention.html"
+  title="Attention to the image surges, and moves, at pass 3"
+  caption="<b>A.</b> Share of the answer token's attention (trunk layers 11 and 17) that lands on image patches, per pass. <b>B.</b> Distance the 2D attention centroid moves between consecutive passes, in image widths. Bands are 95% intervals over items."
+/>
+
+<HtmlEmbed
+  id="fig-explorer"
+  wide
+  src="d3-explorer.html"
+  title="Where the answer token looks, pass by pass"
+  caption="Examples the loop gets wrong at pass 1 and right at pass 3. Pick a pass, or press play. The heatmap is the answer token's attention over image patches; dashed boxes mark the task-relevant objects; bars show the coda-lens top-1 probability at each pass."
+/>
+
+- **Pointer chains are read in order.** On 3-hop grids with `Inkling-2-Mini` (*n* = 50, unmasked 48%), we mask one cell from pass 2 on. The start cell has already been consumed by pass 1, so hiding it costs nothing, while the final cell is still needed (−18 points vs unmasked, *p* = 0.035; −26 vs the start cell, *p* = 0.004). With 50 items the intermediate steps are within noise, so read this as "early cells are done, the last is not" rather than a clean gradient.
+
+<HtmlEmbed
+  id="fig-hopmask"
+  src="d3-hopmask.html"
+  title="Masking one pointer-chain cell from pass 2"
+  caption="Pass-3 accuracy on 3-hop chains when a single cell is masked from pass 2 onward. Lavender shades follow the cell's position in the chain; the dashed line is the unmasked accuracy. Whiskers are 95% Wilson intervals."
+/>

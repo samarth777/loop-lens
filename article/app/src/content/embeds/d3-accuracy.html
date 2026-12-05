@@ -1,0 +1,31 @@
+<div class="d3-accuracy"></div>
+<style>
+  .d3-accuracy { font-size: 13px; }
+  .d3-accuracy svg { display: block; overflow: visible; }
+</style>
+<script>
+  Embed.mount('d3-accuracy', async (ctx) => {
+    const LL = await (window.LLCharts ? Promise.resolve(window.LLCharts) : (Embed._llp = Embed._llp || new Promise((ok, no) => { const s = document.createElement('script'); s.src = Embed.dataBase.replace(/data\/?$/, 'scripts/ll-charts.js'); s.onload = () => ok(window.LLCharts); s.onerror = no; document.head.appendChild(s); })));
+    const D = await ctx.data('loop_lens.json');
+    let model = 'varloop';
+    const controls = document.createElement('div'); controls.className = 'll-row'; ctx.root.appendChild(controls);
+    LL.pills(controls, [{ key: 'varloop', label: 'TML-d24-varloop (L = 1…5)' }, { key: 'mini', label: 'Inkling-2-Mini (coda lens, 3 passes)' }], model, (k) => { model = k; ctx.rerender(); }, 'Model');
+    const legendHost = document.createElement('div'); ctx.root.appendChild(legendHost);
+    const svg = d3.select(ctx.root).append('svg');
+    const tip = LL.tooltip(ctx.root);
+    ctx.describe('Line chart of no-CoT accuracy by loop pass for four visual benchmarks. Accuracy peaks at pass 3 on every benchmark.');
+    return ({ width }) => {
+      const P = LL.palette(ctx.root);
+      const rows = model === 'varloop' ? D.accuracy : D.mini;
+      const series = rows.map((r) => ({ key: r.key, label: r.label, color: P.of(r.key), shape: LL.shapeOf(r.key),
+        n: r.n, points: r.normal.map((p) => ({ x: p.pass, y: p.acc, lo: p.ci[0], hi: p.ci[1] })) }));
+      const xs = model === 'varloop' ? [1, 2, 3, 4, 5] : [1, 2, 3];
+      const h = Math.max(280, Math.min(400, Math.round(width * 0.52)));
+      svg.attr('width', width).attr('height', h);
+      LL.legend(legendHost, series.map((s) => ({ key: s.key, label: `${s.label} <span class="ll-sub">n=${s.n}</span>`, color: s.color, shape: s.shape, line: true })), { onHover: (k) => panel.focus(k) });
+      const panel = LL.linePanel(svg, { P, w: width, h, x: xs, y: [0, 1], yTicks: [0, .25, .5, .75, 1], yFormat: (v) => `${Math.round(v * 100)}%`,
+        xLabel: 'loop pass', yLabel: 'accuracy (no CoT)', xTickFormat: (v) => (width > 520 ? `pass ${v}` : `${v}`), series, highlightX: 3, highlightLabel: model === 'varloop' ? 'RL-trained depth' : 'final pass',
+        directLabels: width > 520, tip: { root: ctx.root, ...tip }, tipTitle: (v) => `Pass ${v}`, tipFormat: (v, p) => `${(v * 100).toFixed(1)}% <span class="ll-sub">[${Math.round(p.lo * 100)}–${Math.round(p.hi * 100)}]</span>` });
+    };
+  });
+</script>

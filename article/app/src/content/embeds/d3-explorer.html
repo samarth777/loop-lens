@@ -1,0 +1,96 @@
+<div class="d3-explorer"></div>
+<style>
+  .d3-explorer { font-size: 13px; }
+  .d3-explorer .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 640px) { .d3-explorer .wrap { grid-template-columns: 1fr; } }
+  .d3-explorer .stage { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); background: #fff; }
+  .d3-explorer .stage img, .d3-explorer .stage canvas, .d3-explorer .stage svg { display: block; width: 100%; height: auto; }
+  .d3-explorer .stage canvas, .d3-explorer .stage svg { position: absolute; inset: 0; height: 100%; }
+  .d3-explorer .stage canvas { mix-blend-mode: multiply; transition: opacity .25s ease; }
+  .d3-explorer .stage { isolation: isolate; }
+  .d3-explorer .stage img { position: relative; z-index: 0 !important; pointer-events: none; }
+  .d3-explorer .stage canvas { z-index: 1; pointer-events: none; }
+  .d3-explorer .stage svg { z-index: 2; pointer-events: none; }
+  .d3-explorer .q { font-size: 13px; line-height: 1.45; color: var(--text-color); margin-bottom: 10px; }
+  .d3-explorer .q .ll-sub { display: block; margin-top: 2px; }
+  .d3-explorer .passes { display: flex; flex-direction: column; gap: 6px; }
+  .d3-explorer .pass { display: grid; grid-template-columns: 56px 1fr 64px; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: background .15s, border-color .15s; background: none; color: inherit; font: inherit; text-align: left; }
+  .d3-explorer .pass:hover { border-color: var(--border-color); }
+  .d3-explorer .pass[aria-pressed="true"] { background: var(--ll-3-wash); border-color: var(--ll-3); }
+  .d3-explorer .pass .pn { font-weight: 600; font-size: 12.5px; }
+  .d3-explorer .bar { height: 8px; border-radius: 99px; background: var(--grid-color); overflow: hidden; }
+  .d3-explorer .bar > i { display: block; height: 100%; border-radius: 99px; transition: width .3s ease; }
+  .d3-explorer .pred { font-variant-numeric: tabular-nums; font-size: 12.5px; text-align: right; white-space: nowrap; }
+  .d3-explorer .controls { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+  .d3-explorer .play { font: inherit; font-size: 12.5px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-color); background: transparent; color: var(--text-color); cursor: pointer; }
+  .d3-explorer .play:hover { border-color: var(--ll-3); }
+  .d3-explorer .note { font-size: 11.5px; color: var(--muted-color); margin-top: 8px; line-height: 1.45; }
+</style>
+<script>
+  Embed.mount('d3-explorer', async (ctx) => {
+    const LL = await (window.LLCharts ? Promise.resolve(window.LLCharts) : (Embed._llp = Embed._llp || new Promise((ok, no) => { const s = document.createElement('script'); s.src = Embed.dataBase.replace(/data\/?$/, 'scripts/ll-charts.js'); s.onload = () => ok(window.LLCharts); s.onerror = no; document.head.appendChild(s); })));
+    const EX = await ctx.data('explorer.json');
+    // prefer examples where the model is wrong at pass 1 and right by pass 3
+    const score = (e) => (!e.correct[0] && e.correct[2] ? 2 : 0) + (e.correct[2] ? 1 : 0);
+    const benches = [...new Set(EX.map((e) => e.bench))];
+    const byBench = Object.fromEntries(benches.map((b) => [b, EX.filter((e) => e.bench === b).sort((a, c) => score(c) - score(a))]));
+    let bench = benches.includes('Visual-Count') ? 'Visual-Count' : benches[0], idx = 0, pass = 3, timer = null, hideEdge = true;
+    const root = ctx.root;
+    const top = document.createElement('div'); top.className = 'll-row'; root.appendChild(top);
+    const bp = LL.pills(top, benches.map((b) => ({ key: b, label: b })), bench, (k) => { bench = k; idx = 0; buildEx(); ctx.rerender(); }, 'Benchmark');
+    const exRow = document.createElement('div'); root.appendChild(exRow);
+    let ep = null;
+    const buildEx = () => { exRow.innerHTML = ''; ep = LL.pills(exRow, byBench[bench].map((e, i) => ({ key: String(i), label: `example ${i + 1}` })), String(idx), (k) => { idx = +k; ctx.rerender(); }, 'Example'); };
+    buildEx();
+    const wrap = document.createElement('div'); wrap.className = 'wrap'; root.appendChild(wrap);
+    const stage = document.createElement('div'); stage.className = 'stage'; wrap.appendChild(stage);
+    const img = document.createElement('img'); img.alt = ''; stage.appendChild(img);
+    const canvas = document.createElement('canvas'); stage.appendChild(canvas);
+    const boxes = d3.select(stage).append('svg').attr('viewBox', '0 0 1 1').attr('preserveAspectRatio', 'none');
+    const side = document.createElement('div'); wrap.appendChild(side);
+    const q = document.createElement('div'); q.className = 'q'; side.appendChild(q);
+    const passes = document.createElement('div'); passes.className = 'passes'; side.appendChild(passes);
+    const controls = document.createElement('div'); controls.className = 'controls'; side.appendChild(controls);
+    const play = document.createElement('button'); play.type = 'button'; play.className = 'play'; play.textContent = '▶ play passes 1→5'; controls.appendChild(play);
+    const edgeRow = document.createElement('div'); edgeRow.className = 'll-row'; edgeRow.style.marginTop = '10px'; side.appendChild(edgeRow);
+    const edgeLbl = document.createElement('span'); edgeLbl.className = 'll-sub'; edgeLbl.textContent = 'outer ring of patches:'; edgeRow.appendChild(edgeLbl);
+    const edgeP = LL.pills(edgeRow, [{ key: 'hide', label: 'hidden' }, { key: 'show', label: 'shown' }], 'hide', (k) => { hideEdge = k === 'hide'; ctx.rerender(); }, 'Edge patches');
+    edgeP.el.style.margin = '0';
+    const note = document.createElement('div'); note.className = 'note'; side.appendChild(note);
+    note.textContent = 'Heatmap: answer-token attention over image patches at trunk layers 11 and 17, normalised per pass. The outermost ring of patches (and the corners) draws high attention on every pass, like an attention sink, so it is hidden by default. Dashed boxes: task-relevant objects. Bars: coda-lens top-1 probability.';
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; play.textContent = '▶ play passes 1→5'; } };
+    play.addEventListener('click', () => { if (timer) return stop(); pass = 1; ctx.rerender(); play.textContent = '❚❚ pause';
+      timer = setInterval(() => { pass = pass % 5 + 1; ctx.rerender(); }, ctx.reducedMotion ? 2400 : 1300); });
+    ctx.onCleanup(stop);
+    const heat = d3.interpolateRgbBasis(['rgba(255,255,255,0)', '#C9BDF0', '#8C74D0', '#E07BA5', '#F2A36B']);
+    ctx.describe('Interactive explorer: pick an example and a loop pass to see where the answer token attends in the image and what the model would answer at that pass.');
+    return () => {
+      const e = byBench[bench][idx];
+      const P = LL.palette(root);
+      if (img.dataset.src !== e.id) { img.src = e.img; img.dataset.src = e.id; }
+      q.innerHTML = `<b>${e.prompt.replace(/</g, '&lt;')}</b><span class="ll-sub">correct answer: ${e.answer}</span>`;
+      passes.innerHTML = '';
+      e.preds.forEach((pr, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'pass'; b.setAttribute('aria-pressed', String(i + 1 === pass));
+        const ok = e.correct[i];
+        b.innerHTML = `<span class="pn">pass ${i + 1}</span><span class="bar"><i style="width:${Math.round((e.p[i] || 0) * 100)}%;background:${ok ? P[4] : P[5]}"></i></span><span class="pred">${String(pr).slice(0, 10)} ${ok ? '✓' : '✗'}</span>`;
+        b.title = `top-1 probability ${(e.p[i] * 100).toFixed(0)}%`;
+        b.addEventListener('click', () => { stop(); pass = i + 1; ctx.rerender(); });
+        passes.appendChild(b);
+      });
+      const raw = e.maps[pass - 1]; const [gh, gw] = [raw.length, raw[0].length];
+      const edge = (r, c) => r === 0 || c === 0 || r === gh - 1 || c === gw - 1;
+      const inner = []; raw.forEach((row, r) => row.forEach((v, c) => { if (!edge(r, c)) inner.push(v); }));
+      const ref = hideEdge ? (d3.quantile(inner.sort(d3.ascending), 0.995) || 1) : 1;
+      const map = raw.map((row, r) => row.map((v, c) => (hideEdge && edge(r, c) ? 0 : v / ref)));
+      const off = document.createElement('canvas'); off.width = gw; off.height = gh; const oc = off.getContext('2d'); const id = oc.createImageData(gw, gh);
+      for (let r = 0; r < gh; r++) for (let c = 0; c < gw; c++) { const v = Math.max(0, Math.min(1, map[r][c])); const col = d3.rgb(heat(Math.pow(v, 0.7))); const k = (r * gw + c) * 4;
+        id.data[k] = col.r; id.data[k + 1] = col.g; id.data[k + 2] = col.b; id.data[k + 3] = Math.round(255 * Math.min(0.9, Math.pow(v, 0.75) * 0.95)); }
+      oc.putImageData(id, 0, 0);
+      canvas.width = gw * 24; canvas.height = gh * 24; const cc = canvas.getContext('2d'); cc.imageSmoothingEnabled = true; cc.imageSmoothingQuality = 'high'; cc.clearRect(0, 0, canvas.width, canvas.height); cc.drawImage(off, 0, 0, canvas.width, canvas.height);
+      canvas.style.mixBlendMode = 'multiply';
+      boxes.selectAll('rect').data(e.targets || []).join('rect').attr('x', (b) => b[0]).attr('y', (b) => b[1]).attr('width', (b) => b[2] - b[0]).attr('height', (b) => b[3] - b[1])
+        .attr('rx', 0.01).style('fill', 'none').style('stroke', '#2FA88A').style('stroke-width', 2).attr('vector-effect', 'non-scaling-stroke').style('stroke-dasharray', '5 4');
+    };
+  });
+</script>

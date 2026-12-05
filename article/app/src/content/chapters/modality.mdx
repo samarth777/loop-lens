@@ -1,0 +1,29 @@
+import HtmlEmbed from '../../components/HtmlEmbed.astro';
+
+## 2. Image tokens, and the pass-3 expert swap
+
+### Image tokens move more than text tokens
+
+Pooled over all 600 items, image tokens change more per pass than prompt-text tokens. The relative step size $\lVert h_p - h_{p-1}\rVert / \lVert h_{p-1}\rVert$ is 0.475 and 0.501 on passes 1→2 and 2→3, against 0.370 and 0.364 for text. The answer token sits between them (0.389, 0.488). All three settle after pass 3 (Figure 6A).
+
+Whether that movement matters depends on the task. Freezing image tokens after pass 1, which skips 58–77% of prefill tokens in passes 2–3:
+
+- **AI2D:** 90.8% → 90.0% (3 vs 4 discordant, *p* = 1.0), so pass-1 image states are enough for diagram lookup.
+- **Visual-Count:** 78.8% → 74.4% (*p* = 0.25), a small, non-significant dip.
+- **Visual-Chart:** 30.8% → 20.8% (*p* = 0.0075), and **Visual-NHop:** 35.5% → 27.5% (*p* = 0.009). On `Inkling-2-Mini` the cost is larger: chart 51.0% → 15.0%, NHop 49.0% → 37.5% (*p* = 0.003).
+
+So on relational tasks, image tokens do useful cross-patch work during passes 2 and 3, and a static pass-1 memory of the image is not enough.
+
+### The answer token swaps experts at pass 2→3
+
+We tracked top-8 router choices at all 12 trunk layers (Figure 6B). Text tokens' expert sets stabilise steadily across passes (Jaccard between consecutive passes 0.635 → 0.690 → 0.784 → 0.850). Image tokens dip slightly at 2→3 (0.620 → 0.579 → 0.684 → 0.774). The answer token turns over sharply at exactly the transition where its image attention peaks: 0.746 on 1→2, **0.489** on 2→3 (0.33 on Visual-Chart, 0.40 on Visual-Count), then 0.812 by 4→5. The turnover is largest at the trunk's first layer (layer 6, pass-1 vs pass-5 Jaccard 0.397) and at full-attention layer 11 (0.617).
+
+<HtmlEmbed
+  id="fig-dynamics"
+  wide
+  src="d3-dynamics.html"
+  title="Image tokens move most; the answer token changes experts at pass 2→3"
+  caption="<b>A.</b> Relative hidden-state step size per pass transition, by token type (<i>n</i> = 600 items). <b>B.</b> Overlap of the top-8 routed experts between consecutive passes, averaged over the 12 trunk layers. Bands are 95% intervals."
+/>
+
+Together with Figures 3–5, this suggests passes 1–2 run one expert ensemble over a working state, and pass 3 switches both what the answer token looks at and which experts process it.

@@ -1,0 +1,75 @@
+<div class="d3-policies"></div>
+<style>
+  .d3-policies { font-size: 13px; }
+  .d3-policies svg { display: block; overflow: visible; }
+  .d3-policies .pt-label { font-size: 11.5px; fill: var(--text-color); }
+  .d3-policies .ll-sigkey { display: flex; gap: 6px; align-items: flex-start; margin-top: 6px; line-height: 1.45; }
+  .d3-policies .ll-sigkey svg { display: inline-block; flex: none; margin-top: 2px; }
+</style>
+<script>
+  Embed.mount('d3-policies', async (ctx) => {
+    const LL = await (window.LLCharts ? Promise.resolve(window.LLCharts) : (Embed._llp = Embed._llp || new Promise((ok, no) => { const s = document.createElement('script'); s.src = Embed.dataBase.replace(/data\/?$/, 'scripts/ll-charts.js'); s.onload = () => ok(window.LLCharts); s.onerror = no; document.head.appendChild(s); })));
+    const D = await ctx.data('loop_lens.json');
+    const legendHost = document.createElement('div'); ctx.root.appendChild(legendHost);
+    const svg = d3.select(ctx.root).append('svg');
+    const tip = LL.tooltip(ctx.root);
+    ctx.describe('Scatter plots of CoT accuracy against mean decode passes for ten loop policies on Visual-Chart and Visual-Count. The entropy gate at tau 0.15 matches uniform 3-pass decoding with fewer passes.');
+    const FAM = { fixed: 'fixed depth (Pre · Dec)', entropy: 'entropy-gated decode', random: 'random escalation' };
+    const SHORT = { p1_d1: '1·1', p1_d3: '1·3', p3_d1: '3·1', p3_d3: 'uniform 3·3', p3_freezeImg_d3: '3*·3', 'p3_sel_ent0.15': 'τ 0.15', 'p3_sel_ent0.45': 'τ 0.45', 'p3_sel_ent1.00': 'τ 1.0', 'p3_sel_rand0.50': 'rand 50%', 'p3_sel_rand0.75': 'rand 25%' };
+    const LONG = { p1_d1: 'Pre 1 · Dec 1', p1_d3: 'Pre 1 · Dec 3', p3_d1: 'Pre 3 · Dec 1', p3_d3: 'Uniform Pre 3 · Dec 3', p3_freezeImg_d3: 'Pre 3 (image frozen) · Dec 3', 'p3_sel_ent0.15': 'Entropy gate τ = 0.15', 'p3_sel_ent0.45': 'Entropy gate τ = 0.45', 'p3_sel_ent1.00': 'Entropy gate τ = 1.00', 'p3_sel_rand0.50': 'Random escalation, 50%', 'p3_sel_rand0.75': 'Random escalation, 25%' };
+    const wilson = (p, n) => { const z = 1.96, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; };
+    return ({ width }) => {
+      const P = LL.palette(ctx.root);
+      LL.legend(legendHost, Object.entries(FAM).map(([k, l]) => ({ key: k, label: l, color: P.of(k), shape: LL.shapeOf(k) })));
+      const two = width >= 640, pw = two ? Math.floor((width - 28) / 2) : width, ph = Math.max(300, Math.min(380, Math.round(pw * 0.9)));
+      svg.attr('width', width).attr('height', two ? ph : ph * 2 + 16); svg.selectAll('*').remove();
+      [['visual_chart', 'Visual-Chart, CoT', [0.8, 1.02]], ['visual_count', 'Visual-Count, CoT', [0.25, 0.7]]].forEach(([dom, title, yd], k) => {
+        const g = svg.append('g').attr('transform', two ? `translate(${k * (pw + 28)},0)` : `translate(0,${k * (ph + 16)})`);
+        const m = { top: 30, right: 14, bottom: 40, left: 50 }, iw = pw - m.left - m.right, ih = ph - m.top - m.bottom;
+        g.append('text').attr('class', 'll-panel-title').attr('x', m.left).attr('y', 14).text(title);
+        const r = g.append('g').attr('transform', `translate(${m.left},${m.top})`);
+        const x = d3.scaleLinear().domain([0.9, 3.1]).range([0, iw]), y = d3.scaleLinear().domain(yd).range([ih, 0]);
+        const yt = y.ticks(5);
+        r.selectAll('line.gy').data(yt).join('line').attr('x1', 0).attr('x2', iw).attr('y1', y).attr('y2', y).style('stroke', P.grid);
+        r.selectAll('text.ty').data(yt).join('text').attr('class', 'll-axis').attr('x', -8).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text((v) => `${Math.round(v * 100)}%`);
+        r.selectAll('text.tx').data([1, 1.5, 2, 2.5, 3]).join('text').attr('class', 'll-axis').attr('x', x).attr('y', ih + 17).attr('text-anchor', 'middle').text((v) => v);
+        r.append('text').attr('class', 'll-axis-label').attr('x', iw / 2).attr('y', ih + 34).attr('text-anchor', 'middle').text('mean loop passes per decoded token');
+        const rows = D.policies[dom];
+        const uni = rows.find((d) => d.key === 'p3_d3');
+        r.append('line').attr('x1', 0).attr('x2', iw).attr('y1', y(uni.acc)).attr('y2', y(uni.acc)).style('stroke', P[1]).style('stroke-dasharray', '3 4').style('opacity', 0.8);
+        ['entropy', 'random'].forEach((f) => {
+          const pts = rows.filter((d) => d.family === f).sort((a, b) => a.passes - b.passes);
+          r.append('path').attr('d', d3.line().x((d) => x(d.passes)).y((d) => y(d.acc))(pts)).style('fill', 'none').style('stroke', P.of(f)).style('stroke-width', 1.5).style('opacity', 0.55);
+        });
+        const labs = [];
+        rows.forEach((d) => {
+          const [lo, hi] = wilson(d.acc, d.n);
+          const cx = x(d.passes), cy = y(d.acc);
+          r.append('line').attr('x1', cx).attr('x2', cx).attr('y1', y(Math.max(lo, yd[0]))).attr('y2', y(Math.min(hi, yd[1]))).style('stroke', P.of(d.family)).style('stroke-width', 1.5).style('opacity', 0.35);
+          const sig = d.p < 0.05;
+          r.append('path').attr('transform', `translate(${cx},${cy})`).attr('d', LL.symbolPath(LL.shapeOf(d.family), d.key === 'p3_d3' || d.key === 'p3_sel_ent0.15' ? 150 : 90))
+            .style('fill', sig ? P.surface : P.of(d.family)).style('stroke', sig ? P[5] : P.surface).style('stroke-width', sig ? 2.25 : 2)
+            .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev, ctx.root);
+              tip.show(`<div class="ll-tip__head">${LONG[d.key]}</div><div class="ll-tip__row"><span>accuracy</span><b>${LL.pct(d.acc)}</b></div><div class="ll-tip__row"><span>decode passes / token</span><b>${d.passes.toFixed(2)}</b></div><div class="ll-tip__row"><span>mean CoT tokens</span><b>${d.tokens.toFixed(0)}</b></div>` +
+                (d.key === 'p3_d3' ? '<div class="ll-tip__note">Reference policy.</div>' : `<div class="ll-tip__row"><span>vs uniform (+/−)</span><b>+${d.wins} / −${d.losses}</b></div><div class="ll-tip__row"><span>McNemar p</span><b>${d.p < 0.001 ? d.p.toExponential(1) : d.p.toFixed(3)}</b></div>`) + `<div class="ll-tip__note">n = ${d.n}; whisker = 95% Wilson CI.</div>`, px, py); })
+            .on('pointerleave', () => tip.hide());
+          labs.push({ d, x: cx, y: cy });
+        });
+        // hand-placed labels: [dx, dy, anchor]; null = no label (shares a point with another policy)
+        const POS = {
+          visual_chart: { p1_d1: [9, 0, 'start'], p3_d1: [0, 17, 'middle'], 'p3_sel_ent1.00': [4, -12, 'start'], 'p3_sel_ent0.45': [0, 17, 'middle'], 'p3_sel_rand0.75': [-6, -13, 'end'],
+            'p3_sel_ent0.15': [7, -13, 'start'], 'p3_sel_rand0.50': [9, 0, 'start'], p1_d3: [-11, 0, 'end', '1·3, 3*·3'], p3_freezeImg_d3: null, p3_d3: [-11, 0, 'end'] },
+          visual_count: { p1_d1: [9, -11, 'start', '1·1, 3·1'], p3_d1: null, 'p3_sel_ent1.00': [9, 0, 'start'], 'p3_sel_ent0.45': [5, -13, 'start'], 'p3_sel_rand0.75': [0, 18, 'middle'],
+            'p3_sel_ent0.15': [8, -12, 'start'], 'p3_sel_rand0.50': [9, 3, 'start'], p3_d3: [-11, -11, 'end'], p3_freezeImg_d3: [-11, -2, 'end'], p1_d3: [-11, 6, 'end'] },
+        }[dom];
+        labs.forEach((l) => { const ps = POS[l.d.key]; if (!ps) return;
+          r.append('text').attr('class', 'pt-label').attr('x', l.x + ps[0]).attr('y', l.y + ps[1]).attr('dy', '0.32em').attr('text-anchor', ps[2])
+            .style('font-weight', l.d.key === 'p3_d3' || l.d.key === 'p3_sel_ent0.15' ? 600 : 400).text(ps[3] || SHORT[l.d.key]); });
+      });
+      // significance key
+      let key = ctx.root.querySelector(':scope > .ll-sigkey');
+      if (!key) { key = document.createElement('div'); key.className = 'll-sigkey ll-sub'; ctx.root.appendChild(key); }
+      key.innerHTML = `<svg width="14" height="14" viewBox="-7 -7 14 14" style="vertical-align:-2px"><circle r="5" fill="none" stroke="${P[5]}" stroke-width="2"/></svg><span>hollow = significantly different from uniform 3·3 (McNemar p &lt; 0.05). Dashed line = uniform accuracy. Pre·Dec = loop passes in prefill · decode; 3* = image tokens frozen after pass 1.</span>`;
+    };
+  });
+</script>

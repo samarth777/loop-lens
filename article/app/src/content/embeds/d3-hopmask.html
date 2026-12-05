@@ -1,0 +1,49 @@
+<div class="d3-hopmask"></div>
+<style>
+  .d3-hopmask { font-size: 13px; }
+  .d3-hopmask svg { display: block; overflow: visible; }
+  .d3-hopmask .row-label { font-size: 12.5px; fill: var(--text-color); }
+</style>
+<script>
+  Embed.mount('d3-hopmask', async (ctx) => {
+    const LL = await (window.LLCharts ? Promise.resolve(window.LLCharts) : (Embed._llp = Embed._llp || new Promise((ok, no) => { const s = document.createElement('script'); s.src = Embed.dataBase.replace(/data\/?$/, 'scripts/ll-charts.js'); s.onload = () => ok(window.LLCharts); s.onerror = no; document.head.appendChild(s); })));
+    const D = await ctx.data('loop_lens.json');
+    const rows = D.hop_mask.rows;
+    const svg = d3.select(ctx.root).append('svg');
+    const tip = LL.tooltip(ctx.root);
+    ctx.describe('Bar chart of pass-3 accuracy on 3-hop pointer chains when one cell is masked from pass 2 onward. Masking the start cell costs nothing; masking the final cell costs the most.');
+    const NOTE = { 'unmasked': 'No masking.', 'start object': 'Already consumed by pass 1: hiding it costs nothing.', 'distractor': 'A cell off the chain.',
+      'hop-1 object': 'First intermediate pointer.', 'hop-2 object': 'Second intermediate pointer.', 'final object': 'The cell holding the answer word: still needed after pass 1 (p = 0.035 vs unmasked, p = 0.004 vs start).' };
+    const LABEL = { 'unmasked': 'unmasked', 'start object': 'start cell', 'distractor': 'distractor cell', 'hop-1 object': 'hop-1 cell', 'hop-2 object': 'hop-2 cell', 'final object': 'final cell' };
+    return ({ width }) => {
+      const P = LL.palette(ctx.root);
+      const chain = ['start object', 'hop-1 object', 'hop-2 object', 'final object'];
+      const light = d3.interpolateLab(P.surface, P[3])(0.42);
+      const col = (l) => (l === 'unmasked' ? P[1] : l === 'distractor' ? P.gray : d3.interpolateLab(light, P[3])(chain.indexOf(l) / 3));
+      const order = ['unmasked', 'distractor', 'start object', 'hop-1 object', 'hop-2 object', 'final object'];
+      const data = order.map((l) => rows.find((r) => r.label === l));
+      const m = { top: 8, right: 56, bottom: 34, left: 112 }, bh = 22, gap = 12;
+      const ih = data.length * (bh + gap), h = ih + m.top + m.bottom, iw = width - m.left - m.right;
+      svg.attr('width', width).attr('height', h); svg.selectAll('*').remove();
+      const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`);
+      const x = d3.scaleLinear().domain([0, 0.8]).range([0, iw]);
+      const tks = [0, .2, .4, .6, .8];
+      g.selectAll('line.gl').data(tks).join('line').attr('x1', x).attr('x2', x).attr('y1', 0).attr('y2', ih).style('stroke', P.grid);
+      g.selectAll('text.tk').data(tks).join('text').attr('class', 'll-axis').attr('x', x).attr('y', ih + 16).attr('text-anchor', 'middle').text((v) => `${v * 100}%`);
+      g.append('text').attr('class', 'll-axis-label').attr('x', iw / 2).attr('y', ih + 31).attr('text-anchor', 'middle').text(`pass-3 accuracy, Inkling-2-Mini, 3-hop chains (n = ${D.hop_mask.n}), 95% CI`);
+      data.forEach((r, i) => {
+        const y = i * (bh + gap);
+        g.append('text').attr('class', 'row-label').attr('x', -10).attr('y', y + bh / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(LABEL[r.label]);
+        g.append('path').attr('d', LL.hbarPath(0, x(r.acc), y, bh)).style('fill', col(r.label));
+        g.append('line').attr('x1', x(r.ci[0])).attr('x2', x(r.ci[1])).attr('y1', y + bh / 2).attr('y2', y + bh / 2).style('stroke', P.ink).style('stroke-width', 1.25).style('opacity', 0.45);
+        [r.ci[0], r.ci[1]].forEach((v) => g.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', y + bh / 2 - 4).attr('y2', y + bh / 2 + 4).style('stroke', P.ink).style('stroke-width', 1.25).style('opacity', 0.45));
+        g.append('text').attr('class', 'll-val').attr('x', x(r.ci[1]) + 6).attr('y', y + bh / 2).attr('dy', '0.32em').text(`${Math.round(r.acc * 100)}%`);
+        g.append('rect').attr('x', -m.left).attr('y', y - gap / 2).attr('width', width).attr('height', bh + gap).style('fill', 'transparent')
+          .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev, ctx.root); tip.show(`<div class="ll-tip__head">${LABEL[r.label]} masked</div><div class="ll-tip__row"><span>accuracy</span><b>${LL.pct(r.acc, 0)}</b></div><div class="ll-tip__row"><span>95% CI</span><b>${Math.round(r.ci[0] * 100)}–${Math.round(r.ci[1] * 100)}%</b></div><div class="ll-tip__note">${NOTE[r.label]}</div>`, px, py); })
+          .on('pointerleave', () => tip.hide());
+      });
+      const ux = x(data[0].acc);
+      g.append('line').attr('x1', ux).attr('x2', ux).attr('y1', 0).attr('y2', ih).style('stroke', P[1]).style('stroke-dasharray', '3 4').style('stroke-width', 1.25);
+    };
+  });
+</script>

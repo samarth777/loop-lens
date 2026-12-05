@@ -1,0 +1,21 @@
+## Setup
+
+Both models share a 24-layer decoder: hybrid sliding-window (1024) and global attention (global at layers 5, 11, 17 and 23, with per-head attention sinks), fine-grained MoE with 128 routed experts and top-8 routing, and a vision encoder whose merger maps each 40 × 40 px region to one image token. Computation has three stages:
+
+- **Prelude** (layers 0–5), run once per token.
+- **Loop trunk** (layers 6–17), run *L* times. Before each pass, an attention-residual module [@chen2026attnres] aggregates earlier pass outputs and a learned gate blends them into the residual stream. Each pass has its own KV/convolution cache slot.
+- **Coda** (layers 18–23 and the LM head), run once after pass *L*.
+
+`Inkling-2-Mini` always runs *L* = 3. `TML-d24-varloop-research` was pretrained for 1–5 loops and RL-trained at 3, so *L* can be set at inference time. Most experiments use the varloop model; the key causal results are repeated on `Inkling-2-Mini`.
+
+### Instrumentation
+
+We wrote a forward engine with five interventions, none of which changes weights:
+
+- **Coda lens.** After any pass *p*, run the trunk output through the unmodified coda and LM head: a logit lens that uses the model's own readout block.
+- **Attention extraction.** Exact post-softmax attention (including sinks) from the answer-query token to every image patch, at the full-attention trunk layers 11 and 17, per pass.
+- **Pass ≥ 2 key masking.** Pass 1 sees the whole image. From pass 2 on, keys of a chosen patch set are masked at every trunk layer: all image tokens, target-object patches, an equal number of distractor patches, or single cells of a pointer chain.
+- **Image freeze.** Image tokens run the prelude and pass 1, then skip passes 2…*L*; later passes read their pass-1 KV/conv states.
+- **Entropy-gated decode.** Each decoded token runs pass 1 and reads its next-token entropy $H_1$ through the coda. If $H_1 < \tau$ it exits, and its pass-1 KV/conv states are copied into the pass-2 and pass-3 cache slots, so later 3-pass tokens never attend to empty slots.
+
+At *L* = 3 the engine reproduces Hugging Face's `Inkling2LoopForConditionalGeneration.forward` exactly (identical top-1 tokens and probabilities).

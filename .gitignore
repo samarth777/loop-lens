@@ -3,3 +3,9 @@ logs/
 submission/
 __pycache__/
 *.pyc
+ext/
+article/dist/
+article/shots/
+article/embed-check/
+article/app/node_modules/
+article/app/.embed-check/

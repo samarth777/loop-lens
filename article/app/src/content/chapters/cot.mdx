@@ -1,0 +1,52 @@
+import HtmlEmbed from '../../components/HtmlEmbed.astro';
+import Sidenote from '../../components/Sidenote.astro';
+
+## 3. With CoT: where the loops are needed
+
+Everything so far is no-CoT, where the forward pass carries all of the reasoning. With CoT, much of the computation moves into generated tokens. On Visual-Chart and Visual-Count with CoT (*n* = 60 each) we compared:
+
+- prefill and decode depths set separately (Pre ∈ {1, 3} × Dec ∈ {1, 3}), plus 3-pass prefill with image tokens frozen after pass 1 (Pre = 3\*);
+- entropy-gated decode at τ ∈ {0.15, 0.45, 1.00}, against random escalation at matched rates.
+
+<HtmlEmbed
+  id="fig-policies"
+  wide
+  src="d3-policies.html"
+  title="An entropy gate matches uniform 3-pass decoding with fewer passes"
+  caption="CoT accuracy against mean loop passes per decoded token, for ten policies. Whiskers are 95% Wilson intervals (<i>n</i> = 60 per point, so differences under ~10 points are within noise). Hover a point for its paired comparison with uniform Pre 3 · Dec 3 (exact McNemar test)."
+/>
+
+| Policy, vs uniform Pre 3 · Dec 3 | Chart acc | Chart passes | Chart +/−, *p* | Count acc | Count passes | Count +/−, *p* |
+|---|---|---|---|---|---|---|
+| Uniform Pre 3 · Dec 3 | 93.3 | 3.00 | – | 53.3 | 3.00 | – |
+| Pre 1 · Dec 1 | 95.0 | 1.00 | +3/−2, 1.00 | 45.0 | 1.00 | +3/−8, 0.23 |
+| Pre 1 · Dec 3 | 100.0 | 3.00 | +4/−0, 0.13 | 40.0 | 3.00 | **+1/−9, 0.021** |
+| Pre 3 · Dec 1 | 91.7 | 1.00 | +3/−4, 1.00 | 45.0 | 1.00 | +4/−9, 0.27 |
+| Pre 3\* (image frozen) · Dec 3 | 100.0 | 3.00 | +4/−0, 0.13 | 43.3 | 3.00 | +3/−9, 0.15 |
+| **Entropy gate τ = 0.15** | **93.3** | **1.60** | +3/−3, 1.00 | **53.3** | **1.84** | +4/−4, 1.00 |
+| Entropy gate τ = 0.45 | 91.7 | 1.42 | +3/−4, 1.00 | 45.0 | 1.63 | +3/−8, 0.23 |
+| Entropy gate τ = 1.00 | 91.7 | 1.13 | +3/−4, 1.00 | 38.3 | 1.31 | **+2/−11, 0.022** |
+| Random escalation, 50% | 88.3 | 2.01 | +2/−5, 0.45 | 48.3 | 2.00 | +6/−9, 0.61 |
+| Random escalation, 25% | 93.3 | 1.51 | +3/−3, 1.00 | 45.0 | 1.50 | +3/−8, 0.23 |
+
+<Sidenote>
++/− counts items the policy gets right and uniform gets wrong, and vice versa; *p* is an exact two-sided McNemar test.
+</Sidenote>
+
+- **An entropy gate on decode tokens is the robust saving.** At τ = 0.15 it ties uniform 3-pass decoding item-for-item on both tasks (+3/−3 and +4/−4) with 1.60 and 1.84 mean decode passes, 47% and 39% fewer. Pushed too far (τ = 1.0) it costs 15 points on counting (*p* = 0.022). Random escalation at a similar budget is never better.
+- **Cutting prefill loops depends on the task.** On charts, CoT lifts every policy to 92–100% and they are statistically indistinguishable; the 100% for Pre 1 · Dec 3 is four items (*p* = 0.13). On counting, a 1-pass prefill is significantly worse (40.0% vs 53.3%, *p* = 0.021), and freezing image tokens looks similar (43.3%) but is not significant. Counting still needs the image re-read during prefill even when the model can write out its reasoning.
+- **The gate escalates whatever is uncertain.** At τ = 0.15, reasoning pivots (`wait`, `so`, `check`, …) almost always get 3 passes. Numbers split by task: on charts only 10% escalate, because they are arithmetic results that follow from earlier tokens, but on counting 77% do, because the number *is* the perceptual answer.
+
+<HtmlEmbed
+  id="fig-escalation"
+  src="d3-escalation.html"
+  title="Which decoded tokens the entropy gate escalates"
+  caption="Share of decoded tokens in each category that run all 3 loop passes under the entropy gate (τ = 0.15). Pivots are rare (13 tokens on Visual-Chart), so their bar is noisy. Hover for token counts."
+/>
+
+<HtmlEmbed
+  id="fig-trace"
+  src="d3-trace.html"
+  title="Token-level loop depth under the entropy gate"
+  caption="Full CoT traces with each token marked by how many loop passes it ran (τ = 0.15). Special tokens are shown as ⟨…⟩."
+/>

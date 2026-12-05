@@ -1,0 +1,30 @@
+<div class="d3-dynamics"></div>
+<style>
+  .d3-dynamics { font-size: 13px; }
+  .d3-dynamics svg { display: block; overflow: visible; }
+</style>
+<script>
+  Embed.mount('d3-dynamics', async (ctx) => {
+    const LL = await (window.LLCharts ? Promise.resolve(window.LLCharts) : (Embed._llp = Embed._llp || new Promise((ok, no) => { const s = document.createElement('script'); s.src = Embed.dataBase.replace(/data\/?$/, 'scripts/ll-charts.js'); s.onload = () => ok(window.LLCharts); s.onerror = no; document.head.appendChild(s); })));
+    const D = await ctx.data('loop_lens.json');
+    const legendHost = document.createElement('div'); ctx.root.appendChild(legendHost);
+    const svg = d3.select(ctx.root).append('svg');
+    const tip = LL.tooltip(ctx.root);
+    ctx.describe('Two line charts by token type across pass transitions. Left: relative hidden-state step size; image tokens move most. Right: top-8 MoE expert overlap between consecutive passes; the answer position drops sharply at pass 2 to 3.');
+    const TR = ['1→2', '2→3', '3→4', '4→5'];
+    return ({ width }) => {
+      const P = LL.palette(ctx.root);
+      const mk = (mods) => mods.map((r) => ({ key: r.key, label: r.label, color: P.of(r.key), shape: LL.shapeOf(r.key), points: r.series.map((p, i) => ({ x: TR[i], y: p.mean, lo: p.lo, hi: p.hi })) }));
+      const A = mk(D.step_move.mods), B = mk(D.moe_jaccard.mods);
+      LL.legend(legendHost, A.map((s) => ({ key: s.key, label: s.label, color: s.color, shape: s.shape, line: true })), { onHover: (k) => { pa.focus(k); pb.focus(k); } });
+      const two = width >= 640, pw = two ? Math.floor((width - 28) / 2) : width, ph = Math.max(250, Math.min(330, Math.round(pw * 0.78)));
+      svg.attr('width', width).attr('height', two ? ph : ph * 2 + 16); svg.selectAll('*').remove();
+      const ga = svg.append('g'), gb = svg.append('g').attr('transform', two ? `translate(${pw + 28},0)` : `translate(0,${ph + 16})`);
+      const t = { root: ctx.root, ...tip };
+      const pa = LL.linePanel(ga, { P, w: pw, h: ph, title: 'A · Relative hidden-state step size', x: TR, y: [0, 0.6], yTicks: [0, .2, .4, .6],
+        yFormat: (v) => v.toFixed(1), xLabel: `pass transition (n = ${D.step_move.n} items)`, series: A, highlightX: '2→3', tip: t, tipTitle: (v) => `Passes ${v}`, tipFormat: (v) => v.toFixed(3) });
+      const pb = LL.linePanel(gb, { P, w: pw, h: ph, title: 'B · Top-8 expert overlap (Jaccard)', x: TR, y: [0.4, 0.9], yTicks: [.4, .5, .6, .7, .8, .9],
+        yFormat: (v) => v.toFixed(1), xLabel: 'pass transition', series: B, highlightX: '2→3', highlightLabel: 'answer token swaps experts', tip: t, tipTitle: (v) => `Passes ${v}`, tipFormat: (v) => v.toFixed(3) });
+    };
+  });
+</script>
