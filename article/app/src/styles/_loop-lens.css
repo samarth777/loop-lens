@@ -11,8 +11,8 @@
   --grid-color: rgba(0, 0, 0, .07);
   --table-header-bg: rgba(255, 255, 255, .55);
   --table-row-odd-bg: rgba(255, 255, 255, .28);
-  --ll-card-bg: rgba(255, 255, 255, .62);
-  --ll-overlay: rgba(255, 255, 255, .68);
+  --ll-card-bg: rgba(255, 255, 255, .86);
+  --ll-overlay: rgba(255, 255, 255, .84);
 }
 [data-theme="dark"] {
   --primary-base: #2698ba;
@@ -25,19 +25,32 @@
   --grid-color: rgba(255, 255, 255, .08);
   --table-header-bg: rgba(40, 40, 44, .6);
   --table-row-odd-bg: rgba(255, 255, 255, .025);
-  --ll-card-bg: rgba(30, 30, 33, .62);
-  --ll-overlay: rgba(18, 18, 20, .88);
+  --ll-card-bg: rgba(30, 30, 33, .88);
+  --ll-overlay: rgba(18, 18, 20, .93);
 }
 
-html, body { background-color: var(--page-bg) !important; }
+html { background-color: var(--page-bg) !important; }
 body {
   font-family: var(--default-font-family);
   letter-spacing: -0.005em;
-  background-image: linear-gradient(var(--ll-overlay), var(--ll-overlay)), url("/loop-lens/watercolor-mountain-background.webp") !important;
-  background-position: center bottom !important;
-  background-repeat: no-repeat !important;
-  background-size: cover !important;
-  background-attachment: fixed !important;
+  background: transparent !important;
+}
+/* The watercolor lives on its own fixed layer instead of a background-attachment: fixed body background.
+   That keeps it still while scrolling: no repaint per frame, and 100lvh means it is not resized
+   (no jump) when a phone's address bar shows or hides. */
+body::before {
+  content: "";
+  position: fixed;
+  left: 0; top: 0; width: 100%;
+  height: 100vh; height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--ll-overlay), var(--ll-overlay)), url("/loop-lens/watercolor-mountain-background.webp");
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transform: translateZ(0);
+  will-change: transform;
 }
 /* elements that used an opaque page colour become see-through */
 .hero, header.meta, .content-grid, main, footer, .footer, .site-footer { background: transparent !important; }
@@ -57,18 +70,15 @@ header.meta .meta-cols { border-color: var(--border-color); }
 /* ---------- figure cards: translucent over the watercolor ---------- */
 .html-embed__card:not(.is-frameless) {
   background: var(--ll-card-bg) !important;
-  -webkit-backdrop-filter: blur(6px) saturate(1.05);
-  backdrop-filter: blur(6px) saturate(1.05);
   border: 1px solid var(--border-color) !important;
   border-radius: 14px !important;
 }
-.note { background: var(--ll-card-bg) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.note { background: var(--ll-card-bg) !important; }
 
 /* ---------- tables: never scroll horizontally ---------- */
 .content-grid main .table-scroll {
   overflow: visible !important;
   background: var(--ll-card-bg) !important;
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   border-radius: 12px;
 }
 .content-grid main .table-scroll > table { width: 100% !important; min-width: 0 !important; max-width: 100% !important; table-layout: auto; background: transparent !important; }
